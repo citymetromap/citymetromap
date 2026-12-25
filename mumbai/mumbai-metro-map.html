@@ -27,7 +27,7 @@ h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0
 <div class="legend" id="legend"></div>
 <div id="map"></div>
 <div class="status" id="status">Loading mapped stations…</div>
-<div class="note">Coordinates come from three recorded sources: official MMMOCL station-coordinate records (Line 2A and Line 7); OpenStreetMap (ODbL) station stop-position nodes for additional corridors; and the Pandurang Wadi location transcribed from the March 2025 MMRDA alignment file by Mumbai Metro Tracker. Source details are shown in each station popup. Where multiple stop-position nodes represented one station, their coordinates were averaged to place one station marker. All 77 station records currently have coordinates. Line segments are drawn only between consecutive stations for which both coordinates are available.</div>
+<div class="note">Coordinates come from three recorded sources: official MMMOCL station-coordinate records (Line 2A and Line 7); OpenStreetMap (ODbL) station stop-position nodes for additional corridors; and the Pandurang Wadi location transcribed from the March 2025 MMRDA alignment file by Mumbai Metro Tracker. Source details are shown in each station popup. Where multiple stop-position nodes represented one station, their coordinates were averaged to place one station marker. Some planned stations have not yet been geocoded. Planned or under-construction stops are excluded from route lines; line segments are drawn only between consecutive operational stations with verified coordinates. Coordinate provenance is recorded in the database.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -35,14 +35,14 @@ h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0
 const SUPABASE_URL="https://dygejgqiajsqtmcnbvjz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const colors={"Line 1 · Blue":"#1769d2","Line 2A · Yellow":"#d9a800","Line 2B · Yellow":"#d9a800","Line 3 · Aqua":"#0097a7","Line 7 · Red":"#e33b32","Line 9 · Red":"#e33b32"};
+const colors={"Line 1 - Blue":"#1769d2","Line 2A - Yellow":"#d9a800","Line 2B - Yellow":"#d9a800","Line 3 - Aqua":"#0097a7","Line 7 - Red":"#e33b32","Line 9 - Red":"#e33b32","Line 4 - Green":"#2e8b57","Line 4A - Green Extension":"#2e8b57","Line 5 - Orange":"#ef7d00","Line 6 - Pink":"#e86ca8","Line 7A - Red Extension":"#c62828","Line 10 - Gaimukh to Shivaji Chowk":"#f28c00"};
 const map=L.map("map").setView([19.18,72.86],11);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){
  const [sr,lr,pr]=await Promise.all([
   db.from("mumbai_stations").select("id,name,latitude,longitude,coordinate_source,coordinate_source_ids"),
-  db.from("mumbai_metro_lines").select("id,name,color").order("id"),
+  db.from("mumbai_metro_lines").select("id,name,color,service_status").order("id"),
   db.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").eq("service_status","operational").order("sequence_no")
  ]);
  const err=[sr,lr,pr].find(x=>x.error);if(err)throw err.error;
@@ -70,7 +70,8 @@ async function load(){
   });flush();
  });
  if(mapped.length){map.fitBounds(L.latLngBounds(mapped.map(s=>[s.latitude,s.longitude])).pad(.12));}
- document.getElementById("status").textContent=`Showing ${mapped.length} of ${stations.length} stations with coordinates. ${lines.length} metro line records loaded.`;
+ const planned=stops.filter(x=>x.service_status!=="operational").length;
+ document.getElementById("status").textContent=`Showing ${mapped.length} of ${stations.length} station records with coordinates. ${lines.length} corridor records loaded; ${planned} planned / non-operational stop records are excluded from route segments.`;
 }
 load().catch(e=>{console.error(e);document.getElementById("status").textContent="Unable to load Mumbai Metro map data: "+e.message;});
 </script>
