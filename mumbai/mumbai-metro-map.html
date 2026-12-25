@@ -1,79 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Mumbai Metro Map | cityMetroMap</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Interactive Mumbai Metro Map | cityMetroMap</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--ink:#151922;--muted:#687386;--line:#e8ebf0;--blue:#2457d6}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-a{color:var(--blue);text-decoration:none}.brand{font-weight:800;color:var(--ink)}.wrap{padding:20px;max-width:1400px;margin:auto}
-h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
-#map{height:calc(100vh - 205px);min-height:480px;border:1px solid var(--line);border-radius:14px;z-index:1}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.item{font-size:13px;color:#394150;display:flex;align-items:center;gap:6px;background:#f7f8fa;padding:7px 10px;border-radius:8px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.status{font-size:13px;color:var(--muted);margin-top:10px}
-.note{background:#fff8e8;border:1px solid #f2dfb4;border-radius:10px;padding:10px 12px;font-size:13px;color:#604b20;margin:12px 0}
-@media(max-width:600px){header{padding:0 14px}.wrap{padding:14px}#map{height:68vh;min-height:430px}}
+:root{--ink:#172033;--muted:#687386;--line:#e6eaf0;--blue:#2457d6;--bg:#f6f8fb}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff}.brand{font-weight:850;color:var(--ink);text-decoration:none;letter-spacing:-.3px}header a:last-child{color:var(--blue);text-decoration:none;font-size:14px}.wrap{max-width:1500px;margin:auto;padding:22px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}h1{font-size:26px;letter-spacing:-.6px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:5px 0 12px}.search{position:relative;flex:1;min-width:230px;max-width:420px}.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:inherit;outline:none}.search input:focus{border-color:#8ba7ef;box-shadow:0 0 0 3px #2457d614}button{font:inherit;cursor:pointer}.action{height:42px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#273247}.action:hover{background:#f7f9fc}.map-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:13px;align-items:stretch}.side{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;max-height:calc(100vh - 220px);overflow:auto}.side h2{font-size:14px;margin:2px 0 10px}.filter{display:flex;align-items:center;gap:8px;padding:8px 5px;border-bottom:1px solid #f0f2f5;font-size:13px}.filter:last-child{border:0}.filter input{accent-color:var(--blue)}.swatch{width:10px;height:10px;border-radius:50%;flex:none}.count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.divider{height:1px;background:var(--line);margin:12px 0}.small{font-size:12px;color:var(--muted);line-height:1.55}.mapbox{min-width:0}#map{height:calc(100vh - 220px);min-height:510px;border:1px solid var(--line);border-radius:13px;z-index:1}.status{font-size:12px;color:var(--muted);margin:10px 2px}.note{background:#fff8e8;border:1px solid #f0dfb7;border-radius:10px;padding:10px 12px;font-size:12px;color:#665020;line-height:1.5;margin-top:12px}.leaflet-popup-content{line-height:1.55}.pill{display:inline-block;border-radius:99px;padding:2px 7px;background:#edf2ff;color:#2749a5;font-size:11px;font-weight:650}.pill.planned{background:#fff1db;color:#875000}.empty{color:var(--muted);font-size:13px;padding:8px 3px}.search-results{position:absolute;top:45px;left:0;right:0;z-index:1000;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #15213b1a;max-height:240px;overflow:auto;display:none}.result{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font-size:13px}.result:hover{background:#f4f7fc}.result small{display:block;color:var(--muted);margin-top:2px}@media(max-width:760px){header{height:58px;padding:0 14px}.wrap{padding:14px}h1{font-size:22px}.map-layout{grid-template-columns:1fr}.side{max-height:none;order:2}.side .filters{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#map{height:65vh;min-height:430px}.search{max-width:none;width:100%}.tools{align-items:stretch}.action{flex:1}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="./mumbai-metro.html">cityMetroMap · Mumbai</a><a href="./mumbai-metro.html">← Back to Mumbai Metro</a></header>
 <main class="wrap">
-<h1>Mumbai Metro – Geographic Map</h1>
-<p class="sub">Station locations and line segments loaded from the Mumbai-specific Supabase tables.</p>
-<div class="legend" id="legend"></div>
-<div id="map"></div>
-<div class="status" id="status">Loading mapped stations…</div>
-<div class="note">Coordinates come from three recorded sources: official MMMOCL station-coordinate records (Line 2A and Line 7); OpenStreetMap (ODbL) station stop-position nodes for additional corridors; and the Pandurang Wadi location transcribed from the March 2025 MMRDA alignment file by Mumbai Metro Tracker. Source details are shown in each station popup. Where multiple stop-position nodes represented one station, their coordinates were averaged to place one station marker. Some planned stations have not yet been geocoded. Planned or under-construction stops are excluded from route lines; line segments are drawn only between consecutive operational stations with verified coordinates. Coordinate provenance is recorded in the database.</div>
+ <div class="heading"><div><h1>Interactive Mumbai Metro Map</h1><p class="sub">Explore mapped stations and metro corridors. Select a station to view its available details.</p></div></div>
+ <div class="tools"><div class="search"><input id="stationSearch" type="search" placeholder="Search a station…" autocomplete="off" aria-label="Search a metro station"><div class="search-results" id="searchResults"></div></div><button class="action" id="showAll" type="button">Show all lines</button><button class="action" id="fitMap" type="button">Fit map</button></div>
+ <div class="map-layout">
+  <aside class="side"><h2>Metro corridors</h2><div id="lineFilters" class="filters"><div class="empty">Loading corridors…</div></div><div class="divider"></div><h2>Station display</h2><label class="filter"><input id="operationalOnly" type="checkbox" checked> Operational stations only</label><p class="small">Planned and under-construction station markers appear only when verified coordinates are available.</p><div class="divider"></div><div class="small" id="coverage">Loading station coverage…</div></aside>
+  <section class="mapbox"><div id="map" aria-label="Interactive geographic map of Mumbai Metro stations and lines"></div><div class="status" id="status" role="status">Loading Mumbai Metro data…</div></section>
+ </div>
+ <div class="note"><b>Data and map limitations:</b> Station markers use coordinates stored in the Mumbai-specific database. Corridor segments are drawn only between consecutive operational stations with coordinates; gaps are deliberately left where coordinates are missing. Planned stations without verified coordinates are not placed approximately. OpenStreetMap © contributors.</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const SUPABASE_URL="https://dygejgqiajsqtmcnbvjz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const colors={"Line 1 - Blue":"#1769d2","Line 2A - Yellow":"#d9a800","Line 2B - Yellow":"#d9a800","Line 3 - Aqua":"#0097a7","Line 7 - Red":"#e33b32","Line 9 - Red":"#e33b32","Line 4 - Green":"#2e8b57","Line 4A - Green Extension":"#2e8b57","Line 5 - Orange":"#ef7d00","Line 6 - Pink":"#e86ca8","Line 7A - Red Extension":"#c62828","Line 10 - Gaimukh to Shivaji Chowk":"#f28c00"};
-const map=L.map("map").setView([19.18,72.86],11);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function load(){
- const [sr,lr,pr]=await Promise.all([
-  db.from("mumbai_stations").select("id,name,latitude,longitude,coordinate_source,coordinate_source_ids"),
-  db.from("mumbai_metro_lines").select("id,name,color,service_status").order("id"),
-  db.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").eq("service_status","operational").order("sequence_no")
- ]);
- const err=[sr,lr,pr].find(x=>x.error);if(err)throw err.error;
- const stations=sr.data||[],lines=lr.data||[],stops=pr.data||[];
- const byId=new Map(stations.map(s=>[s.id,s]));
- const mapped=stations.filter(s=>Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude))&&s.latitude!==null&&s.longitude!==null);
- mapped.forEach(s=>{
-  L.circleMarker([s.latitude,s.longitude],{radius:6,color:"#fff",weight:2,fillColor:"#1d3557",fillOpacity:1})
-   .addTo(map).bindPopup(`<b>${esc(s.name)}</b><br><small>${esc(s.coordinate_source||"Official MMMOCL source")}</small>${s.coordinate_source_ids?`<br><small>OSM node IDs: ${esc(s.coordinate_source_ids)}</small>`:""}`);
- });
- const legend=document.getElementById("legend");
- lines.forEach(line=>{
-  const color=colors[line.name]||line.color||"#2457d6";
-  const item=document.createElement("span");item.className="item";
-  item.innerHTML=`<i class="dot" style="background:${color}"></i>${esc(line.name)}`;legend.appendChild(item);
-  const rows=stops.filter(x=>x.line_id===line.id);
-  const dirs=[...new Set(rows.map(x=>x.direction||"default"))];
-  const dir=dirs.includes("forward")?"forward":dirs.includes("default")?"default":dirs[0];
-  const seq=rows.filter(x=>(x.direction||"default")===dir).sort((a,b)=>a.sequence_no-b.sequence_no).map(x=>byId.get(x.station_id)).filter(Boolean);
-  let segment=[];
-  const flush=()=>{if(segment.length>1)L.polyline(segment,{color,weight:5,opacity:.82,lineCap:"round"}).addTo(map);segment=[];};
-  seq.forEach(s=>{
-   if(s.latitude===null||s.longitude===null||!Number.isFinite(Number(s.latitude))||!Number.isFinite(Number(s.longitude)))flush();
-   else segment.push([s.latitude,s.longitude]);
-  });flush();
- });
- if(mapped.length){map.fitBounds(L.latLngBounds(mapped.map(s=>[s.latitude,s.longitude])).pad(.12));}
- const planned=stops.filter(x=>x.service_status!=="operational").length;
- document.getElementById("status").textContent=`Showing ${mapped.length} of ${stations.length} station records with coordinates. ${lines.length} corridor records loaded; ${planned} planned / non-operational stop records are excluded from route segments.`;
+const map=L.map('map',{preferCanvas:true}).setView([19.18,72.86],11);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const fallbackColors={'Line 1':'#1769d2','Line 2A':'#d9a800','Line 2B':'#b58b00','Line 3':'#0097a7','Line 4':'#2e8b57','Line 4A':'#4a9b6e','Line 5':'#ef7d00','Line 6':'#e86ca8','Line 7':'#e33b32','Line 7A':'#c62828','Line 8':'#536d9b','Line 9':'#d94a45','Line 10':'#f28c00','Line 11':'#795548','Line 12A':'#e0a000','Line 12':'#f28c00','Line 13':'#7c5cc4','Line 14':'#008b8b'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let allStations=[],allLines=[],allStops=[],stationLayers=[],lineLayers=new Map(),stationById=new Map(),lineById=new Map(),markerByStation=new Map();
+function colorFor(line){if(line.color)return line.color;const key=(line.name||'').match(/Line\s*\d+A?/i)?.[0];return fallbackColors[key]||'#52647d'}
+function isMapped(s){return s.latitude!==null&&s.longitude!==null&&Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude))}
+function isOperational(s,lineStops){return lineStops.some(x=>x.station_id===s.id&&x.service_status==='operational')}
+function clearLayers(){stationLayers.forEach(x=>map.removeLayer(x));stationLayers=[];lineLayers.forEach(x=>map.removeLayer(x));lineLayers.clear();markerByStation.clear()}
+function render(){clearLayers();const active=new Set([...document.querySelectorAll('[data-line-check]:checked')].map(x=>Number(x.dataset.lineCheck)));const onlyOp=document.getElementById('operationalOnly').checked;const visibleStops=allStops.filter(x=>active.has(x.line_id));
+ const lineStopByStation=new Map();visibleStops.forEach(x=>{if(!lineStopByStation.has(x.station_id))lineStopByStation.set(x.station_id,[]);lineStopByStation.get(x.station_id).push(x)});
+ allStations.filter(isMapped).forEach(s=>{const refs=lineStopByStation.get(s.id)||[];if(!refs.length)return;const op=isOperational(s,refs);if(onlyOp&&!op)return;const primary=refs[0],line=lineById.get(primary.line_id),col=colorFor(line||{});const marker=L.circleMarker([Number(s.latitude),Number(s.longitude)],{radius:op?6:5,color:'#fff',weight:2,fillColor:col,fillOpacity:op?1:.72,dashArray:op?null:'3 3'});const lineNames=[...new Set(refs.map(x=>lineById.get(x.line_id)?.name).filter(Boolean))];const src=s.coordinate_source||'Not specified';marker.bindPopup(`<b>${esc(s.name)}</b><br><span class="pill ${op?'':'planned'}">${op?'Operational':'Planned / non-operational'}</span><br><small>Corridor${lineNames.length>1?'s':''}: ${lineNames.map(esc).join(', ')}</small><br><small>Coordinate source: ${esc(src)}</small>${s.coordinate_source_url?`<br><a href="${esc(s.coordinate_source_url)}" target="_blank" rel="noopener">Coordinate source</a>`:''}${s.coordinate_source_ids?`<br><small>OSM IDs: ${esc(s.coordinate_source_ids)}</small>`:''}`);marker.addTo(map);stationLayers.push(marker);if(!markerByStation.has(s.id))markerByStation.set(s.id,marker)});
+ allLines.forEach(line=>{if(!active.has(line.id))return;const rows=visibleStops.filter(x=>x.line_id===line.id).sort((a,b)=>a.sequence_no-b.sequence_no);const dir=rows.filter(x=>(x.direction||'default')===(rows.some(y=>y.direction==='forward')?'forward':'default'));let seg=[];const flush=()=>{if(seg.length>1){const pl=L.polyline(seg,{color:colorFor(line),weight:5,opacity:.86,lineCap:'round',lineJoin:'round'}).addTo(map);if(!lineLayers.has(line.id))lineLayers.set(line.id,[]);lineLayers.get(line.id).push(pl)}seg=[]};dir.forEach(stop=>{const s=stationById.get(stop.station_id);if(!s||stop.service_status!=='operational'||!isMapped(s)){flush();return}seg.push([Number(s.latitude),Number(s.longitude)])});flush()});
+ const shown=stationLayers.length;document.getElementById('status').textContent=`Showing ${shown} mapped stations across ${active.size} selected corridors. Only consecutive operational stops with coordinates are connected.`;
 }
-load().catch(e=>{console.error(e);document.getElementById("status").textContent="Unable to load Mumbai Metro map data: "+e.message;});
+function makeFilters(){const root=document.getElementById('lineFilters');root.innerHTML='';allLines.forEach(line=>{const count=allStops.filter(s=>s.line_id===line.id).length;const label=document.createElement('label');label.className='filter';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.lineCheck=line.id;cb.addEventListener('change',render);const sw=document.createElement('i');sw.className='swatch';sw.style.background=colorFor(line);const name=document.createElement('span');name.textContent=line.name;const n=document.createElement('span');n.className='count';n.textContent=count;label.append(cb,sw,name,n);root.appendChild(label)});}
+function setupSearch(){const input=document.getElementById('stationSearch'),results=document.getElementById('searchResults');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();results.innerHTML='';if(!q){results.style.display='none';return}const matches=allStations.filter(s=>s.name.toLowerCase().includes(q)&&isMapped(s)).slice(0,12);if(!matches.length){results.innerHTML='<div class="empty">No mapped station found.</div>'}else matches.forEach(s=>{const b=document.createElement('button');b.className='result';b.type='button';b.textContent=s.name;const sm=document.createElement('small');sm.textContent=(allStops.filter(x=>x.station_id===s.id).map(x=>lineById.get(x.line_id)?.name).filter(Boolean).join(' · ')||'Station');b.appendChild(sm);b.addEventListener('click',()=>{document.getElementById('operationalOnly').checked=false;const refs=allStops.filter(x=>x.station_id===s.id);document.querySelectorAll('[data-line-check]').forEach(c=>c.checked=refs.some(x=>x.line_id===Number(c.dataset.lineCheck)));render();map.setView([Number(s.latitude),Number(s.longitude)],16);const m=markerByStation.get(s.id);if(m)m.openPopup();results.style.display='none';input.value=s.name});results.appendChild(b)});results.style.display='block'});document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none'});input.addEventListener('keydown',e=>{if(e.key==='Escape')results.style.display='none'})}
+async function load(){const [sr,lr,pr]=await Promise.all([db.from('mumbai_stations').select('id,name,latitude,longitude,coordinate_source,coordinate_source_ids,coordinate_source_url'),db.from('mumbai_metro_lines').select('id,name,color,service_status').order('id'),db.from('mumbai_line_stops').select('line_id,station_id,sequence_no,direction,service_status').order('line_id').order('sequence_no')]);const err=[sr,lr,pr].find(x=>x.error);if(err)throw err.error;allStations=sr.data||[];allLines=lr.data||[];allStops=pr.data||[];stationById=new Map(allStations.map(s=>[s.id,s]));lineById=new Map(allLines.map(l=>[l.id,l]));makeFilters();setupSearch();render();const mapped=allStations.filter(isMapped).length;const operational=allStations.filter(s=>isMapped(s)&&isOperational(s,allStops)).length;const planned=allStations.filter(s=>isMapped(s)&&!isOperational(s,allStops)).length;document.getElementById('coverage').innerHTML=`<b>${mapped}</b> of ${allStations.length} station records have coordinates.<br>${operational} mapped operational stations<br>${planned} mapped planned / non-operational stations<br><br><b>Important:</b> A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.`;document.getElementById('status').textContent+=` ${allStops.filter(x=>x.service_status!=='operational').length} planned/non-operational stop records are not connected as active route segments.`;if(mapped)map.fitBounds(L.latLngBounds(allStations.filter(isMapped).map(s=>[Number(s.latitude),Number(s.longitude)])).pad(.12));}
+document.getElementById('operationalOnly').addEventListener('change',render);document.getElementById('showAll').addEventListener('click',()=>{document.querySelectorAll('[data-line-check]').forEach(x=>x.checked=true);render()});document.getElementById('fitMap').addEventListener('click',()=>{const pts=allStations.filter(isMapped);if(pts.length)map.fitBounds(L.latLngBounds(pts.map(s=>[Number(s.latitude),Number(s.longitude)])).pad(.12))});
+load().catch(e=>{console.error(e);document.getElementById('status').textContent='Unable to load Mumbai Metro map data: '+e.message;document.getElementById('lineFilters').innerHTML='<div class="empty">Map data could not be loaded.</div>'});
 </script>
-</body>
-</html>
+</body></html>
