@@ -2,156 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>cityMetroMap — Mumbai Metro Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Mumbai Metro Map | cityMetroMap</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{
-  --text:#151922; --muted:#697386; --line:#e8ebf0; --soft:#f7f8fa;
-  --blue:#2457d6; --blue-soft:#eef3ff; --danger:#c0392b;
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#fff}
-body{min-height:100dvh;-webkit-text-size-adjust:100%}
-button,input{font:inherit}
-button{cursor:pointer}
-.app{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
-header{
-  height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;
-  position:sticky;top:0;background:rgba(255,255,255,.97);z-index:20
-}
-.header-inner{width:100%;padding:0 24px;margin:0;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.site-logo{display:block;width:270px;height:auto;max-height:64px;object-fit:contain;object-position:left center}
-.brand-copy{display:flex;flex-direction:column;gap:2px}
-.brand-tagline{font-size:11px;color:var(--muted);line-height:1.2}
-.mark{width:34px;height:34px;border-radius:10px;background:#1d1d1d;color:#fff;display:grid;place-items:center;font-weight:800}
-.brand strong{font-size:19px;letter-spacing:-.4px}
-.city-pill{border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-size:13px;color:#475467;background:#fff}
-main{width:100%;max-width:none;margin:0;padding:8px 24px 70px}
-.view{display:none}.view.active{display:block}
-.hero{padding:0 0 18px}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-size:11px;font-weight:800}
-h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1.7px;line-height:1.08;margin:10px 0 8px}
-h2{font-size:22px;letter-spacing:-.5px;margin:0}
-h3{font-size:17px;margin:0}
-.sub{color:var(--muted);font-size:15px;margin:0}
-.search{position:relative;margin:20px 0 34px}
-.search input{width:100%;height:50px;border:1px solid #d9dee7;border-radius:11px;padding:0 16px 0 44px;outline:none}
-.search input:focus{border-color:#9eb5ef;box-shadow:0 0 0 4px var(--blue-soft)}
-.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#8a93a3}
-.section{margin-top:34px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
-.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{
-  border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px;
-  text-align:left;transition:.15s
-}
-.card:hover{border-color:#c5ccd8;box-shadow:0 5px 18px rgba(20,30,50,.06);transform:translateY(-1px)}
-.card .top{display:flex;justify-content:space-between;gap:12px}
-.card .arrow{color:#98a2b3}
-.card p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
-.line-swatch{height:4px;border-radius:4px;margin:0 0 15px}
-.statbar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
-.stat{padding:16px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
-.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px;margin:18px 0}
-.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-size:13px}
-.tab.active{background:var(--text);color:#fff;border-color:var(--text)}
-.back{border:0;background:none;padding:0;color:var(--blue);font-size:14px;margin-bottom:22px}
-.detail-head{border-bottom:1px solid var(--line);padding-bottom:22px}
-.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
-.route-planner{margin-top:0}
-.route-field{position:relative;background:var(--soft);border-radius:11px;padding:12px 16px}
-.route-field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-.route-field input{width:100%;border:0;outline:none;background:transparent;font-weight:600;padding:4px 0;color:var(--text)}
-.suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,30,50,.12);z-index:30;max-height:240px;overflow:auto;display:none}
-.suggestions.show{display:block}
-.suggestion{display:block;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;color:var(--text)}
-.suggestion:last-child{border-bottom:0}.suggestion:hover,.suggestion:focus,.suggestion.active{background:var(--blue-soft)}.suggestion-empty{cursor:default;color:var(--muted);font-size:13px}
-.route-button{margin-top:14px;width:100%;text-align:center;background:var(--text);color:#fff;border-color:var(--text)}
-.route-result{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px}
-.route-step{padding:10px 0;border-bottom:1px solid var(--line)}.route-step:last-child{border-bottom:0}
-.route-line{display:inline-block;border-radius:20px;padding:4px 8px;color:white;font-size:12px;margin:4px 0}
-.route-station-list{list-style:none;margin:10px 0 2px;padding:0 0 0 8px;border-left:2px solid var(--line)}
-.route-station-list li{position:relative;padding:5px 8px 5px 14px;font-size:14px;line-height:1.4}
-.route-station-list li:before{content:"";position:absolute;left:-14px;top:11px;width:8px;height:8px;border:2px solid var(--blue);background:#fff;border-radius:50%}
-.route-station-list li:first-child,.route-station-list li:last-child{font-weight:700}
-.route-station-list li:first-child:before,.route-station-list li:last-child:before{background:var(--blue)}
-.route-station-list .station-end{color:var(--text)}
-.route-station-list .station-count{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
-.journey-duration{display:flex;align-items:center;gap:10px;margin:12px 0 16px;padding:12px 14px;border-radius:10px;background:var(--soft)}
-.duration-icon{font-size:22px;color:var(--blue);line-height:1}
-.journey-duration b{display:block;font-size:14px}
-.journey-duration small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
-.info{background:var(--soft);border-radius:11px;padding:16px}.info label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.info b{font-size:15px}
-.station-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.station{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
-.station:last-child{border-bottom:0}
-.station-number{display:inline-grid;place-items:center;width:28px;height:26px;margin-right:8px;border-radius:7px;background:var(--soft);color:var(--muted);font-size:12px}
-.station-count{font-size:10px;letter-spacing:.04em;color:var(--muted);margin-left:8px;font-weight:700}
-.station-direction{font-size:11px;color:var(--muted);text-align:right}
-.project{padding:18px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#eef2f7;color:#475467;margin-bottom:10px}
-.project .meta{color:var(--muted);font-size:13px;margin-top:7px}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}
-footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98a2b3;font-size:11px}
-@media(max-width:760px){
-  header{height:64px}.grid{grid-template-columns:1fr 1fr}
-  .statbar{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}
-}
-@media(max-width:480px){
-  .grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}
-}
-
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.explore-menu{position:relative}.explore-pill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:13px;color:#475467;background:#fff;white-space:nowrap}.explore-dropdown{display:none;position:absolute;right:0;top:calc(100% + 8px);width:190px;padding:4px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,30,50,.14);z-index:50}.explore-dropdown.open{display:block}.explore-dropdown a{display:block;padding:10px 7px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-size:13px;white-space:nowrap}.explore-dropdown a:last-child{border-bottom:0}.explore-dropdown a:hover,.explore-dropdown a:focus{background:var(--soft);color:var(--blue)}.lang-toggle{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.lang-toggle button{border:0;background:transparent;padding:8px 10px;border-radius:7px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}.lang-toggle button.active{background:var(--text);color:white}
-@media(max-width:760px){.header-actions{gap:6px}.explore-pill{padding:8px 9px}.explore-dropdown{width:180px}.lang-toggle button{padding:7px 8px}.site-logo{width:175px;max-height:48px}}
-@media(max-width:370px){.site-logo{width:150px}.explore-pill{gap:5px;padding:7px}.lang-toggle button{padding:6px 6px;font-size:12px}.explore-dropdown{right:-35px;width:170px}}
-
-
-.go{width:100%;margin-top:12px;background:#151922;color:#fff;text-align:center;font-weight:700}.go:hover{background:#000}.result{margin-top:16px}.leg{border-left:5px solid;padding:6px 12px;margin-top:12px;line-height:1.6}summary{cursor:pointer;list-style:none}details{align-self:start}details li{font-size:13px;line-height:1.7}@media(max-width:700px){.grid,.info-grid{grid-template-columns:1fr}.site-logo{width:200px}main{padding-left:16px;padding-right:16px}}.actions{display:flex;gap:6px}.menu{position:relative;align-self:center}.menu nav{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--line);border-radius:10px;width:210px;z-index:40}.menu nav a{display:block;padding:10px 14px;color:var(--text);text-decoration:none}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;font-size:14px}.strip{list-style:none;padding:0;margin:12px 0 0;border-left:6px solid}.strip li{padding:5px 0 5px 14px;font-size:14px}@media(max-width:700px){header{height:auto;padding:8px 0}.header-inner{flex-wrap:wrap;gap:8px;padding:0 16px}.menu nav{left:0;right:auto}}</style>
+:root{--ink:#151922;--muted:#687386;--line:#e8ebf0;--blue:#2457d6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+a{color:var(--blue);text-decoration:none}.brand{font-weight:800;color:var(--ink)}.wrap{padding:20px;max-width:1400px;margin:auto}
+h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
+#map{height:calc(100vh - 205px);min-height:480px;border:1px solid var(--line);border-radius:14px;z-index:1}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.item{font-size:13px;color:#394150;display:flex;align-items:center;gap:6px;background:#f7f8fa;padding:7px 10px;border-radius:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.status{font-size:13px;color:var(--muted);margin-top:10px}
+.note{background:#fff8e8;border:1px solid #f2dfb4;border-radius:10px;padding:10px 12px;font-size:13px;color:#604b20;margin:12px 0}
+@media(max-width:600px){header{padding:0 14px}.wrap{padding:14px}#map{height:68vh;min-height:430px}}
+</style>
 </head>
 <body>
-<div class="app"><header><div class="header-inner"><a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a><div class="actions"><details class="menu"><summary class="city-pill">Explore ▾</summary><nav><a href="mumbai-metro.html">Find Metro Route</a><a href="mumbai-metro-map.html">Mumbai Metro Map</a><a href="mumbai-ticket-fare.html">Ticket Fare</a><a href="mumbai-latest-news.html">Latest News</a><a href="mumbai-first-last-metro.html">First and Last Metro</a><a href="mumbai-metro.html#upcoming">Upcoming Metro</a><a href="mumbai-metro.html#popular">Popular Lines</a></nav></details><button type="button" class="city-pill" data-lang="en">English</button><button type="button" class="city-pill" data-lang="hi">हिन्दी</button></div></div></header>
-<main><div class="hero"><h1>Metro Map</h1><p class="sub">Line diagram of stations in service. It is not drawn to geographic scale.</p></div><div class="grid" id="map"></div></main></div>
-<script>const L=[
-["Line 1 · Blue","#1769d2","Versova|D N Nagar|Azad Nagar|Andheri|Western Express Highway|Chakala (J. B. Nagar)|Airport Road|Marol Naka|Saki Naka|Asalpha|Jagruti Nagar|Ghatkopar"],
-["Line 2A · Yellow","#d9a800","Dahisar East|Anand Nagar|Kandarpada|Mandapeshwar|Eksar|Borivali West|Shimpoli|Kandivli West|Dahanukarwadi|Valnai–Meeth Chowky|Malad West|Lower Malad|Bangur Nagar|Goregaon West|Oshiwara|Lower Oshiwara|Andheri West"],
-["Line 2B · Yellow","#d9a800","Maharashtranagar Mandale|Mankhurd|Deonar|Chhatrapati Shivaji Maharaj Chowk (Chembur)|Diamond Garden|Chembur"],
-["Line 3 · Aqua","#0097a7","Aarey JVLR|SEEPZ|MIDC - Andheri|Marol Naka|CSMI Airport T2|Sahar Road|CSMI Airport T1|Santacruz|Bandra Colony|Bandra Kurla Complex|Dharavi|Shitaladevi Mandir|Dadar|Siddhivinayak|Worli|Acharya Atre Chowk|Science Centre|Mahalaxmi|Jagannath Shankar Sheth|Grant Road|Girgaon|Kalbadevi|Chhatrapati Shivaji Maharaj Terminus|Hutatma Chowk|Churchgate|Vidhan Bhavan|Cuffe Parade"],
-["Lines 7 and 9 · Red","#e33b32","Kashigaon|Miragaon|Pandurang Wadi|Dahisar East|Ovaripada|Rashtriya Udyan|Devipada|Magathane|Poisar|Akurli|Kurar|Dindoshi|Aarey|Goregaon East|Jogeshwari East|Mogra|Gundavali"]
-].map(([name,color,s])=>({name,color,s:s.split("|")}));
-
-const X={"D N Nagar":"walk to Andheri West (2A)","Andheri West":"walk to D N Nagar (1)","Western Express Highway":"walk to Gundavali (7)","Gundavali":"walk to Western Express Highway (1)","Marol Naka":"change between 1 and 3","Dahisar East":"change between 2A and 7/9"};
-document.getElementById("map").innerHTML=L.map(l=>`<div><h3>${l.name}</h3><ul class="strip" style="border-color:${l.color}">${l.s.map(s=>`<li>${s}${X[s]?`<br><small>${X[s]}</small>`:""}</li>`).join("")}</ul></div>`).join("");</script>
-<div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
+<header><a class="brand" href="./mumbai-metro.html">cityMetroMap · Mumbai</a><a href="./mumbai-metro.html">← Back to Mumbai Metro</a></header>
+<main class="wrap">
+<h1>Mumbai Metro – Geographic Map</h1>
+<p class="sub">Station locations and line segments loaded from the Mumbai-specific Supabase tables.</p>
+<div class="legend" id="legend"></div>
+<div id="map"></div>
+<div class="status" id="status">Loading mapped stations…</div>
+<div class="note">Coordinates come from two recorded sources: official MMMOCL station-coordinate records (Line 2A and Line 7) and OpenStreetMap (ODbL) station stop-position nodes for additional corridors. OSM-derived points are labelled in each station popup and use OpenStreetMap contributors data under the ODbL. Where multiple stop-position nodes represented one station, their coordinates were averaged to place one station marker. Two stations still have no matched coordinate record and are not plotted. Line segments are drawn only between consecutive stations for which both coordinates are available.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-(function(){
- function googleTranslateElementInit(){
-  if(window.google&&google.translate&&google.translate.TranslateElement){
-   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false},'google_translate_element');
-  }
- }
- window.googleTranslateElementInit=googleTranslateElementInit;
- window.siteTranslateTo=function(lang){
-  var attempts=0;
-  var timer=setInterval(function(){
-   var select=document.querySelector('.goog-te-combo');
-   if(select){
-    select.value=lang;
-    select.dispatchEvent(new Event('change'));
-    clearInterval(timer);
-   } else if(++attempts>40){clearInterval(timer);console.warn('Translation service did not load.');}
-  },250);
- };
- document.addEventListener('click',function(e){
-  var btn=e.target.closest('[data-lang]');
-  if(!btn)return;
-  var lang=btn.dataset.lang;
-  if(lang==='hi'||lang==='en')window.siteTranslateTo(lang);
+const SUPABASE_URL="https://dygejgqiajsqtmcnbvjz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const colors={"Line 1 · Blue":"#1769d2","Line 2A · Yellow":"#d9a800","Line 2B · Yellow":"#d9a800","Line 3 · Aqua":"#0097a7","Line 7 · Red":"#e33b32","Line 9 · Red":"#e33b32"};
+const map=L.map("map").setView([19.18,72.86],11);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){
+ const [sr,lr,pr]=await Promise.all([
+  db.from("mumbai_stations").select("id,name,latitude,longitude,coordinate_source,coordinate_source_ids"),
+  db.from("mumbai_metro_lines").select("id,name,color").order("id"),
+  db.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction").order("sequence_no")
+ ]);
+ const err=[sr,lr,pr].find(x=>x.error);if(err)throw err.error;
+ const stations=sr.data||[],lines=lr.data||[],stops=pr.data||[];
+ const byId=new Map(stations.map(s=>[s.id,s]));
+ const mapped=stations.filter(s=>Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude))&&s.latitude!==null&&s.longitude!==null);
+ mapped.forEach(s=>{
+  L.circleMarker([s.latitude,s.longitude],{radius:6,color:"#fff",weight:2,fillColor:"#1d3557",fillOpacity:1})
+   .addTo(map).bindPopup(`<b>${esc(s.name)}</b><br><small>${esc(s.coordinate_source||"Official MMMOCL source")}</small>${s.coordinate_source_ids?`<br><small>OSM node IDs: ${esc(s.coordinate_source_ids)}</small>`:""}`);
  });
-})();
+ const legend=document.getElementById("legend");
+ lines.forEach(line=>{
+  const color=colors[line.name]||line.color||"#2457d6";
+  const item=document.createElement("span");item.className="item";
+  item.innerHTML=`<i class="dot" style="background:${color}"></i>${esc(line.name)}`;legend.appendChild(item);
+  const rows=stops.filter(x=>x.line_id===line.id);
+  const dirs=[...new Set(rows.map(x=>x.direction||"default"))];
+  const dir=dirs.includes("forward")?"forward":dirs.includes("default")?"default":dirs[0];
+  const seq=rows.filter(x=>(x.direction||"default")===dir).sort((a,b)=>a.sequence_no-b.sequence_no).map(x=>byId.get(x.station_id)).filter(Boolean);
+  let segment=[];
+  const flush=()=>{if(segment.length>1)L.polyline(segment,{color,weight:5,opacity:.82,lineCap:"round"}).addTo(map);segment=[];};
+  seq.forEach(s=>{
+   if(s.latitude===null||s.longitude===null||!Number.isFinite(Number(s.latitude))||!Number.isFinite(Number(s.longitude)))flush();
+   else segment.push([s.latitude,s.longitude]);
+  });flush();
+ });
+ if(mapped.length){map.fitBounds(L.latLngBounds(mapped.map(s=>[s.latitude,s.longitude])).pad(.12));}
+ document.getElementById("status").textContent=`Showing ${mapped.length} of ${stations.length} stations with coordinates. ${lines.length} metro line records loaded.`;
+}
+load().catch(e=>{console.error(e);document.getElementById("status").textContent="Unable to load Mumbai Metro map data: "+e.message;});
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
