@@ -269,10 +269,13 @@ window.addEventListener("load",()=>{
 function lineCard(line) {
   const first = line.sequence[0]?.name || "Station data pending";
   const last = line.sequence[line.sequence.length - 1]?.name || "Station data pending";
+  const stationSummary = line.sequence.length
+    ? `${line.sequence.length} listed stations · ${line.operationalSequence.length} operational`
+    : "Station sequence not yet verified";
   return `<button class="card" onclick="openLine(${line.id})">
     <div class="line-swatch" style="background:${esc(line.color || "#2457d6")}"></div>
     <div class="top"><b>${esc(line.name)}</b><span class="arrow">›</span></div>
-    <p>${esc(first)} → ${esc(last)}<br>${line.sequence.length} operational stations · ${esc((line.service_status||"operational").replaceAll("_"," "))}</p>
+    <p>${esc(first)} → ${esc(last)}<br>${stationSummary} · ${esc((line.service_status||"operational").replaceAll("_"," "))}</p>
   </button>`;
 }
 
@@ -301,11 +304,13 @@ function openLine(id) {
       <div class="info"><label>STATION RECORDS</label><b>${sequence.length}</b></div>
       <div class="info"><label>OPERATOR</label><b>${esc(line.operator || "Mumbai Metro")}</b></div>
     </div>
+    ${line.source_note ? `<p class="sub">Source note: ${esc(line.source_note)} ${line.source_url ? `<a href="${esc(line.source_url)}" target="_blank" rel="noopener">Official/source document</a>` : ""}</p>` : ""}
     <div class="section">
       <div class="section-head"><h2>Station sequence</h2><small>${sequence.length} stations</small></div>
       ${sequence.length ? `<div class="station-list">${sequence.map((s,i)=>`
         <div class="station">
           <span><b class="station-number">${String(i+1).padStart(2,"0")}</b>${esc(s.name)}
+          <small class="sub">${esc((s.service_status||"operational").replaceAll("_"," "))}</small>
           ${i===0?'<span class="station-count">START</span>':i===sequence.length-1?'<span class="station-count">END</span>':""}</span>
         </div>`).join("")}</div>` : '<div class="empty">Station sequence has not been added yet.</div>'}
     </div>`;
@@ -319,8 +324,9 @@ function buildGraph() {
     graph.get(a).push({to:b,lineId,transferMinutes,isTransfer,isThrough,sourceLineId});
   };
   lines.forEach(line => {
-    for (let i=1;i<line.sequence.length;i++) {
-      const a=line.sequence[i-1].id, b=line.sequence[i].id;
+    const routeSequence=line.operationalSequence || line.sequence.filter(s=>(s.service_status||"operational")==="operational");
+    for (let i=1;i<routeSequence.length;i++) {
+      const a=routeSequence[i-1].id, b=routeSequence[i].id;
       add(a,b,line.id); add(b,a,line.id);
     }
   });
@@ -493,7 +499,7 @@ async function loadMumbaiData() {
   $("dataStatus").textContent="Connecting to Mumbai Metro database…";
   const results=await Promise.all([
     metroDb.from("mumbai_stations").select("id,name,normalized_name,latitude,longitude").order("name"),
-    metroDb.from("mumbai_metro_lines").select("id,name,color,operator,service_status").order("id"),
+    metroDb.from("mumbai_metro_lines").select("id,name,color,operator,service_status,source_url,source_note,source_verified_at").order("id"),
     metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").order("sequence_no"),
     metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes,connection_type,line_a_id,line_b_id,duration_is_estimate"),
     metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note,verification_status,source_url,verified_at").order("min_distance_km"),
@@ -513,14 +519,18 @@ async function loadMumbaiData() {
   fareSlabs=fareRes.data||[];
   trainTimings=timingRes.data||[];
   lines=(lineRes.data||[]).map(line=>{
-    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id && (s.service_status||"operational")==="operational");
+    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id);
     const directions=[...new Set(candidates.map(s=>s.direction||"default"))];
     const selected=directions.includes("forward")?"forward":
       directions.includes("default")?"default":directions[0];
-    const sequence=candidates.filter(s=>(s.direction||"default")===selected)
-      .sort((a,b)=>a.sequence_no-b.sequence_no)
-      .map(s=>stationById.get(s.station_id)).filter(Boolean);
-    return {...line,sequence};
+    const selectedStops=candidates.filter(s=>(s.direction||"default")===selected)
+      .sort((a,b)=>a.sequence_no-b.sequence_no);
+    const sequence=selectedStops.map(s=>{
+      const station=stationById.get(s.station_id);
+      return station?{...station,service_status:s.service_status||"operational"}:null;
+    }).filter(Boolean);
+    const operationalSequence=sequence.filter(s=>s.service_status==="operational");
+    return {...line,sequence,operationalSequence};
   });
   lineById=new Map(lines.map(l=>[l.id,l]));
   buildGraph();
