@@ -7,7 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>cityMetroMap — Mumbai Metro Routes</title>
+<title>cityMetroMap — Mumbai Metro Routes, Map, Fares & Timings</title>
+<meta name="description" content="Explore Mumbai Metro corridors, search stations, plan routes, view fare slabs and available first/last train information, and open the Mumbai Metro map.">
 <style>
 :root{
   --text:#151922; --muted:#697386; --line:#e8ebf0; --soft:#f7f8fa;
@@ -120,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
 <header>
   <div class="header-inner">
     <a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a>
-    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-hi="मुंबई मेट्रो मानचित्र">Mumbai Metro Map</a><a href="mumbai-ticket-fare.html" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="mumbai-latest-news.html" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="mumbai-first-last-metro.html" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="mumbai-metro.html#popular" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
+    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-hi="मुंबई मेट्रो मानचित्र">Mumbai Metro Map</a><a href="#fare" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="#news" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="#firstlast" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="mumbai-metro.html#popular" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
   </div>
 </header>
 
@@ -138,14 +139,15 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
       <button class="card route-button" id="findRouteButton" type="button">FIND ROUTE</button>
       <div id="routeResult" aria-live="polite"></div>
       <p id="dataStatus" class="sub" role="status" style="margin-top:12px">Loading Mumbai Metro data…</p>
+      <p class="sub" style="margin-top:8px">Route suggestions use the station sequences and interchange records currently stored in Supabase. Where a corridor sequence is incomplete, a route may not be available.</p>
     </div>
     <div class="section">
       <div class="section-head"><h2>Explore</h2><small>Choose a service</small></div>
       <div class="grid">
         <button class="card" onclick="location.href='mumbai-metro-map.html'"><div class="top"><b>Mumbai Metro Map</b><span class="arrow">›</span></div><p>Explore the Mumbai Metro network map.</p></button>
-        <button class="card" onclick="location.href='mumbai-ticket-fare.html'"><div class="top"><b>Ticket Fare</b><span class="arrow">›</span></div><p>Calculate an estimated fare for your journey.</p></button>
-        <button class="card" onclick="location.href='mumbai-latest-news.html'"><div class="top"><b>Latest News</b><span class="arrow">›</span></div><p>Metro updates and service announcements in English and Hindi.</p></button>
-        <button class="card" onclick="location.href='mumbai-first-last-metro.html'"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p>Check first and last train timings by station and direction.</p></button>
+        <button class="card" onclick="showView('fare')"><div class="top"><b>Ticket Fare</b><span class="arrow">›</span></div><p>Calculate an estimated fare for your journey.</p></button>
+        <button class="card" onclick="showView('news')"><div class="top"><b>Latest News</b><span class="arrow">›</span></div><p>Metro updates and service announcements in English and Hindi.</p></button>
+        <button class="card" onclick="showView('firstlast')"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p>Check first and last train timings by station and direction.</p></button>
         <button class="card" onclick="showView('upcoming')"><div class="top"><b>Upcoming Metro</b><span class="arrow">›</span></div><p>Mumbai Metro corridors and future expansion.</p></button>
         <button class="card" onclick="showView('popular')"><div class="top"><b>Popular Lines</b><span class="arrow">›</span></div><p>View key network statistics and popular lines.</p></button>
       </div>
@@ -153,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
   </section>
 
   <section id="network" class="view">
-    <div class="detail-head"><div class="eyebrow">Mumbai Metro</div><h1>Metro Network</h1><p class="sub">Explore operational Mumbai Metro corridors and station sequences.</p></div>
+    <div class="detail-head"><div class="eyebrow">Mumbai Metro</div><h1>Metro Network</h1><p class="sub">Explore Mumbai Metro corridors and the station sequence records currently available in the database.</p></div>
     <div class="section"><div class="grid" id="allLines"></div></div>
     
   </section>
@@ -168,32 +170,66 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
     <div class="detail-head"><h1>Ticket Fare</h1><p class="sub">Fare slabs loaded from the Mumbai fare table.</p></div>
     <div id="fareContent" class="section"><div class="empty">Loading fare data…</div></div>
   </section>
-  <section id="news" class="view"><button class="back" onclick="showView('home')">‹ Back</button><div class="detail-head"><h1>Latest News</h1><p class="sub">Verified service updates will appear here when a news source is connected.</p></div></section>
+  <section id="news" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1>Latest News & Service Updates</h1>
+      <p class="sub">Use the official operator channels below for current service notices, commissioning updates, timetable changes and passenger announcements. This page does not display unverified headlines.</p>
+    </div>
+    <div class="section grid">
+      <a class="card" href="https://mmrda.maharashtra.gov.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRDA</b><span class="arrow">↗</span></div>
+        <p>Official updates for MMRDA metro projects and corridors.</p>
+      </a>
+      <a class="card" href="https://www.mmmocl.co.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMMOCL</b><span class="arrow">↗</span></div>
+        <p>Passenger information, fares and operational updates for its metro corridors.</p>
+      </a>
+      <a class="card" href="https://mmrcl.com/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRCL — Aqua Line 3</b><span class="arrow">↗</span></div>
+        <p>Official information for Mumbai Metro Line 3.</p>
+      </a>
+      <a class="card" href="https://www.mumbaimetroone.com/" target="_blank" rel="noopener">
+        <div class="top"><b>Mumbai Metro One</b><span class="arrow">↗</span></div>
+        <p>Official Line 1 passenger information and service notices.</p>
+      </a>
+    </div>
+    <p class="sub section">Always check the relevant operator before travelling. Mumbai's metro corridors are operated by different agencies, so one operator's notice may not apply to every line.</p>
+  </section>
   <section id="firstlast" class="view">
     <button class="back" onclick="showView('home')">‹ Back</button>
     <div class="detail-head"><h1>First and Last Metro</h1><p class="sub">Station-wise timings loaded from the Mumbai timetable table.</p></div>
     <div class="section"><div class="route-field"><label for="timingStation">SELECT STATION</label><input id="timingStation" autocomplete="off" placeholder="Search Mumbai Metro station"><div class="suggestions" id="timingSuggestions" role="listbox"></div></div></div>
     <div id="timingContent" class="section"><div class="empty">Loading train timings…</div></div>
   </section>
-  <section id="popular" class="view"><div class="detail-head"><h1>Popular Lines</h1><p class="sub">Mumbai Metro operational network.</p></div><div class="statbar"><div class="stat"><b id="networkCount">0 lines</b><span>Metro lines in Mumbai database</span></div><div class="stat"><b id="stationCount">0 stations</b><span>Stations in Mumbai database</span></div><div class="stat"><b>Live database</b><span>Data shown from Mumbai-specific tables</span></div></div><div class="section"><div class="grid" id="popularLines"></div></div></section>
+  <section id="popular" class="view"><div class="detail-head"><h1>Popular Lines</h1><p class="sub">Mumbai Metro operational network.</p></div><div class="statbar"><div class="stat"><b id="networkCount">0 lines</b><span>Corridors in Mumbai database</span></div><div class="stat"><b id="stationCount">0 stations</b><span>Station records in Mumbai database</span></div><div class="stat"><b>Live database</b><span>Data shown from Mumbai-specific tables</span></div></div><div class="section"><div class="grid" id="popularLines"></div></div></section>
   <section id="upcoming" class="view">
-    <div class="detail-head"><h1>Upcoming Metro</h1><p class="sub">Mumbai Metro corridors and planned extensions.</p></div>
-    <div class="tabs">
-      <button class="tab active" onclick="filterProjects('all',this)">All</button>
-      <button class="tab" onclick="filterProjects('priority',this)">Near-term corridors</button>
-      <button class="tab" onclick="filterProjects('other',this)">Other extensions</button>
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head">
+      <h1>Upcoming & Under-Development Metro</h1>
+      <p class="sub">Mumbai metro projects are delivered by different authorities. Check the official project pages for current construction status, approvals, opening dates and revised alignments.</p>
     </div>
-    <div id="projects"></div>
-  </section>
-
-  <section id="project" class="view">
-    <button class="back" onclick="showView('upcoming')">‹ Back to Upcoming Metro</button>
-    <div id="projectDetail"></div>
+    <div class="section grid">
+      <a class="card" href="https://mmrda.maharashtra.gov.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRDA projects</b><span class="arrow">↗</span></div>
+        <p>Project and construction updates for MMRDA metro corridors.</p>
+      </a>
+      <a class="card" href="https://www.mmmocl.co.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMMOCL corridors</b><span class="arrow">↗</span></div>
+        <p>Official information for Lines 2A, 2B, 7 and 9.</p>
+      </a>
+      <a class="card" href="https://mmrcl.com/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRCL — Line 3</b><span class="arrow">↗</span></div>
+        <p>Official Aqua Line project and passenger updates.</p>
+      </a>
+    </div>
+    <div class="section">
+      <div class="empty">A verified project-by-project construction tracker has not yet been added to the Mumbai database. No opening dates or completion estimates are shown here unless confirmed by the responsible authority.</div>
+    </div>
   </section>
 
   <section id="route" class="view"><button class="back" onclick="showView('home')">‹ Back to journey planner</button><div class="detail-head"><h1>Find Route</h1><p class="sub">Use the From and To fields on the home page to plan your journey.</p></div><button class="card" style="margin-top:14px" onclick="showView('home')">Go to journey planner ›</button></section>
 </main>
-<footer>cityMetroMap · Find. Route. Travel.</footer>
+<footer>cityMetroMap · Find. Route. Travel. · Mumbai data is provided for planning guidance; verify fares, timings and service status with the relevant operator.</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -225,6 +261,10 @@ function showView(id) {
   if (target) target.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
 }
+window.addEventListener("load",()=>{
+  const initialView=location.hash.slice(1);
+  if(initialView && $(initialView)?.classList.contains("view")) showView(initialView);
+});
 
 function lineCard(line) {
   const first = line.sequence[0]?.name || "Station data pending";
@@ -232,7 +272,7 @@ function lineCard(line) {
   return `<button class="card" onclick="openLine(${line.id})">
     <div class="line-swatch" style="background:${esc(line.color || "#2457d6")}"></div>
     <div class="top"><b>${esc(line.name)}</b><span class="arrow">›</span></div>
-    <p>${esc(first)} → ${esc(last)}<br>${line.sequence.length} stations in database</p>
+    <p>${esc(first)} → ${esc(last)}<br>${line.sequence.length} station records loaded</p>
   </button>`;
 }
 
@@ -258,7 +298,7 @@ function openLine(id) {
       <p class="sub">${esc(sequence[0]?.name || "—")} → ${esc(sequence.at(-1)?.name || "—")}</p>
     </div>
     <div class="info-grid">
-      <div class="info"><label>STATIONS IN DATABASE</label><b>${sequence.length}</b></div>
+      <div class="info"><label>STATION RECORDS</label><b>${sequence.length}</b></div>
       <div class="info"><label>OPERATOR</label><b>${esc(line.operator || "Mumbai Metro")}</b></div>
     </div>
     <div class="section">
@@ -475,9 +515,11 @@ async function loadMumbaiData() {
   setupSuggestions("routeFrom","fromSuggestions");
   setupSuggestions("routeTo","toSuggestions");
   setupSuggestions("timingStation","timingSuggestions",renderTimings);
+  const stopCount=(stopRes.data||[]).length;
+  const mappedCount=stations.filter(s=>Number.isFinite(Number(s.latitude)) && Number.isFinite(Number(s.longitude))).length;
   $("dataStatus").textContent=errors.length
-    ? "Mumbai data loaded with errors; check the console for details."
-    : `Mumbai data connected: ${stations.length} stations · ${lines.length} lines · ${transfers.length} transfers.`;
+    ? `Mumbai data partially loaded: ${stations.length} stations · ${lines.length} lines · ${stopCount} station-sequence records. Some data could not be loaded.`
+    : `Mumbai data connected: ${stations.length} stations · ${lines.length} corridors · ${stopCount} station-sequence records · ${transfers.length} interchange records · ${mappedCount} stations with map coordinates.`;
 }
 
 $("findRouteButton").addEventListener("click",findRouteInline);
