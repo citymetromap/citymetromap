@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
 
   <section id="fare" class="view">
     <button class="back" onclick="showView('home')">‹ Back</button>
-    <div class="detail-head"><h1>Ticket Fare</h1><p class="sub">Fare slabs loaded from the Mumbai fare table.</p></div>
+    <div class="detail-head"><h1>Ticket Fare</h1><p class="sub">Indicative distance slabs only; current operator fares are awaiting independent verification.</p></div>
     <div id="fareContent" class="section"><div class="empty">Loading fare data…</div></div>
   </section>
   <section id="news" class="view">
@@ -314,9 +314,9 @@ function openLine(id) {
 
 function buildGraph() {
   graph = new Map();
-  const add = (a,b,lineId,transferMinutes=0,isTransfer=false) => {
+  const add = (a,b,lineId,transferMinutes=0,isTransfer=false,isThrough=false,sourceLineId=null) => {
     if (!graph.has(a)) graph.set(a, []);
-    graph.get(a).push({to:b,lineId,transferMinutes,isTransfer});
+    graph.get(a).push({to:b,lineId,transferMinutes,isTransfer,isThrough,sourceLineId});
   };
   lines.forEach(line => {
     for (let i=1;i<line.sequence.length;i++) {
@@ -325,8 +325,13 @@ function buildGraph() {
     }
   });
   transfers.forEach(t => {
-    add(t.station_a_id,t.station_b_id,null,Number(t.transfer_minutes || 5),true);
-    add(t.station_b_id,t.station_a_id,null,Number(t.transfer_minutes || 5),true);
+    if(t.connection_type === "through_service") {
+      add(t.station_a_id,t.station_b_id,t.line_b_id,0,false,true,t.line_a_id);
+      add(t.station_b_id,t.station_a_id,t.line_a_id,0,false,true,t.line_b_id);
+    } else {
+      add(t.station_a_id,t.station_b_id,t.line_b_id,Number(t.transfer_minutes || 5),true,false);
+      add(t.station_b_id,t.station_a_id,t.line_a_id,Number(t.transfer_minutes || 5),true,false);
+    }
   });
 }
 
@@ -342,14 +347,15 @@ function findPath(fromId,toId) {
     if(best.has(key)&&best.get(key)<=cur.cost) continue;
     best.set(key,cur.cost);
     for(const edge of graph.get(cur.station)||[]) {
-      const lineChange = edge.isTransfer ? 0 :
+      const lineChange = edge.isTransfer ? 0 : edge.isThrough ?
+        (cur.line!==null && cur.line!==edge.sourceLineId ? 5 : 0) :
         (cur.line!==null && cur.line!==edge.lineId ? 5 : 0);
       const stepCost = edge.isTransfer ? Math.max(1,edge.transferMinutes) : 1;
       queue.push({
         station:edge.to,
-        line:edge.isTransfer ? cur.line : edge.lineId,
+        line:edge.lineId,
         path:[...cur.path,{from:cur.station,to:edge.to,lineId:edge.lineId,
-          isTransfer:edge.isTransfer,transferMinutes:edge.transferMinutes}],
+          isTransfer:edge.isTransfer,isThrough:edge.isThrough,transferMinutes:edge.transferMinutes}],
         cost:cur.cost+stepCost+lineChange
       });
     }
@@ -364,9 +370,16 @@ function renderRoute(path,start,end) {
       segments.push({transfer:true,from:step.from,to:step.to,minutes:step.transferMinutes});
       return;
     }
+    if(step.isThrough) {
+      segments.push({through:true,from:step.from,to:step.to});
+    }
     const last=segments[segments.length-1];
     if(last&&!last.transfer&&last.lineId===step.lineId) last.stations.push(step.to);
-    else segments.push({lineId:step.lineId,stations:[step.from,step.to]});
+    else {
+      if(last&&!last.transfer&&last.lineId!==step.lineId&&last.stations.includes(step.from))
+        segments.push({transfer:true,sameStation:true,from:step.from,to:step.from,minutes:0});
+      segments.push({lineId:step.lineId,stations:[step.from,step.to]});
+    }
   });
   const stationName=id=>stationById.get(id)?.name || "Unknown station";
   $("routeResult").innerHTML=`<div class="route-result">
@@ -376,7 +389,9 @@ function renderRoute(path,start,end) {
       <small>Based on Mumbai station, line and transfer records in Supabase.</small>
     </div></div>
     ${segments.map(seg=>{
+      if(seg.transfer && seg.sameStation) return `<div class="route-step"><b>Change line at ${esc(stationName(seg.from))}</b><p>Interchange at the same station. No separate walking duration is published here.</p></div>`;
       if(seg.transfer) return `<div class="route-step"><b>Interchange / transfer</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · ~${seg.minutes} min planning estimate (not an operator-published interchange time)</p></div>`;
+      if(seg.through) return `<div class="route-step"><b>Continue on integrated Line 7/9 service</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · no train change</p></div>`;
       const line=lineById.get(seg.lineId);
       return `<div class="route-step"><b>${esc(line?.name || "Metro line")}</b>
         <ol class="route-station-list">${seg.stations.map(id=>`<li>${esc(stationName(id))}</li>`).join("")}</ol>
@@ -451,8 +466,8 @@ function renderFare() {
       <span><b>₹${esc(f.weekday_token_fare)}</b> weekday · <b>₹${esc(f.holiday_token_fare)}</b> holiday</span>
     </div>`).join("")}
   </div>
-  <p class="sub section">These distance slabs are for MMMOCL-operated Lines 2A, 7, 9 and 2B only. Line 1 and Aqua Line 3 have separate fare systems. Smart-card discounts are not included here. Confirm the exact fare with the operator before travel.</p>
-  <p class="sub">Operator fare information: <a href="https://www.mmmocl.co.in/fare_table" target="_blank" rel="noopener">MMMOCL fare table</a>.</p>`;
+  <p class="sub section"><b>Unverified fare data:</b> These stored distance slabs are retained for reference only and must not be treated as confirmed current fares. MMRDA project documents include historical/proposed fare structures, which are not proof of the current fare. Lines 1 and 3 have separate fare systems. Check the relevant operator before relying on any amount.</p>
+  <p class="sub">Official operator reference: <a href="https://www.mmmocl.co.in/fare_table" target="_blank" rel="noopener">MMMOCL fare table</a>. The live fare table has not yet been validated against the values shown above.</p>`;
 }
 
 function renderTimings(stationName) {
@@ -468,9 +483,9 @@ function renderTimings(stationName) {
   }
   $("timingContent").innerHTML=`<h2>${esc(station.name)}</h2><div class="station-list section">
     ${rows.map(t=>`<div class="station"><span><b>${esc(lineById.get(t.line_id)?.name || t.direction_label || "Metro")}</b><br><small>${esc(t.day_type)} · ${esc(t.direction_label || "Direction not stated")}</small></span>
-      <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || "—")}</b></span>
+      <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || t.last_train_window || "—")}</b></span>
     </div>`).join("")}
-  </div><p class="sub section">Some MMRDA entries are corridor-wide first-service windows, not station-specific departure times. Check the operator's latest timetable before travel.</p><div class="sub"><a href="https://mmrda.maharashtra.gov.in/en/news-and-announcements/mumbai-metro-introduces-simplified-passenger-friendly-timetables-april-8-new" target="_blank" rel="noopener">MMRDA timetable notice</a></div>
+  </div><p class="sub section">MMRDA timetable entries may be corridor-wide rather than station-specific. A dash means the operator published a time range rather than an exact terminal/station value. Check the operator's latest timetable before travel.</p><div class="sub"><a href="https://mmrda.maharashtra.gov.in/en/news-and-announcements/mumbai-metro-introduces-simplified-passenger-friendly-timetables-april-8-new" target="_blank" rel="noopener">MMRDA timetable notice</a></div>
   </div>`;
 }
 
@@ -480,9 +495,9 @@ async function loadMumbaiData() {
     metroDb.from("mumbai_stations").select("id,name,normalized_name,latitude,longitude").order("name"),
     metroDb.from("mumbai_metro_lines").select("id,name,color,operator,service_status").order("id"),
     metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").order("sequence_no"),
-    metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes"),
-    metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note").order("min_distance_km"),
-    metroDb.from("mumbai_metro_train_timings").select("station_id,line_id,direction_label,day_type,first_train_time,last_train_time,is_verified").order("station_id")
+    metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes,connection_type,line_a_id,line_b_id,duration_is_estimate"),
+    metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note,verification_status,source_url,verified_at").order("min_distance_km"),
+    metroDb.from("mumbai_metro_train_timings").select("station_id,line_id,direction_label,day_type,first_train_time,last_train_time,last_train_window,is_verified").order("station_id")
   ]);
   const labels=["stations","metro lines","line stops","station transfers","fare slabs","train timings"];
   const errors=results.map((r,i)=>r.error?`${labels[i]}: ${r.error.message}`:null).filter(Boolean);
