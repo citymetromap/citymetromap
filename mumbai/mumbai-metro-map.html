@@ -43,7 +43,7 @@ async function load(){
  const [sr,lr,pr]=await Promise.all([
   db.from("mumbai_stations").select("id,name,latitude,longitude,coordinate_source,coordinate_source_ids"),
   db.from("mumbai_metro_lines").select("id,name,color").order("id"),
-  db.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction").order("sequence_no")
+  db.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").eq("service_status","operational").order("sequence_no")
  ]);
  const err=[sr,lr,pr].find(x=>x.error);if(err)throw err.error;
  const stations=sr.data||[],lines=lr.data||[],stops=pr.data||[];

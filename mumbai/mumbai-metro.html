@@ -479,7 +479,7 @@ async function loadMumbaiData() {
   const results=await Promise.all([
     metroDb.from("mumbai_stations").select("id,name,normalized_name,latitude,longitude").order("name"),
     metroDb.from("mumbai_metro_lines").select("id,name,color,operator").order("id"),
-    metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction").order("sequence_no"),
+    metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").order("sequence_no"),
     metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes"),
     metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note").order("min_distance_km"),
     metroDb.from("mumbai_metro_train_timings").select("station_id,line_id,direction_label,day_type,first_train_time,last_train_time,is_verified").order("station_id")
@@ -498,7 +498,7 @@ async function loadMumbaiData() {
   fareSlabs=fareRes.data||[];
   trainTimings=timingRes.data||[];
   lines=(lineRes.data||[]).map(line=>{
-    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id);
+    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id && (s.service_status||"operational")==="operational");
     const directions=[...new Set(candidates.map(s=>s.direction||"default"))];
     const selected=directions.includes("forward")?"forward":
       directions.includes("default")?"default":directions[0];
@@ -515,11 +515,12 @@ async function loadMumbaiData() {
   setupSuggestions("routeFrom","fromSuggestions");
   setupSuggestions("routeTo","toSuggestions");
   setupSuggestions("timingStation","timingSuggestions",renderTimings);
-  const stopCount=(stopRes.data||[]).length;
+  const stopCount=(stopRes.data||[]).filter(s=>(s.service_status||"operational")==="operational").length;
+  const plannedCount=(stopRes.data||[]).filter(s=>s.service_status==="planned").length;
   const mappedCount=stations.filter(s=>Number.isFinite(Number(s.latitude)) && Number.isFinite(Number(s.longitude))).length;
   $("dataStatus").textContent=errors.length
-    ? `Mumbai data partially loaded: ${stations.length} stations · ${lines.length} lines · ${stopCount} station-sequence records. Some data could not be loaded.`
-    : `Mumbai data connected: ${stations.length} stations · ${lines.length} corridors · ${stopCount} station-sequence records · ${transfers.length} interchange records · ${mappedCount} stations with map coordinates.`;
+    ? `Mumbai data partially loaded: ${stations.length} stations · ${lines.length} lines · ${stopCount} operational station-sequence records · ${plannedCount} planned stops. Some data could not be loaded.`
+    : `Mumbai data connected: ${stations.length} stations · ${lines.length} corridors · ${stopCount} operational station-sequence records · ${plannedCount} planned stops · ${transfers.length} interchange records · ${mappedCount} stations with map coordinates.`;
 }
 
 $("findRouteButton").addEventListener("click",findRouteInline);
