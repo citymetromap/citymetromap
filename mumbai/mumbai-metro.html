@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>cityMetroMap — Mumbai Metro Routes</title>
 <style>
 :root{
@@ -108,62 +112,390 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
 @media(max-width:760px){.header-actions{gap:6px}.explore-pill{padding:8px 9px}.explore-dropdown{width:180px}.lang-toggle button{padding:7px 8px}.site-logo{width:175px;max-height:48px}}
 @media(max-width:370px){.site-logo{width:150px}.explore-pill{gap:5px;padding:7px}.lang-toggle button{padding:6px 6px;font-size:12px}.explore-dropdown{right:-35px;width:170px}}
 
-
-.go{width:100%;margin-top:12px;background:#151922;color:#fff;text-align:center;font-weight:700}.go:hover{background:#000}.result{margin-top:16px}.leg{border-left:5px solid;padding:6px 12px;margin-top:12px;line-height:1.6}summary{cursor:pointer;list-style:none}details{align-self:start}details li{font-size:13px;line-height:1.7}@media(max-width:700px){.grid,.info-grid{grid-template-columns:1fr}.site-logo{width:200px}main{padding-left:16px;padding-right:16px}}.actions{display:flex;gap:6px}.menu{position:relative;align-self:center}.menu nav{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--line);border-radius:10px;width:210px;z-index:40}.menu nav a{display:block;padding:10px 14px;color:var(--text);text-decoration:none}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;font-size:14px}.strip{list-style:none;padding:0;margin:12px 0 0;border-left:6px solid}.strip li{padding:5px 0 5px 14px;font-size:14px}@media(max-width:700px){header{height:auto;padding:8px 0}.header-inner{flex-wrap:wrap;gap:8px;padding:0 16px}.menu nav{left:0;right:auto}}</style>
+</style>
+<link rel="manifest" href="../manifest.json">
 </head>
 <body>
-<div class="app"><header><div class="header-inner"><a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a><div class="actions"><details class="menu"><summary class="city-pill">Explore ▾</summary><nav><a href="mumbai-metro.html">Find Metro Route</a><a href="mumbai-metro-map.html">Mumbai Metro Map</a><a href="mumbai-ticket-fare.html">Ticket Fare</a><a href="mumbai-latest-news.html">Latest News</a><a href="mumbai-first-last-metro.html">First and Last Metro</a><a href="mumbai-metro.html#upcoming">Upcoming Metro</a><a href="mumbai-metro.html#popular">Popular Lines</a></nav></details><button type="button" class="city-pill" data-lang="en">English</button><button type="button" class="city-pill" data-lang="hi">हिन्दी</button></div></div></header>
-<main><div class="hero"><h1>Find Route</h1><p class="sub">Plan a journey between Mumbai Metro stations.</p></div>
-<form class="route-planner" id="planner"><div class="info-grid">
-<div class="route-field"><label for="from">FROM</label><input id="from" list="st" placeholder="Search starting station" required></div>
-<div class="route-field"><label for="to">TO</label><input id="to" list="st" placeholder="Search destination station" required></div></div>
-<datalist id="st"></datalist><button class="card go" type="submit">FIND ROUTE</button></form><div id="out" aria-live="polite"></div>
-<div class="section" id="popular"><div class="section-head"><h2>Popular Lines</h2><small>77 stations in service</small></div><div class="grid" id="lines"></div></div>
-<div class="section" id="upcoming"><div class="section-head"><h2>Upcoming Metro</h2></div><div class="grid">
-<div class="card"><b>Lines 4 and 4A: Gaimukh to Cadbury Junction</b><p>10 stations, 10.5 km in Thane. Targeted for December 2026, pending safety approval.</p></div>
-<div class="card"><b>Line 9: Kashigaon to Subhash Chandra Bose Stadium</b><p>4 stations. Targeted for December 2026.</p></div>
-<div class="card"><b>Line 2B: rest of the corridor</b><p>Towards BKC and D N Nagar, opening in stages from 2027.</p></div></div></div><p class="sub section">Station data checked 25 December 2026. Line 4 (Thane) and the rest of Line 9 are not included until they open to passengers. Confirm service status with the operator before travelling.</p></main></div>
+<div class="app">
+<header>
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a>
+    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-hi="मुंबई मेट्रो मानचित्र">Mumbai Metro Map</a><a href="mumbai-ticket-fare.html" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="mumbai-latest-news.html" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="mumbai-first-last-metro.html" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="mumbai-metro.html#popular" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="view active">
+    <div class="hero">
+      <h1>Find Route</h1>
+      <p class="sub">Plan a journey between Mumbai Metro stations.</p>
+    </div>
+    <div class="section route-planner">
+      <div class="info-grid">
+        <div class="route-field"><label for="routeFrom">FROM</label><input id="routeFrom" autocomplete="off" placeholder="Search starting station" aria-label="Starting station"><div class="suggestions" id="fromSuggestions" role="listbox"></div></div>
+        <div class="route-field"><label for="routeTo">TO</label><input id="routeTo" autocomplete="off" placeholder="Search destination station" aria-label="Destination station"><div class="suggestions" id="toSuggestions" role="listbox"></div></div>
+      </div>
+      <button class="card route-button" id="findRouteButton" type="button">FIND ROUTE</button>
+      <div id="routeResult" aria-live="polite"></div>
+      <p id="dataStatus" class="sub" role="status" style="margin-top:12px">Loading Mumbai Metro data…</p>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Explore</h2><small>Choose a service</small></div>
+      <div class="grid">
+        <button class="card" onclick="location.href='mumbai-metro-map.html'"><div class="top"><b>Mumbai Metro Map</b><span class="arrow">›</span></div><p>Explore the Mumbai Metro network map.</p></button>
+        <button class="card" onclick="location.href='mumbai-ticket-fare.html'"><div class="top"><b>Ticket Fare</b><span class="arrow">›</span></div><p>Calculate an estimated fare for your journey.</p></button>
+        <button class="card" onclick="location.href='mumbai-latest-news.html'"><div class="top"><b>Latest News</b><span class="arrow">›</span></div><p>Metro updates and service announcements in English and Hindi.</p></button>
+        <button class="card" onclick="location.href='mumbai-first-last-metro.html'"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p>Check first and last train timings by station and direction.</p></button>
+        <button class="card" onclick="showView('upcoming')"><div class="top"><b>Upcoming Metro</b><span class="arrow">›</span></div><p>Mumbai Metro corridors and future expansion.</p></button>
+        <button class="card" onclick="showView('popular')"><div class="top"><b>Popular Lines</b><span class="arrow">›</span></div><p>View key network statistics and popular lines.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="network" class="view">
+    <div class="detail-head"><div class="eyebrow">Mumbai Metro</div><h1>Metro Network</h1><p class="sub">Explore operational Mumbai Metro corridors and station sequences.</p></div>
+    <div class="section"><div class="grid" id="allLines"></div></div>
+    
+  </section>
+
+  <section id="line" class="view">
+    <button class="back" onclick="showView('network')">‹ Back to Metro Network</button>
+    <div id="lineDetail"></div>
+  </section>
+
+  <section id="fare" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1>Ticket Fare</h1><p class="sub">Fare slabs loaded from the Mumbai fare table.</p></div>
+    <div id="fareContent" class="section"><div class="empty">Loading fare data…</div></div>
+  </section>
+  <section id="news" class="view"><button class="back" onclick="showView('home')">‹ Back</button><div class="detail-head"><h1>Latest News</h1><p class="sub">Verified service updates will appear here when a news source is connected.</p></div></section>
+  <section id="firstlast" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1>First and Last Metro</h1><p class="sub">Station-wise timings loaded from the Mumbai timetable table.</p></div>
+    <div class="section"><div class="route-field"><label for="timingStation">SELECT STATION</label><input id="timingStation" autocomplete="off" placeholder="Search Mumbai Metro station"><div class="suggestions" id="timingSuggestions" role="listbox"></div></div></div>
+    <div id="timingContent" class="section"><div class="empty">Loading train timings…</div></div>
+  </section>
+  <section id="popular" class="view"><div class="detail-head"><h1>Popular Lines</h1><p class="sub">Mumbai Metro operational network.</p></div><div class="statbar"><div class="stat"><b id="networkCount">0 lines</b><span>Metro lines in Mumbai database</span></div><div class="stat"><b id="stationCount">0 stations</b><span>Stations in Mumbai database</span></div><div class="stat"><b>Live database</b><span>Data shown from Mumbai-specific tables</span></div></div><div class="section"><div class="grid" id="popularLines"></div></div></section>
+  <section id="upcoming" class="view">
+    <div class="detail-head"><h1>Upcoming Metro</h1><p class="sub">Mumbai Metro corridors and planned extensions.</p></div>
+    <div class="tabs">
+      <button class="tab active" onclick="filterProjects('all',this)">All</button>
+      <button class="tab" onclick="filterProjects('priority',this)">Near-term corridors</button>
+      <button class="tab" onclick="filterProjects('other',this)">Other extensions</button>
+    </div>
+    <div id="projects"></div>
+  </section>
+
+  <section id="project" class="view">
+    <button class="back" onclick="showView('upcoming')">‹ Back to Upcoming Metro</button>
+    <div id="projectDetail"></div>
+  </section>
+
+  <section id="route" class="view"><button class="back" onclick="showView('home')">‹ Back to journey planner</button><div class="detail-head"><h1>Find Route</h1><p class="sub">Use the From and To fields on the home page to plan your journey.</p></div><button class="card" style="margin-top:14px" onclick="showView('home')">Go to journey planner ›</button></section>
+</main>
+<footer>cityMetroMap · Find. Route. Travel.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const L=[
-["Line 1 · Blue","#1769d2","Versova|D N Nagar|Azad Nagar|Andheri|Western Express Highway|Chakala (J. B. Nagar)|Airport Road|Marol Naka|Saki Naka|Asalpha|Jagruti Nagar|Ghatkopar"],
-["Line 2A · Yellow","#d9a800","Dahisar East|Anand Nagar|Kandarpada|Mandapeshwar|Eksar|Borivali West|Shimpoli|Kandivli West|Dahanukarwadi|Valnai–Meeth Chowky|Malad West|Lower Malad|Bangur Nagar|Goregaon West|Oshiwara|Lower Oshiwara|Andheri West"],
-["Line 2B · Yellow","#d9a800","Maharashtranagar Mandale|Mankhurd|Deonar|Chhatrapati Shivaji Maharaj Chowk (Chembur)|Diamond Garden|Chembur"],
-["Line 3 · Aqua","#0097a7","Aarey JVLR|SEEPZ|MIDC - Andheri|Marol Naka|CSMI Airport T2|Sahar Road|CSMI Airport T1|Santacruz|Bandra Colony|Bandra Kurla Complex|Dharavi|Shitaladevi Mandir|Dadar|Siddhivinayak|Worli|Acharya Atre Chowk|Science Centre|Mahalaxmi|Jagannath Shankar Sheth|Grant Road|Girgaon|Kalbadevi|Chhatrapati Shivaji Maharaj Terminus|Hutatma Chowk|Churchgate|Vidhan Bhavan|Cuffe Parade"],
-["Lines 7 and 9 · Red","#e33b32","Kashigaon|Miragaon|Pandurang Wadi|Dahisar East|Ovaripada|Rashtriya Udyan|Devipada|Magathane|Poisar|Akurli|Kurar|Dindoshi|Aarey|Goregaon East|Jogeshwari East|Mogra|Gundavali"]
-].map(([name,color,s])=>({name,color,s:s.split("|")}));
-const WALK=[["D N Nagar","Andheri West"],["Western Express Highway","Gundavali"]];
-const $=id=>document.getElementById(id), all=[...new Set(L.flatMap(l=>l.s))].sort();
-$("st").innerHTML=all.map(s=>`<option value="${s}">`).join("");
-$("lines").innerHTML=L.map(l=>`<details class="card"><summary><div class="line-swatch" style="background:${l.color}"></div><b>${l.name}</b><p>${l.s[0]} → ${l.s.at(-1)}<br>${l.s.length} stations</p></summary><ol>${l.s.map(s=>`<li>${s}</li>`).join("")}</ol></details>`).join("");
-const G={}, add=(a,b,l)=>{(G[a]??=[]).push([b,l]);(G[b]??=[]).push([a,l])};
-L.forEach((l,i)=>l.s.slice(1).forEach((s,j)=>add(l.s[j],s,i)));
-WALK.forEach(([a,b])=>add(a,b,-1));
-// cost: each stop 1, each change of line 4, each walkway 3
-function route(a,b){
- const q=[{s:a,l:null,c:0,p:[]}], seen=new Set();
- while(q.length){
-  q.sort((x,y)=>x.c-y.c); const n=q.shift();
-  if(n.s===b) return n.p;
-  const k=n.s+"|"+n.l; if(seen.has(k)) continue; seen.add(k);
-  for(const [t,l] of G[n.s]) q.push({s:t,l,p:[...n.p,{a:n.s,b:t,l}],c:n.c+(l<0?3:1+(n.l!==null&&n.l>=0&&n.l!==l?4:0))});
- }
- return null;
+const SUPABASE_URL = "https://dygejgqiajsqtmcnbvjz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";
+const metroDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+
+let stations = [];
+let lines = [];
+let transfers = [];
+let fareSlabs = [];
+let trainTimings = [];
+let stationById = new Map();
+let lineById = new Map();
+let allStations = [];
+let graph = new Map();
+
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $(id);
+  if (target) target.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-const find=v=>{const n=v.trim().toLowerCase(), m=all.filter(s=>s.toLowerCase().includes(n));return all.find(s=>s.toLowerCase()===n)||(n&&m.length===1?m[0]:null)};
-const say=t=>$("out").innerHTML=`<div class="card result"><p>${t}</p></div>`;
-$("planner").onsubmit=e=>{
- e.preventDefault(); const a=find($("from").value), b=find($("to").value);
- if(!a||!b) return say("Choose both stations from the suggestions.");
- if(a===b) return say("Choose two different stations.");
- const p=route(a,b);
- if(!p) return say("There is no all-metro route between these stations. Line 2B (Mandale to Chembur) does not yet connect to the other metro lines, so you will need a train, bus or cab for part of the trip.");
- const legs=[]; p.forEach(x=>{const g=legs.at(-1); if(g&&g.l===x.l){g.b=x.b;g.n++}else legs.push({...x,n:1})});
- const rides=legs.filter(g=>g.l>=0), stops=rides.reduce((t,g)=>t+g.n,0), ch=Math.max(rides.length-1,0);
- $("out").innerHTML=`<div class="card result"><b>${a} → ${b}</b><p>${stops} stops · ${ch} line change${ch===1?"":"s"}</p>${legs.map(g=>{
-  if(g.l<0) return `<div class="leg" style="border-color:#98a2b3">Walk from ${g.a} to ${g.b}</div>`;
-  const l=L[g.l], end=l.s.indexOf(g.b)>l.s.indexOf(g.a)?l.s.at(-1):l.s[0];
-  return `<div class="leg" style="border-color:${l.color}"><b>${l.name}</b> towards ${end}<br>${g.a} → ${g.b} (${g.n} stop${g.n===1?"":"s"})</div>`}).join("")}</div>`;
-};
+
+function lineCard(line) {
+  const first = line.sequence[0]?.name || "Station data pending";
+  const last = line.sequence[line.sequence.length - 1]?.name || "Station data pending";
+  return `<button class="card" onclick="openLine(${line.id})">
+    <div class="line-swatch" style="background:${esc(line.color || "#2457d6")}"></div>
+    <div class="top"><b>${esc(line.name)}</b><span class="arrow">›</span></div>
+    <p>${esc(first)} → ${esc(last)}<br>${line.sequence.length} stations in database</p>
+  </button>`;
+}
+
+function renderLines() {
+  const cards = lines.length
+    ? lines.map(lineCard).join("")
+    : '<div class="empty">No Mumbai Metro lines have been added to mumbai_metro_lines yet.</div>';
+  $("allLines").innerHTML = cards;
+  $("popularLines").innerHTML = cards;
+  $("networkCount").textContent = `${lines.length} lines`;
+  $("stationCount").textContent = `${stations.length} stations`;
+}
+
+function openLine(id) {
+  const line = lineById.get(Number(id));
+  if (!line) return;
+  const sequence = line.sequence;
+  $("lineDetail").innerHTML = `
+    <div class="detail-head">
+      <div class="line-swatch" style="background:${esc(line.color || "#2457d6")};width:100px"></div>
+      <div class="eyebrow">Mumbai Metro</div>
+      <h1>${esc(line.name)}</h1>
+      <p class="sub">${esc(sequence[0]?.name || "—")} → ${esc(sequence.at(-1)?.name || "—")}</p>
+    </div>
+    <div class="info-grid">
+      <div class="info"><label>STATIONS IN DATABASE</label><b>${sequence.length}</b></div>
+      <div class="info"><label>OPERATOR</label><b>${esc(line.operator || "Mumbai Metro")}</b></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Station sequence</h2><small>${sequence.length} stations</small></div>
+      ${sequence.length ? `<div class="station-list">${sequence.map((s,i)=>`
+        <div class="station">
+          <span><b class="station-number">${String(i+1).padStart(2,"0")}</b>${esc(s.name)}
+          ${i===0?'<span class="station-count">START</span>':i===sequence.length-1?'<span class="station-count">END</span>':""}</span>
+        </div>`).join("")}</div>` : '<div class="empty">Station sequence has not been added yet.</div>'}
+    </div>`;
+  showView("line");
+}
+
+function buildGraph() {
+  graph = new Map();
+  const add = (a,b,lineId,transferMinutes=0,isTransfer=false) => {
+    if (!graph.has(a)) graph.set(a, []);
+    graph.get(a).push({to:b,lineId,transferMinutes,isTransfer});
+  };
+  lines.forEach(line => {
+    for (let i=1;i<line.sequence.length;i++) {
+      const a=line.sequence[i-1].id, b=line.sequence[i].id;
+      add(a,b,line.id); add(b,a,line.id);
+    }
+  });
+  transfers.forEach(t => {
+    add(t.station_a_id,t.station_b_id,null,Number(t.transfer_minutes || 5),true);
+    add(t.station_b_id,t.station_a_id,null,Number(t.transfer_minutes || 5),true);
+  });
+}
+
+function findPath(fromId,toId) {
+  if (fromId===toId) return [];
+  const queue=[{station:fromId,line:null,path:[],cost:0}];
+  const best=new Map();
+  while(queue.length) {
+    queue.sort((a,b)=>a.cost-b.cost);
+    const cur=queue.shift();
+    if(cur.station===toId) return cur.path;
+    const key=cur.station+"|"+cur.line;
+    if(best.has(key)&&best.get(key)<=cur.cost) continue;
+    best.set(key,cur.cost);
+    for(const edge of graph.get(cur.station)||[]) {
+      const lineChange = edge.isTransfer ? 0 :
+        (cur.line!==null && cur.line!==edge.lineId ? 5 : 0);
+      const stepCost = edge.isTransfer ? Math.max(1,edge.transferMinutes) : 1;
+      queue.push({
+        station:edge.to,
+        line:edge.isTransfer ? cur.line : edge.lineId,
+        path:[...cur.path,{from:cur.station,to:edge.to,lineId:edge.lineId,
+          isTransfer:edge.isTransfer,transferMinutes:edge.transferMinutes}],
+        cost:cur.cost+stepCost+lineChange
+      });
+    }
+  }
+  return null;
+}
+
+function renderRoute(path,start,end) {
+  const segments=[];
+  path.forEach(step=>{
+    if(step.isTransfer) {
+      segments.push({transfer:true,from:step.from,to:step.to,minutes:step.transferMinutes});
+      return;
+    }
+    const last=segments[segments.length-1];
+    if(last&&!last.transfer&&last.lineId===step.lineId) last.stations.push(step.to);
+    else segments.push({lineId:step.lineId,stations:[step.from,step.to]});
+  });
+  const stationName=id=>stationById.get(id)?.name || "Unknown station";
+  $("routeResult").innerHTML=`<div class="route-result">
+    <h2>Suggested route</h2><p class="sub">${esc(stationName(start))} → ${esc(stationName(end))}</p>
+    <div class="journey-duration"><span class="duration-icon">↗</span><div>
+      <b>${path.filter(x=>!x.isTransfer).length} station-to-station legs</b>
+      <small>Based on Mumbai station, line and transfer records in Supabase.</small>
+    </div></div>
+    ${segments.map(seg=>{
+      if(seg.transfer) return `<div class="route-step"><b>Interchange / transfer</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · ${seg.minutes} min (database value)</p></div>`;
+      const line=lineById.get(seg.lineId);
+      return `<div class="route-step"><b>${esc(line?.name || "Metro line")}</b>
+        <ol class="route-station-list">${seg.stations.map(id=>`<li>${esc(stationName(id))}</li>`).join("")}</ol>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function findRouteInline() {
+  const from=norm($("routeFrom").value), to=norm($("routeTo").value);
+  $("routeResult").innerHTML="";
+  const start=stations.find(s=>norm(s.name)===from);
+  const end=stations.find(s=>norm(s.name)===to);
+  if(!start||!end) {
+    $("routeResult").innerHTML='<div class="empty">Choose both stations from the Mumbai station suggestions.</div>';
+    return;
+  }
+  if(start.id===end.id) {
+    $("routeResult").innerHTML='<div class="empty">Choose two different stations.</div>';
+    return;
+  }
+  const path=findPath(start.id,end.id);
+  if(path===null) {
+    $("routeResult").innerHTML='<div class="empty">No connected route is available in the Mumbai line and transfer data currently stored in Supabase.</div>';
+    return;
+  }
+  renderRoute(path,start.id,end.id);
+}
+
+function setupSuggestions(inputId,boxId,onChoose) {
+  const input=$(inputId), box=$(boxId);
+  if(!input||!box) return;
+  let active=-1,items=[];
+  function close(){box.classList.remove("show");box.innerHTML="";active=-1;}
+  function render(){
+    const q=norm(input.value);
+    if(!q){close();return;}
+    items=allStations.filter(s=>norm(s).includes(q)).slice(0,10);
+    box.innerHTML=items.length
+      ? items.map((s,i)=>`<button type="button" class="suggestion" data-i="${i}">${esc(s)}</button>`).join("")
+      : '<div class="suggestion suggestion-empty">No matching station in Mumbai data.</div>';
+    box.classList.add("show");
+    box.querySelectorAll("[data-i]").forEach(btn=>btn.addEventListener("click",()=>{
+      const value=items[Number(btn.dataset.i)];
+      input.value=value; close(); if(onChoose) onChoose(value);
+    }));
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",render);
+  input.addEventListener("keydown",e=>{
+    const buttons=[...box.querySelectorAll("button[data-i]")];
+    if(e.key==="Escape"){close();return;}
+    if(e.key==="ArrowDown"&&buttons.length){
+      e.preventDefault(); active=Math.min(active+1,buttons.length-1);
+      buttons.forEach((b,i)=>b.classList.toggle("active",i===active));
+    }
+    if(e.key==="Enter"&&active>=0&&items[active]){
+      e.preventDefault(); input.value=items[active]; close(); if(onChoose) onChoose(items[active]);
+    }
+  });
+  document.addEventListener("click",e=>{if(e.target!==input&&!box.contains(e.target))close();});
+}
+
+function renderFare() {
+  if(!fareSlabs.length) {
+    $("fareContent").innerHTML='<div class="empty">No Mumbai fare slabs have been added to mumbai_metro_fare_slabs yet.</div>';
+    return;
+  }
+  $("fareContent").innerHTML=`<div class="station-list">
+    ${fareSlabs.map(f=>`<div class="station">
+      <span>${esc(f.min_distance_km)}–${f.max_distance_km===null?"Above":esc(f.max_distance_km)} km</span>
+      <span><b>₹${esc(f.weekday_token_fare)}</b> weekday · <b>₹${esc(f.holiday_token_fare)}</b> holiday</span>
+    </div>`).join("")}
+  </div><p class="sub section">Smart-card discount: ${esc(fareSlabs[0].smart_card_discount_percent ?? "—")}% where applicable. Check operator terms before travel.</p>`;
+}
+
+function renderTimings(stationName) {
+  const station=stations.find(s=>norm(s.name)===norm(stationName));
+  if(!station) {
+    $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
+    return;
+  }
+  const rows=trainTimings.filter(t=>t.station_id===station.id);
+  if(!rows.length) {
+    $("timingContent").innerHTML='<div class="empty">No first/last train timings have been added for this station yet.</div>';
+    return;
+  }
+  $("timingContent").innerHTML=`<h2>${esc(station.name)}</h2><div class="station-list section">
+    ${rows.map(t=>`<div class="station"><span><b>${esc(lineById.get(t.line_id)?.name || t.direction_label || "Metro")}</b><br><small>${esc(t.day_type)} · ${esc(t.direction_label || "Direction not stated")}</small></span>
+      <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || "—")}</b></span>
+    </div>`).join("")}
+  </div>`;
+}
+
+async function loadMumbaiData() {
+  $("dataStatus").textContent="Connecting to Mumbai Metro database…";
+  const results=await Promise.all([
+    metroDb.from("mumbai_stations").select("id,name,normalized_name,latitude,longitude").order("name"),
+    metroDb.from("mumbai_metro_lines").select("id,name,color,operator").order("id"),
+    metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction").order("sequence_no"),
+    metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes"),
+    metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note").order("min_distance_km"),
+    metroDb.from("mumbai_metro_train_timings").select("station_id,line_id,direction_label,day_type,first_train_time,last_train_time,is_verified").order("station_id")
+  ]);
+  const labels=["stations","metro lines","line stops","station transfers","fare slabs","train timings"];
+  const errors=results.map((r,i)=>r.error?`${labels[i]}: ${r.error.message}`:null).filter(Boolean);
+  if(errors.length) {
+    $("dataStatus").textContent="Could not load some Mumbai data: "+errors.join(" · ");
+    console.error("Mumbai Supabase data errors",errors);
+  }
+  const [stationRes,lineRes,stopRes,transferRes,fareRes,timingRes]=results;
+  stations=stationRes.data||[];
+  stationById=new Map(stations.map(s=>[s.id,s]));
+  allStations=stations.map(s=>s.name).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  transfers=transferRes.data||[];
+  fareSlabs=fareRes.data||[];
+  trainTimings=timingRes.data||[];
+  lines=(lineRes.data||[]).map(line=>{
+    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id);
+    const directions=[...new Set(candidates.map(s=>s.direction||"default"))];
+    const selected=directions.includes("forward")?"forward":
+      directions.includes("default")?"default":directions[0];
+    const sequence=candidates.filter(s=>(s.direction||"default")===selected)
+      .sort((a,b)=>a.sequence_no-b.sequence_no)
+      .map(s=>stationById.get(s.station_id)).filter(Boolean);
+    return {...line,sequence};
+  });
+  lineById=new Map(lines.map(l=>[l.id,l]));
+  buildGraph();
+  renderLines();
+  renderFare();
+  $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
+  setupSuggestions("routeFrom","fromSuggestions");
+  setupSuggestions("routeTo","toSuggestions");
+  setupSuggestions("timingStation","timingSuggestions",renderTimings);
+  $("dataStatus").textContent=errors.length
+    ? "Mumbai data loaded with errors; check the console for details."
+    : `Mumbai data connected: ${stations.length} stations · ${lines.length} lines · ${transfers.length} transfers.`;
+}
+
+$("findRouteButton").addEventListener("click",findRouteInline);
+const toggle=$("exploreToggle"),dropdown=$("exploreDropdown");
+if(toggle&&dropdown) toggle.addEventListener("click",()=>{
+  const open=dropdown.classList.toggle("open");
+  toggle.setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-lang]").forEach(b=>{
+    b.classList.toggle("active",b===btn);
+    b.setAttribute("aria-pressed",String(b===btn));
+  });
+  document.documentElement.lang=btn.dataset.lang;
+  if(window.siteTranslateTo) window.siteTranslateTo(btn.dataset.lang);
+}));
+
+loadMumbaiData().catch(error=>{
+  console.error(error);
+  $("dataStatus").textContent="Unable to connect to Mumbai Metro database. Please try again later.";
+});
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
 <script>
@@ -178,18 +510,13 @@ $("planner").onsubmit=e=>{
   var attempts=0;
   var timer=setInterval(function(){
    var select=document.querySelector('.goog-te-combo');
-   if(select){
-    select.value=lang;
-    select.dispatchEvent(new Event('change'));
-    clearInterval(timer);
-   } else if(++attempts>40){clearInterval(timer);console.warn('Translation service did not load.');}
+   if(select){select.value=lang;select.dispatchEvent(new Event('change'));clearInterval(timer);}
+   else if(++attempts>40){clearInterval(timer);}
   },250);
  };
  document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-lang]');
-  if(!btn)return;
-  var lang=btn.dataset.lang;
-  if(lang==='hi'||lang==='en')window.siteTranslateTo(lang);
+  if(btn)window.siteTranslateTo(btn.dataset.lang);
  });
 })();
 </script>
