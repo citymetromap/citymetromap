@@ -336,7 +336,7 @@ function renderRoute(path,start,end) {
       <small>Based on Mumbai station, line and transfer records in Supabase.</small>
     </div></div>
     ${segments.map(seg=>{
-      if(seg.transfer) return `<div class="route-step"><b>Interchange / transfer</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · ${seg.minutes} min (database value)</p></div>`;
+      if(seg.transfer) return `<div class="route-step"><b>Interchange / transfer</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · ~${seg.minutes} min planning estimate (not an operator-published interchange time)</p></div>`;
       const line=lineById.get(seg.lineId);
       return `<div class="route-step"><b>${esc(line?.name || "Metro line")}</b>
         <ol class="route-station-list">${seg.stations.map(id=>`<li>${esc(stationName(id))}</li>`).join("")}</ol>
@@ -410,7 +410,9 @@ function renderFare() {
       <span>${esc(f.min_distance_km)}–${f.max_distance_km===null?"Above":esc(f.max_distance_km)} km</span>
       <span><b>₹${esc(f.weekday_token_fare)}</b> weekday · <b>₹${esc(f.holiday_token_fare)}</b> holiday</span>
     </div>`).join("")}
-  </div><p class="sub section">Smart-card discount: ${esc(fareSlabs[0].smart_card_discount_percent ?? "—")}% where applicable. Check operator terms before travel.</p>`;
+  </div>
+  <p class="sub section">These distance slabs are for MMMOCL-operated Lines 2A, 7, 9 and 2B only. Line 1 and Aqua Line 3 have separate fare systems. Smart-card discounts are not included here. Confirm the exact fare with the operator before travel.</p>
+  <p class="sub">Operator fare information: <a href="https://www.mmmocl.co.in/fare_table" target="_blank" rel="noopener">MMMOCL fare table</a>.</p>`;
 }
 
 function renderTimings(stationName) {
@@ -428,6 +430,7 @@ function renderTimings(stationName) {
     ${rows.map(t=>`<div class="station"><span><b>${esc(lineById.get(t.line_id)?.name || t.direction_label || "Metro")}</b><br><small>${esc(t.day_type)} · ${esc(t.direction_label || "Direction not stated")}</small></span>
       <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || "—")}</b></span>
     </div>`).join("")}
+  </div><p class="sub section">Some MMRDA entries are corridor-wide first-service windows, not station-specific departure times. Check the operator's latest timetable before travel.</p><div class="sub"><a href="https://mmrda.maharashtra.gov.in/en/news-and-announcements/mumbai-metro-introduces-simplified-passenger-friendly-timetables-april-8-new" target="_blank" rel="noopener">MMRDA timetable notice</a></div>
   </div>`;
 }
 
