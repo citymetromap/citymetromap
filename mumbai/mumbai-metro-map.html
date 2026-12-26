@@ -5,7 +5,21 @@
 <title>Interactive Mumbai Metro Map | cityMetroMap</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--ink:#172033;--muted:#687386;--line:#e6eaf0;--blue:#2457d6;--bg:#f6f8fb}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff}.brand{font-weight:850;color:var(--ink);text-decoration:none;letter-spacing:-.3px}header a:last-child{color:var(--blue);text-decoration:none;font-size:14px}.wrap{max-width:1500px;margin:auto;padding:22px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}h1{font-size:26px;letter-spacing:-.6px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:5px 0 12px}.search{position:relative;flex:1;min-width:230px;max-width:420px}.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:inherit;outline:none}.search input:focus{border-color:#8ba7ef;box-shadow:0 0 0 3px #2457d614}button{font:inherit;cursor:pointer}.action{height:42px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#273247}.action:hover{background:#f7f9fc}.map-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:13px;align-items:stretch}.side{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;max-height:calc(100vh - 220px);overflow:auto}.side h2{font-size:14px;margin:2px 0 10px}.filter{display:flex;align-items:center;gap:8px;padding:8px 5px;border-bottom:1px solid #f0f2f5;font-size:13px}.filter:last-child{border:0}.filter input{accent-color:var(--blue)}.swatch{width:10px;height:10px;border-radius:50%;flex:none}.count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.divider{height:1px;background:var(--line);margin:12px 0}.small{font-size:12px;color:var(--muted);line-height:1.55}.mapbox{min-width:0}#map{height:calc(100vh - 220px);min-height:510px;border:1px solid var(--line);border-radius:13px;z-index:1}.routebox{border:1px solid var(--line);border-radius:13px;padding:14px;margin:14px 0;background:#fff}.routebox h2{font-size:15px;margin:0 0 10px}.route-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.route-controls label{display:block;font-size:12px;color:var(--muted)}.route-controls select{display:block;width:100%;height:40px;margin-top:5px;border:1px solid var(--line);border-radius:9px;padding:0 9px;background:#fff;color:var(--ink);font:inherit}.route-result{font-size:13px;line-height:1.6;margin-top:10px;color:#344054}.route-result ol{padding-left:20px;margin:6px 0}.route-result li{margin:5px 0}.route-highlight{filter:drop-shadow(0 0 4px #fff)}@media(max-width:760px){.route-controls{grid-template-columns:1fr 1fr}.route-controls button{grid-column:1/-1}}.status{font-size:12px;color:var(--muted);margin:10px 2px}.note{background:#fff8e8;border:1px solid #f0dfb7;border-radius:10px;padding:10px 12px;font-size:12px;color:#665020;line-height:1.5;margin-top:12px}.leaflet-popup-content{line-height:1.55}.pill{display:inline-block;border-radius:99px;padding:2px 7px;background:#edf2ff;color:#2749a5;font-size:11px;font-weight:650}.pill.planned{background:#fff1db;color:#875000}.empty{color:var(--muted);font-size:13px;padding:8px 3px}.search-results{position:absolute;top:45px;left:0;right:0;z-index:1000;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #15213b1a;max-height:240px;overflow:auto;display:none}.result{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font-size:13px}.result:hover{background:#f4f7fc}.result small{display:block;color:var(--muted);margin-top:2px}@media(max-width:760px){header{height:58px;padding:0 14px}.wrap{padding:14px}h1{font-size:22px}.map-layout{grid-template-columns:1fr}.side{max-height:none;order:2}.side .filters{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#map{height:65vh;min-height:430px}.search{max-width:none;width:100%}.tools{align-items:stretch}.action{flex:1}}
+:root{--ink:#172033;--muted:#687386;--line:#e6eaf0;--blue:#2457d6;--bg:#f6f8fb}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff}.brand{font-weight:850;color:var(--ink);text-decoration:none;letter-spacing:-.3px}header a:last-child{color:var(--blue);text-decoration:none;font-size:14px}.wrap{max-width:1500px;margin:auto;padding:22px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}h1{font-size:26px;letter-spacing:-.6px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:5px 0 12px}.search{position:relative;flex:1;min-width:230px;max-width:420px}.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:inherit;outline:none}.search input:focus{border-color:#8ba7ef;box-shadow:0 0 0 3px #2457d614}button{font:inherit;cursor:pointer}.action{height:42px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#273247}.action:hover{background:#f7f9fc}.map-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:13px;align-items:stretch}.side{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;max-height:calc(100vh - 220px);overflow:auto}.side h2{font-size:14px;margin:2px 0 10px}.filter{display:flex;align-items:center;gap:8px;padding:8px 5px;border-bottom:1px solid #f0f2f5;font-size:13px}.filter:last-child{border:0}.filter input{accent-color:var(--blue)}.swatch{width:10px;height:10px;border-radius:50%;flex:none}.count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.divider{height:1px;background:var(--line);margin:12px 0}.small{font-size:12px;color:var(--muted);line-height:1.55}.mapbox{min-width:0}#map{height:calc(100vh - 220px);min-height:510px;border:1px solid var(--line);border-radius:13px;z-index:1}.routebox{border:1px solid var(--line);border-radius:13px;padding:14px;margin:14px 0;background:#fff}.routebox h2{font-size:15px;margin:0 0 10px}.route-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.route-controls label{display:block;font-size:12px;color:var(--muted)}.route-controls select{display:block;width:100%;height:40px;margin-top:5px;border:1px solid var(--line);border-radius:9px;padding:0 9px;background:#fff;color:var(--ink);font:inherit}.route-result{font-size:13px;line-height:1.6;margin-top:10px;color:#344054}.route-result ol{padding-left:20px;margin:6px 0}.route-result li{margin:5px 0}.route-highlight{filter:drop-shadow(0 0 4px #fff)}.route-number-icon{background:transparent;border:0}.route-number-icon span{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border:2px solid #fff;border-radius:50%;background:#172033;color:#fff;font-size:12px;font-weight:800;box-shadow:0 2px 7px #0005}.journey-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.journey-actions .action{height:38px;font-size:12px}.journey-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 11px;background:#f4f7fc;border-radius:9px}.journey-summary span,.journey-count{font-size:12px;color:#687386}.journey-legs{margin-top:10px}.journey-leg{border:1px solid #e6eaf0;border-radius:10px;padding:10px 11px;margin:8px 0}.journey-leg-head{display:flex;align-items:center;gap:8px;font-size:13px}.journey-line-dot{width:10px;height:10px;border-radius:50%;flex:none}.journey-count{margin-left:auto}.journey-endpoints{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:13px}.journey-endpoints span{font-size:11px;color:#687386}.journey-leg details{font-size:12px;color:#475467}.journey-leg summary{cursor:pointer;color:#2457d6}.station-sequence{columns:2;padding-left:21px;margin:8px 0}.station-sequence li{break-inside:avoid;padding:2px 0}.journey-change{display:flex;align-items:center;gap:10px;padding:4px 13px;color:#475467;font-size:12px}.change-symbol{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#edf2ff;color:#2457d6;font-size:17px}.journey-disclaimer{display:block;margin-top:10px;color:#687386;line-height:1.5}@media(max-width:480px){.station-sequence{columns:1}.journey-summary{display:block}.journey-summary span{display:block;margin-top:3px}.journey-actions{display:grid;grid-template-columns:1fr 1fr}.journey-actions .action{width:100%;padding:0 8px}}@media(max-width:760px){.route-controls{grid-template-columns:1fr 1fr}.route-controls button{grid-column:1/-1}}.station-panel{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;background:#fff}.station-panel-empty{font-size:13px;color:var(--muted)}.station-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.station-panel h2{font-size:17px;margin:0 0 5px}.station-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.station-detail{background:#f7f9fc;border-radius:9px;padding:10px}.station-detail b{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-bottom:3px}.station-detail span{font-size:13px;overflow-wrap:anywhere}.station-links{font-size:12px;line-height:1.6;margin-top:11px}.nearby-section{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.facilities-section{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.facilities-section h3{font-size:13px;margin:0 0 8px}.facility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.facility-item{border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}.facility-item strong{display:block;font-size:12px}.facility-item span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.facility-status{display:inline-block;margin-top:6px;border-radius:20px;padding:2px 7px;background:#fff1db;color:#805000;font-size:10px;font-weight:650}@media(max-width:600px){.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.nearby-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.nearby-head b{font-size:13px}.nearby-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.nearby-item{padding:9px 10px;border:1px solid var(--line);border-radius:9px;min-width:0}.nearby-item strong{display:block;font-size:12px;line-height:1.4}.nearby-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.nearby-item a{font-size:11px;color:var(--blue)}.nearby-message{font-size:12px;color:var(--muted);margin-top:9px}@media(max-width:480px){.nearby-list{grid-template-columns:1fr}}.station-links a{color:var(--blue)}.station-panel .pill{margin-right:4px}@media(max-width:480px){.station-panel-grid{grid-template-columns:1fr}}.status{font-size:12px;color:var(--muted);margin:10px 2px}.note{background:#fff8e8;border:1px solid #f0dfb7;border-radius:10px;padding:10px 12px;font-size:12px;color:#665020;line-height:1.5;margin-top:12px}.leaflet-popup-content{line-height:1.55}.pill{display:inline-block;border-radius:99px;padding:2px 7px;background:#edf2ff;color:#2749a5;font-size:11px;font-weight:650}.pill.planned{background:#fff1db;color:#875000}.empty{color:var(--muted);font-size:13px;padding:8px 3px}.search-results{position:absolute;top:45px;left:0;right:0;z-index:1000;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #15213b1a;max-height:240px;overflow:auto;display:none}.result{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font-size:13px}.result:hover{background:#f4f7fc}.result small{display:block;color:var(--muted);margin-top:2px}@media(max-width:760px){header{height:58px;padding:0 14px}.wrap{padding:14px}h1{font-size:22px}.map-layout{grid-template-columns:1fr}.side{max-height:none;order:2}.side .filters{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#map{height:65vh;min-height:430px}.search{max-width:none;width:100%}.tools{align-items:stretch}.action{flex:1}}
+
+@media print{
+ body{background:#fff!important;color:#111!important;font-size:11pt}
+ header,.tools,.side,.route-controls,.note,.station-panel,.status,#map,.heading{display:none!important}
+ .wrap{max-width:none!important;padding:0!important;margin:0!important}
+ .routebox{border:0!important;padding:0!important;margin:0!important}
+ .routebox h2{font-size:17pt!important}
+ #routeResult{display:block!important}
+ .journey-actions{display:none!important}
+ .journey-summary,.journey-leg{break-inside:avoid;border:1px solid #bbb!important;background:#fff!important}
+ .journey-leg{margin:8px 0!important}
+ .journey-disclaimer,.small{color:#444!important}
+ a{color:#111!important;text-decoration:none!important}
+}
 </style>
 </head>
 <body>
@@ -24,7 +38,11 @@
  </section>
  <div class="map-layout">
   <aside class="side"><h2>Metro corridors</h2><div id="lineFilters" class="filters"><div class="empty">Loading corridors…</div></div><div class="divider"></div><h2>Station display</h2><label class="filter"><input id="operationalOnly" type="checkbox" checked> Operational stations only</label><p class="small">Planned and under-construction station markers appear only when verified coordinates are available.</p><div class="divider"></div><div class="small" id="coverage">Loading station coverage…</div></aside>
-  <section class="mapbox"><div id="map" aria-label="Interactive geographic map of Mumbai Metro stations and lines"></div><div class="status" id="status" role="status">Loading Mumbai Metro data…</div></section>
+  <section class="mapbox">
+   <div id="map" aria-label="Interactive geographic map of Mumbai Metro stations and lines"></div>
+   <div class="status" id="status" role="status">Loading Mumbai Metro data…</div>
+   <section class="station-panel" id="stationPanel" aria-live="polite"><div class="station-panel-empty">Select any mapped station on the map to view its details.</div></section>
+  </section>
  </div>
  <div class="note"><b>Data and map limitations:</b> Station markers use coordinates stored in the Mumbai-specific database. Corridor segments are drawn only between consecutive operational stations with coordinates; gaps are deliberately left where coordinates are missing. Planned stations without verified coordinates are not placed approximately. OpenStreetMap © contributors.</div>
 </main>
@@ -37,19 +55,158 @@ const map=L.map('map',{preferCanvas:true}).setView([19.18,72.86],11);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const fallbackColors={'Line 1':'#1769d2','Line 2A':'#d9a800','Line 2B':'#b58b00','Line 3':'#0097a7','Line 4':'#2e8b57','Line 4A':'#4a9b6e','Line 5':'#ef7d00','Line 6':'#e86ca8','Line 7':'#e33b32','Line 7A':'#c62828','Line 8':'#536d9b','Line 9':'#d94a45','Line 10':'#f28c00','Line 11':'#795548','Line 12A':'#e0a000','Line 12':'#f28c00','Line 13':'#7c5cc4','Line 14':'#008b8b'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let allStations=[],allLines=[],allStops=[],allTransfers=[],stationLayers=[],lineLayers=new Map(),stationById=new Map(),lineById=new Map(),markerByStation=new Map(),routeLayers=[];
+let allStations=[],allLines=[],allStops=[],allTransfers=[],allTrainTimings=[],allFareSlabs=[],stationLayers=[],lineLayers=new Map(),stationById=new Map(),lineById=new Map(),markerByStation=new Map(),routeLayers=[];
 function colorFor(line){if(line.color)return line.color;const key=(line.name||'').match(/Line\s*\d+A?/i)?.[0];return fallbackColors[key]||'#52647d'}
 function isMapped(s){return s.latitude!==null&&s.longitude!==null&&Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude))}
 function isOperational(s,lineStops){return lineStops.some(x=>x.station_id===s.id&&x.service_status==='operational')}
 function clearLayers(){stationLayers.forEach(x=>map.removeLayer(x));stationLayers=[];lineLayers.forEach(x=>map.removeLayer(x));lineLayers.clear();markerByStation.clear()}
 function render(){clearLayers();const active=new Set([...document.querySelectorAll('[data-line-check]:checked')].map(x=>Number(x.dataset.lineCheck)));const onlyOp=document.getElementById('operationalOnly').checked;const visibleStops=allStops.filter(x=>active.has(x.line_id));
  const lineStopByStation=new Map();visibleStops.forEach(x=>{if(!lineStopByStation.has(x.station_id))lineStopByStation.set(x.station_id,[]);lineStopByStation.get(x.station_id).push(x)});
- allStations.filter(isMapped).forEach(s=>{const refs=lineStopByStation.get(s.id)||[];if(!refs.length)return;const op=isOperational(s,refs);if(onlyOp&&!op)return;const primary=refs[0],line=lineById.get(primary.line_id),col=colorFor(line||{});const marker=L.circleMarker([Number(s.latitude),Number(s.longitude)],{radius:op?6:5,color:'#fff',weight:2,fillColor:col,fillOpacity:op?1:.72,dashArray:op?null:'3 3'});const lineNames=[...new Set(refs.map(x=>lineById.get(x.line_id)?.name).filter(Boolean))];const src=s.coordinate_source||'Not specified';marker.bindPopup(`<b>${esc(s.name)}</b><br><span class="pill ${op?'':'planned'}">${op?'Operational':'Planned / non-operational'}</span><br><small>Corridor${lineNames.length>1?'s':''}: ${lineNames.map(esc).join(', ')}</small><br><small>Coordinate source: ${esc(src)}</small>${s.coordinate_source_url?`<br><a href="${esc(s.coordinate_source_url)}" target="_blank" rel="noopener">Coordinate source</a>`:''}${s.coordinate_source_ids?`<br><small>OSM IDs: ${esc(s.coordinate_source_ids)}</small>`:''}`);marker.addTo(map);stationLayers.push(marker);if(!markerByStation.has(s.id))markerByStation.set(s.id,marker)});
+ allStations.filter(isMapped).forEach(s=>{const refs=lineStopByStation.get(s.id)||[];if(!refs.length)return;const op=isOperational(s,refs);if(onlyOp&&!op)return;const primary=refs[0],line=lineById.get(primary.line_id),col=colorFor(line||{});const marker=L.circleMarker([Number(s.latitude),Number(s.longitude)],{radius:op?6:5,color:'#fff',weight:2,fillColor:col,fillOpacity:op?1:.72,dashArray:op?null:'3 3'});const lineNames=[...new Set(refs.map(x=>lineById.get(x.line_id)?.name).filter(Boolean))];const src=s.coordinate_source||'Not specified';marker.bindPopup(`<b>${esc(s.name)}</b><br><span class="pill ${op?'':'planned'}">${op?'Operational':'Planned / non-operational'}</span><br><small>Corridor${lineNames.length>1?'s':''}: ${lineNames.map(esc).join(', ')}</small><br><small>Coordinate source: ${esc(src)}</small>${s.coordinate_source_url?`<br><a href="${esc(s.coordinate_source_url)}" target="_blank" rel="noopener">Coordinate source</a>`:''}${s.coordinate_source_ids?`<br><small>OSM IDs: ${esc(s.coordinate_source_ids)}</small>`:''}`);marker.on('click',()=>showStationDetails(s));marker.addTo(map);stationLayers.push(marker);if(!markerByStation.has(s.id))markerByStation.set(s.id,marker)});
  allLines.forEach(line=>{if(!active.has(line.id))return;const rows=visibleStops.filter(x=>x.line_id===line.id).sort((a,b)=>a.sequence_no-b.sequence_no);const dir=rows.filter(x=>(x.direction||'default')===(rows.some(y=>y.direction==='forward')?'forward':'default'));let seg=[];const flush=()=>{if(seg.length>1){const pl=L.polyline(seg,{color:colorFor(line),weight:5,opacity:.86,lineCap:'round',lineJoin:'round'}).addTo(map);if(!lineLayers.has(line.id))lineLayers.set(line.id,[]);lineLayers.get(line.id).push(pl)}seg=[]};dir.forEach(stop=>{const s=stationById.get(stop.station_id);if(!s||stop.service_status!=='operational'||!isMapped(s)){flush();return}seg.push([Number(s.latitude),Number(s.longitude)])});flush()});
  const shown=stationLayers.length;document.getElementById('status').textContent=`Showing ${shown} mapped stations across ${active.size} selected corridors. Only consecutive operational stops with coordinates are connected.`;
 }
+
+function stationLines(stationId){
+ const refs=allStops.filter(x=>x.station_id===stationId);
+ const unique=[...new Set(refs.map(x=>x.line_id))];
+ return unique.map(id=>({line:lineById.get(id),statuses:[...new Set(refs.filter(x=>x.line_id===id).map(x=>x.service_status))]})).filter(x=>x.line);
+}
+
+let nearbyRequestToken=0;
+function haversineKm(lat1,lon1,lat2,lon2){
+ const rad=v=>v*Math.PI/180, dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function nearbyCategory(tags){
+ if(tags.amenity)return tags.amenity.replace(/_/g,' ');
+ if(tags.tourism)return tags.tourism.replace(/_/g,' ');
+ if(tags.historic)return tags.historic.replace(/_/g,' ');
+ if(tags.leisure)return tags.leisure.replace(/_/g,' ');
+ if(tags.shop)return 'shop';
+ if(tags.public_transport)return 'public transport';
+ return 'place';
+}
+async function loadNearbyPlaces(station,container){
+ const token=++nearbyRequestToken;
+ const list=container.querySelector('.nearby-list');
+ const message=container.querySelector('.nearby-message');
+ const button=container.querySelector('[data-nearby-load]');
+ button.disabled=true;button.textContent='Searching…';
+ message.textContent='Searching OpenStreetMap for named places within 1.2 km…';
+ list.innerHTML='';
+ const lat=Number(station.latitude),lon=Number(station.longitude);
+ const query=`[out:json][timeout:25];(nwr(around:1200,${lat},${lon})["name"]["amenity"];nwr(around:1200,${lat},${lon})["name"]["tourism"];nwr(around:1200,${lat},${lon})["name"]["historic"];nwr(around:1200,${lat},${lon})["name"]["leisure"];nwr(around:1200,${lat},${lon})["name"]["shop"];nwr(around:1200,${lat},${lon})["name"]["public_transport"];);out center tags;`;
+ try{
+  const response=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query)});
+  if(!response.ok)throw new Error(`OpenStreetMap service returned ${response.status}`);
+  const data=await response.json();
+  if(token!==nearbyRequestToken)return;
+  const items=(data.elements||[]).map(el=>{
+   const tags=el.tags||{},point=el.center||el;
+   if(!tags.name||!Number.isFinite(point.lat)||!Number.isFinite(point.lon))return null;
+   return {name:tags.name,category:nearbyCategory(tags),distance:haversineKm(lat,lon,point.lat,point.lon),lat:point.lat,lon:point.lon,type:el.type,id:el.id};
+  }).filter(Boolean);
+  const unique=[...new Map(items.map(x=>[`${x.name.toLowerCase()}|${x.category}`,x])).values()].sort((a,b)=>a.distance-b.distance).slice(0,12);
+  if(!unique.length){message.textContent='No named nearby places were returned. OpenStreetMap coverage may be incomplete.';}
+  else{
+   message.textContent=`${unique.length} nearby mapped places · within 1.2 km · straight-line distance`;
+   list.innerHTML=unique.map(x=>`<article class="nearby-item"><strong>${esc(x.name)}</strong><small>${esc(x.category)} · ${Math.round(x.distance*1000)} m away</small><a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(lat+','+lon)}&destination=${encodeURIComponent(x.lat+','+x.lon)}&travelmode=walking" target="_blank" rel="noopener">Walking directions</a> · <a href="https://www.openstreetmap.org/${encodeURIComponent(x.type)}/${x.id}" target="_blank" rel="noopener">OpenStreetMap</a></article>`).join('');
+  }
+ }catch(error){
+  if(token!==nearbyRequestToken)return;
+  message.textContent='Nearby places could not be loaded right now. Please try again later.';
+  console.warn('Nearby OpenStreetMap lookup failed:',error);
+ }finally{
+  if(token===nearbyRequestToken){button.disabled=false;button.textContent='Refresh nearby places';}
+ }
+}
+
+
+function formatTrainTime(value){
+ if(!value)return 'Not published';
+ const parts=String(value).split(':');
+ if(parts.length<2)return esc(value);
+ const h=Number(parts[0]),m=parts[1];
+ return `${String(h%12||12).padStart(2,'0')}:${m} ${h>=12?'PM':'AM'}`;
+}
+function renderStationTimings(station,lines){
+ const lineIds=new Set(lines.map(x=>x.line.id));
+ const rows=allTrainTimings.filter(t=>t.is_verified && (
+  t.station_id===station.id ||
+  (t.station_id!==station.id && lineIds.has(t.line_id) &&
+   String(t.direction_label||'').toLowerCase().includes('corridor'))
+ ));
+ if(!rows.length)return `<p class="small">No verified first/last train timing is currently recorded for this station or its corridor in the database.</p>`;
+ return `<div class="nearby-list">${rows.map(t=>{
+  const line=lineById.get(t.line_id);
+  const stationSpecific=t.station_id===station.id && !String(t.direction_label||'').toLowerCase().includes('corridor');
+  const scope=stationSpecific?'Station / terminal record':'Corridor-level timing — not station-specific';
+  const first=formatTrainTime(t.first_train_time);
+  const last=t.last_train_time?formatTrainTime(t.last_train_time):(t.last_train_window?esc(t.last_train_window):'Not published');
+  return `<article class="nearby-item"><strong>${esc(line?.name||'Metro line')}</strong><small>${esc(t.direction_label||'Direction not specified')}</small><small><b>First train:</b> ${first}</small><small><b>Last train:</b> ${last}</small><span class="facility-status">${esc(scope)}</span><small>${esc(t.day_type||'Schedule')} · Effective ${esc(t.effective_from||'date not specified')}</small><small>Verified: ${t.is_verified?'Yes':'No'} · ${esc(t.source_name||'Source not specified')}</small>${t.source_url?`<a href="${esc(t.source_url)}" target="_blank" rel="noopener">View official timetable source</a>`:''}${t.source_note?`<small>${esc(t.source_note)}</small>`:''}</article>`;
+ }).join('')}</div><p class="small">Timings shown are the verified records currently stored in this website database. Check the operator's latest notice before travelling; service hours can vary by direction, day and date.</p>`;
+}
+
+async function loadStationFacilities(station,lines,container){
+ const lineIds=lines.map(x=>x.line.id);
+ container.innerHTML='<h3>Station facilities and accessibility</h3><p class="small">Loading source-backed facility records…</p>';
+ if(!lineIds.length){container.innerHTML='<h3>Station facilities and accessibility</h3><p class="small">No corridor is linked to this station in the current stop data.</p>';return;}
+ const {data,error}=await db.from('mumbai_station_facilities')
+  .select('id,line_id,station_id,scope,facility_category,facility_name,availability_status,description,source_name,source_url,source_page,source_note,verified_at')
+  .in('line_id',lineIds).or(`station_id.eq.${station.id},station_id.is.null`).order('scope').order('facility_category');
+ if(error){container.innerHTML='<h3>Station facilities and accessibility</h3><p class="small">Facility records could not be loaded. Please try again later.</p>';console.warn('Station facilities query failed:',error);return;}
+ const rows=data||[],specific=rows.filter(x=>x.scope==='station'&&x.station_id===station.id),corridor=rows.filter(x=>x.scope==='corridor');
+ const statusLabel={source_listed:'Listed in source — current status not confirmed',planned_in_source:'Planned in source — current status not confirmed',verified_current:'Verified current',temporarily_unavailable:'Temporarily unavailable',not_verified:'Not verified'};
+ const renderCards=items=>items.length?`<div class="facility-grid">${items.map(f=>`<article class="facility-item"><strong>${esc(f.facility_name)}</strong><span>${esc(f.description||f.facility_category)}</span><em class="facility-status">${esc(statusLabel[f.availability_status]||'Not verified')}</em><span>${esc(f.source_name||'Source not recorded')}${f.source_page?' · '+esc(f.source_page):''}</span>${f.source_url?`<span><a href="${esc(f.source_url)}" target="_blank" rel="noopener">Open source</a></span>`:''}${f.verified_at?`<span>Checked: ${esc(new Date(f.verified_at).toLocaleDateString('en-IN'))}</span>`:''}</article>`).join('')}</div>`:'<p class="small">No station-specific facility has been source-confirmed in this database. This does not mean the facility is unavailable.</p>';
+ container.innerHTML=`<h3>Station facilities and accessibility</h3><b class="small">Station-specific records</b>${renderCards(specific)}${corridor.length?`<div class="divider"></div><b class="small">Corridor-level guide provisions — not confirmation at this station</b>${renderCards(corridor)}`:''}<p class="small">“Listed in source” means the operator guide mentions the facility; it is not a guarantee of present-day availability. Historical planned items are not shown as operational. Check the linked source or operator before travelling.</p>`;
+}
+
+function showStationDetails(station){
+ const panel=document.getElementById('stationPanel');
+ const lines=stationLines(station.id);
+ const operational=lines.some(x=>x.statuses.includes('operational'));
+ const transfers=allTransfers.filter(t=>t.station_a_id===station.id||t.station_b_id===station.id);
+ const lineMarkup=lines.length?lines.map(x=>`<span class="pill">${esc(x.line.name)}</span> <span class="small">${esc(x.statuses.join(', '))}</span>`).join('<br>'):'No corridor assignment found in the current station-stop data.';
+ const transferMarkup=transfers.length?transfers.map(t=>{
+  const isA=t.station_a_id===station.id;
+  const otherId=isA?t.station_b_id:t.station_a_id;
+  const other=stationById.get(otherId);
+  const thisLine=lineById.get(isA?t.line_a_id:t.line_b_id);
+  const otherLine=lineById.get(isA?t.line_b_id:t.line_a_id);
+  const kind=t.connection_type==='through_service'?'Through-service':'Interchange / transfer';
+  const duration=t.connection_type==='through_service'?'No transfer time':`${t.transfer_minutes??'Not specified'} min${t.duration_is_estimate?' (estimate)':''}`;
+  return `<li><b>${esc(kind)}</b>: ${esc(thisLine?.name||'Line')} ↔ ${esc(otherLine?.name||'Line')} ${other&&other.id!==station.id?`via ${esc(other.name)}`:'at this station'} · ${esc(duration)}</li>`;
+ }).join(''):'No interchange or through-service record is currently linked to this station.';
+ const source=station.coordinate_source||'Not specified';
+ const sourceLink=station.coordinate_source_url?`<a href="${esc(station.coordinate_source_url)}" target="_blank" rel="noopener">Open coordinate source</a>`:'No source URL recorded.';
+ const osm=station.coordinate_source_ids?esc(station.coordinate_source_ids):'Not recorded';
+ panel.innerHTML=`<div class="station-panel-head"><div><h2>${esc(station.name)}</h2><span class="pill ${operational?'':'planned'}">${operational?'Operational on at least one line':'Planned / non-operational'}</span></div><span class="small">Station ID: ${esc(station.id)}</span></div>
+ <div class="station-panel-grid">
+  <div class="station-detail"><b>Metro corridor(s)</b><span>${lineMarkup}</span></div>
+  <div class="station-detail"><b>Coordinates</b><span>${Number(station.latitude).toFixed(6)}, ${Number(station.longitude).toFixed(6)}</span></div>
+  <div class="station-detail"><b>Coordinate source</b><span>${esc(source)}</span></div>
+  <div class="station-detail"><b>Source reference</b><span>${osm}</span></div>
+ </div>
+ <div class="station-links"><b>Connections</b><ul>${transferMarkup}</ul><b>Coordinate evidence:</b> ${sourceLink}</div>
+ <section class="nearby-section" id="nearbySection"><div class="nearby-head"><b>Nearby places and landmarks</b><button class="action" type="button" data-nearby-load>Find nearby places</button></div><div class="nearby-message">Search OpenStreetMap for named places within 1.2 km of this station. Distances are approximate straight-line distances.</div><div class="nearby-list"></div><p class="small">Source: OpenStreetMap contributors. Walking directions open Google Maps with this station as the origin and the selected place as the destination. Google Maps determines the available walking route; the distance shown above is only a straight-line estimate. Results depend on community-mapped coverage and may be incomplete or outdated.</p></section>
+ <section class="facilities-section" id="stationFacilities">
+  <h3>Station facilities and accessibility</h3>
+  <p class="small">Loading source-backed facility records…</p>
+ </section>
+ <section class="facilities-section">
+  <h3>First and last train information</h3>
+  ${renderStationTimings(station,lines)}
+ </section>`; 
+ const facilityContainer=panel.querySelector('#stationFacilities');
+ loadStationFacilities(station,lines,facilityContainer);
+ const nearbyContainer=panel.querySelector('#nearbySection');
+ nearbyContainer.querySelector('[data-nearby-load]').addEventListener('click',()=>loadNearbyPlaces(station,nearbyContainer));
+}
+
 function makeFilters(){const root=document.getElementById('lineFilters');root.innerHTML='';allLines.forEach(line=>{const count=allStops.filter(s=>s.line_id===line.id).length;const label=document.createElement('label');label.className='filter';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.lineCheck=line.id;cb.addEventListener('change',render);const sw=document.createElement('i');sw.className='swatch';sw.style.background=colorFor(line);const name=document.createElement('span');name.textContent=line.name;const n=document.createElement('span');n.className='count';n.textContent=count;label.append(cb,sw,name,n);root.appendChild(label)});}
-function setupSearch(){const input=document.getElementById('stationSearch'),results=document.getElementById('searchResults');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();results.innerHTML='';if(!q){results.style.display='none';return}const matches=allStations.filter(s=>s.name.toLowerCase().includes(q)&&isMapped(s)).slice(0,12);if(!matches.length){results.innerHTML='<div class="empty">No mapped station found.</div>'}else matches.forEach(s=>{const b=document.createElement('button');b.className='result';b.type='button';b.textContent=s.name;const sm=document.createElement('small');sm.textContent=(allStops.filter(x=>x.station_id===s.id).map(x=>lineById.get(x.line_id)?.name).filter(Boolean).join(' · ')||'Station');b.appendChild(sm);b.addEventListener('click',()=>{document.getElementById('operationalOnly').checked=false;const refs=allStops.filter(x=>x.station_id===s.id);document.querySelectorAll('[data-line-check]').forEach(c=>c.checked=refs.some(x=>x.line_id===Number(c.dataset.lineCheck)));render();map.setView([Number(s.latitude),Number(s.longitude)],16);const m=markerByStation.get(s.id);if(m)m.openPopup();results.style.display='none';input.value=s.name});results.appendChild(b)});results.style.display='block'});document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none'});input.addEventListener('keydown',e=>{if(e.key==='Escape')results.style.display='none'})}
+function setupSearch(){const input=document.getElementById('stationSearch'),results=document.getElementById('searchResults');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();results.innerHTML='';if(!q){results.style.display='none';return}const matches=allStations.filter(s=>s.name.toLowerCase().includes(q)&&isMapped(s)).slice(0,12);if(!matches.length){results.innerHTML='<div class="empty">No mapped station found.</div>'}else matches.forEach(s=>{const b=document.createElement('button');b.className='result';b.type='button';b.textContent=s.name;const sm=document.createElement('small');sm.textContent=(allStops.filter(x=>x.station_id===s.id).map(x=>lineById.get(x.line_id)?.name).filter(Boolean).join(' · ')||'Station');b.appendChild(sm);b.addEventListener('click',()=>{document.getElementById('operationalOnly').checked=false;const refs=allStops.filter(x=>x.station_id===s.id);document.querySelectorAll('[data-line-check]').forEach(c=>c.checked=refs.some(x=>x.line_id===Number(c.dataset.lineCheck)));render();map.setView([Number(s.latitude),Number(s.longitude)],16);const m=markerByStation.get(s.id);if(m)m.openPopup();showStationDetails(s);results.style.display='none';input.value=s.name});results.appendChild(b)});results.style.display='block'});document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none'});input.addEventListener('keydown',e=>{if(e.key==='Escape')results.style.display='none'})}
 
 function clearRoute(){routeLayers.forEach(x=>map.removeLayer(x));routeLayers=[]}
 function populateRouteSelects(){
@@ -102,6 +259,33 @@ function findShortestRoute(startId,endId){
  }
  return null;
 }
+
+function renderRouteFare(distanceKm){
+ const slab=allFareSlabs.find(x=>distanceKm>=Number(x.min_distance_km) &&
+  (x.max_distance_km===null||distanceKm<=Number(x.max_distance_km)));
+ if(!slab)return `<section class="routebox"><h2>Indicative fare estimator</h2><p class="small">No distance slab covers the calculated route distance. No fare estimate is shown.</p></section>`;
+ const fare=slab.weekday_token_fare;
+ return `<section class="routebox" style="margin:12px 0 0"><h2>Indicative fare estimator</h2>
+ <div class="journey-summary"><b>Distance-based slab: ${esc(slab.min_distance_km)}–${slab.max_distance_km===null?'42+':esc(slab.max_distance_km)} km</b><strong>₹${esc(fare)}</strong></div>
+ <p class="small">Unverified fare reference — this is not a confirmed ticket price. Stored holiday token fare: ₹${esc(slab.holiday_token_fare)}.</p>
+ <p class="small">This is a provisional slab lookup using straight-line distances between mapped station coordinates, not measured rail-track distance. The fare table's operator and corridor applicability are not confirmed; do not rely on this figure to purchase a ticket. Smart-card discounts, passes, transfers and operator-specific pricing are not calculated.</p>
+ ${slab.source_url?`<a href="${esc(slab.source_url)}" target="_blank" rel="noopener">Fare source</a>`:''}
+ </section>`;
+}
+
+
+function buildJourneyShareText(first,last,routeStations,legs,changes,distanceKm){
+ const lines=legs.map(g=>{
+  const line=lineById.get(g.lineId);
+  return `${line?.name||'Metro line'}: ${g.stations.map(s=>s.name).join(' → ')}`;
+ });
+ const changeText=changes.length?changes.map(c=>{
+  const kind=c.kind==='through_service'?'Through-service':c.kind==='same'?'Same-station line change':'Interchange';
+  return `${kind} at ${c.from?.name||'station'}${c.to&&c.to.id!==c.from?.id?' → '+c.to.name:''}`;
+ }).join('; '):'No line changes recorded';
+ return `Mumbai Metro journey\\\\nFrom: ${first.name}\\\\nTo: ${last.name}\\\\nApprox. mapped distance: ${distanceKm.toFixed(1)} km\\\\n\\\\n${lines.join('\\\\n')}\\\\n\\\\n${changeText}\\\\n\\\\nStation sequence and route depend on the website database. Map distance is approximate; this is not a live service or travel-time guarantee.`;
+}
+
 function showRoute(){
  clearRoute();
  const from=Number(document.getElementById('routeFrom').value),to=Number(document.getElementById('routeTo').value),out=document.getElementById('routeResult');
@@ -110,13 +294,36 @@ function showRoute(){
  const route=findShortestRoute(from,to);
  if(!route){out.textContent='No connected operational route is available in the currently verified map data. This may be due to missing coordinates or interchange records.';return}
  const first=stationById.get(from),last=stationById.get(to);
- const coords=[first,...route.path.map(e=>stationById.get(e.station))].filter(Boolean).map(s=>[+s.latitude,+s.longitude]);
- if(coords.length>1){const pl=L.polyline(coords,{color:'#172033',weight:8,opacity:.9,lineCap:'round'}).addTo(map);routeLayers.push(pl);const top=L.polyline(coords,{color:'#ffffff',weight:3,opacity:1,dashArray:'7 8'}).addTo(map);routeLayers.push(top);map.fitBounds(pl.getBounds().pad(.18))}
- const steps=[];let currentLine=null;
- route.path.forEach((e,i)=>{const station=stationById.get(e.station),line=lineById.get(e.lineId);if(e.kind==='ride'){if(currentLine!==e.lineId){currentLine=e.lineId;steps.push(`<li><b>${esc(line?.name||'Metro line')}</b>: board/continue from ${esc(stationById.get(e.from)?.name||'station')} towards ${esc(station?.name||'next station')}.</li>`)}else if(i===route.path.length-1)steps.push(`<li>Alight at <b>${esc(station?.name||'destination')}</b>.</li>`)}else{currentLine=e.lineId;const label=e.kind==='through_service'?'Continue on through-service':e.kind==='same'?'Change line at the same station':'Change line';steps.push(`<li>${label} at <b>${esc(stationById.get(e.from)?.name||'station')}</b>${e.kind==='transfer'?(e.estimated?' (transfer time is an estimate).':' (transfer).'):'.'} Board ${esc(line?.name||'connecting line')}.</li>`)}});
- out.innerHTML=`<b>${esc(first.name)} → ${esc(last.name)}</b><ol>${steps.join('')}</ol><small>Route is calculated from operational station records and existing interchange data. It is a network-path estimate, not a live service or travel-time guarantee.</small>`;
+ const routeStations=[first,...route.path.map(e=>stationById.get(e.station))].filter(Boolean);
+ const coords=routeStations.map(st=>[+st.latitude,+st.longitude]);
+ if(coords.length>1){const pl=L.polyline(coords,{color:'#172033',weight:9,opacity:.95,lineCap:'round'}).addTo(map);routeLayers.push(pl);const top=L.polyline(coords,{color:'#fff',weight:3,opacity:1,dashArray:'7 8'}).addTo(map);routeLayers.push(top);map.fitBounds(pl.getBounds().pad(.2));}
+ routeStations.forEach((st,i)=>{const marker=L.marker([+st.latitude,+st.longitude],{icon:L.divIcon({className:'route-number-icon',html:`<span>${i+1}</span>`,iconSize:[27,27],iconAnchor:[13,13]}),zIndexOffset:1200});marker.bindTooltip(`${i+1}. ${esc(st.name)}`,{direction:'top',offset:[0,-12]});marker.bindPopup(`<b>${i+1}. ${esc(st.name)}</b><br>Route stop ${i+1} of ${routeStations.length}`);marker.addTo(map);routeLayers.push(marker)});
+ let currentLine=Number(String(route.start).split(':')[0]);
+ let leg={lineId:currentLine,stations:[first]},legs=[],changes=[];
+ route.path.forEach(e=>{
+  if(e.kind==='ride'){const st=stationById.get(e.station);if(st&&leg.stations[leg.stations.length-1]?.id!==st.id)leg.stations.push(st);}
+  else{legs.push(leg);const fromStation=stationById.get(e.from),toStation=stationById.get(e.station);changes.push({kind:e.kind,from:fromStation,to:toStation,lineId:e.lineId,estimated:e.estimated});currentLine=e.lineId;leg={lineId:currentLine,stations:toStation?[toStation]:[]};}
+ });
+ legs.push(leg);
+ const itinerary=legs.map((g,i)=>{const line=lineById.get(g.lineId),names=g.stations.map(st=>esc(st.name));const startName=g.stations[0]?.name||'—',endName=g.stations[g.stations.length-1]?.name||'—';const segment=`<section class="journey-leg"><div class="journey-leg-head"><span class="journey-line-dot" style="background:${esc(colorFor(line||{}))}"></span><b>${esc(line?.name||'Metro line')}</b><span class="journey-count">${g.stations.length} ${g.stations.length===1?'station':'stations'}</span></div><div class="journey-endpoints"><b>${esc(startName)}</b><span>to</span><b>${esc(endName)}</b></div><details ${legs.length<=2?'open':''}><summary>Show all ${g.stations.length} stations</summary><ol class="station-sequence">${names.map(n=>`<li>${n}</li>`).join('')}</ol></details></section>`;const c=changes[i];const transition=c?`<div class="journey-change"><span class="change-symbol">${c.kind==='through_service'?'↔':'⇄'}</span><div><b>${c.kind==='through_service'?'Through service':c.kind==='same'?'Change line at same station':'Change line'}</b><br>${esc(c.from?.name||'Station')}${c.to&&c.to.id!==c.from?.id?' → '+esc(c.to.name):''}${c.kind==='transfer'?(c.estimated?' · transfer duration estimated':' · transfer'):''}</div></div>`:'';return segment+transition;}).join('');
+ const changesCount=changes.filter(c=>c.kind!=='through_service').length;
+ const routeDistanceKm=route.path.filter(e=>e.kind==='ride').reduce((sum,e)=>{const a=stationById.get(e.from),b=stationById.get(e.station);return sum+(a&&b?haversineKm(+a.latitude,+a.longitude,+b.latitude,+b.longitude):0)},0);
+ const fareMarkup=renderRouteFare(routeDistanceKm);
+ out.innerHTML=`<div class="journey-actions"><button class="action" type="button" id="shareJourney">Share journey</button><button class="action" type="button" id="printJourney">Print itinerary</button></div><div class="journey-summary"><b>${esc(first.name)} → ${esc(last.name)}</b><span>${routeStations.length} stations · ${changesCount} line change${changesCount===1?'':'s'} · Approx. ${routeDistanceKm.toFixed(1)} km</span></div><div class="journey-legs">${itinerary}</div>${fareMarkup}<small class="journey-disclaimer">Station sequence follows the currently stored operational stop order. Map lines between stations are schematic straight segments, not surveyed track geometry. This is not a live service or travel-time guarantee.</small>`;
+ const shareButton=document.getElementById('shareJourney');
+ const printButton=document.getElementById('printJourney');
+ const shareText=buildJourneyShareText(first,last,routeStations,legs,changes,routeDistanceKm);
+ shareButton.addEventListener('click',async()=>{
+  const shareData={title:'Mumbai Metro journey',text:shareText,url:location.href};
+  try{
+   if(navigator.share){await navigator.share(shareData);}
+   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText+'\\n'+location.href);shareButton.textContent='Copied!';}
+   else{window.prompt('Copy your journey summary:',shareText+'\\n'+location.href);}
+  }catch(error){if(error.name!=='AbortError')window.prompt('Copy your journey summary:',shareText+'\\n'+location.href);}
+ });
+ printButton.addEventListener('click',()=>window.print());
 }
-async function load(){const [sr,lr,pr,tr]=await Promise.all([db.from('mumbai_stations').select('id,name,latitude,longitude,coordinate_source,coordinate_source_ids,coordinate_source_url'),db.from('mumbai_metro_lines').select('id,name,color,service_status').order('id'),db.from('mumbai_line_stops').select('line_id,station_id,sequence_no,direction,service_status').order('line_id').order('sequence_no'),db.from('mumbai_station_transfers').select('station_a_id,station_b_id,line_a_id,line_b_id,transfer_minutes,duration_is_estimate,connection_type')]);const err=[sr,lr,pr,tr].find(x=>x.error);if(err)throw err.error;allStations=sr.data||[];allLines=lr.data||[];allStops=pr.data||[];allTransfers=tr.data||[];stationById=new Map(allStations.map(s=>[s.id,s]));lineById=new Map(allLines.map(l=>[l.id,l]));makeFilters();setupSearch();populateRouteSelects();render();const mapped=allStations.filter(isMapped).length;const operational=allStations.filter(s=>isMapped(s)&&isOperational(s,allStops)).length;const planned=allStations.filter(s=>isMapped(s)&&!isOperational(s,allStops)).length;document.getElementById('coverage').innerHTML=`<b>${mapped}</b> of ${allStations.length} station records have coordinates.<br>${operational} mapped operational stations<br>${planned} mapped planned / non-operational stations<br><br><b>Important:</b> A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.`;document.getElementById('status').textContent+=` ${allStops.filter(x=>x.service_status!=='operational').length} planned/non-operational stop records are not connected as active route segments.`;if(mapped)map.fitBounds(L.latLngBounds(allStations.filter(isMapped).map(s=>[Number(s.latitude),Number(s.longitude)])).pad(.12));}
+async function load(){const [sr,lr,pr,tr,tt,fs]=await Promise.all([db.from('mumbai_stations').select('id,name,latitude,longitude,coordinate_source,coordinate_source_ids,coordinate_source_url'),db.from('mumbai_metro_lines').select('id,name,color,service_status').order('id'),db.from('mumbai_line_stops').select('line_id,station_id,sequence_no,direction,service_status').order('line_id').order('sequence_no'),db.from('mumbai_station_transfers').select('station_a_id,station_b_id,line_a_id,line_b_id,transfer_minutes,duration_is_estimate,connection_type'),db.from('mumbai_metro_train_timings').select('station_id,line_id,direction_to_station_id,direction_label,day_type,first_train_time,last_train_time,last_train_window,effective_from,source_name,source_url,source_note,is_verified').order('line_id'),db.from('mumbai_metro_fare_slabs').select('min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,verification_status,source_url,source_note').order('min_distance_km')]);const err=[sr,lr,pr,tr,tt,fs].find(x=>x.error);if(err)throw err.error;allStations=sr.data||[];allLines=lr.data||[];allStops=pr.data||[];allTransfers=tr.data||[];allTrainTimings=tt.data||[];allFareSlabs=fs.data||[];stationById=new Map(allStations.map(s=>[s.id,s]));lineById=new Map(allLines.map(l=>[l.id,l]));makeFilters();setupSearch();populateRouteSelects();render();const mapped=allStations.filter(isMapped).length;const operational=allStations.filter(s=>isMapped(s)&&isOperational(s,allStops)).length;const planned=allStations.filter(s=>isMapped(s)&&!isOperational(s,allStops)).length;document.getElementById('coverage').innerHTML=`<b>${mapped}</b> of ${allStations.length} station records have coordinates.<br>${operational} mapped operational stations<br>${planned} mapped planned / non-operational stations<br><br><b>Important:</b> A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.`;document.getElementById('status').textContent+=` ${allStops.filter(x=>x.service_status!=='operational').length} planned/non-operational stop records are not connected as active route segments.`;if(mapped)map.fitBounds(L.latLngBounds(allStations.filter(isMapped).map(s=>[Number(s.latitude),Number(s.longitude)])).pad(.12));}
 document.getElementById('findRoute').addEventListener('click',showRoute);document.getElementById('routeFrom').addEventListener('change',clearRoute);document.getElementById('routeTo').addEventListener('change',clearRoute);document.getElementById('operationalOnly').addEventListener('change',render);document.getElementById('showAll').addEventListener('click',()=>{document.querySelectorAll('[data-line-check]').forEach(x=>x.checked=true);render()});document.getElementById('fitMap').addEventListener('click',()=>{const pts=allStations.filter(isMapped);if(pts.length)map.fitBounds(L.latLngBounds(pts.map(s=>[Number(s.latitude),Number(s.longitude)])).pad(.12))});
 load().catch(e=>{console.error(e);document.getElementById('status').textContent='Unable to load Mumbai Metro map data: '+e.message;document.getElementById('lineFilters').innerHTML='<div class="empty">Map data could not be loaded.</div>'});
 </script>
