@@ -245,9 +245,10 @@ function buildRouteGraph(){
   for(let i=1;i<rows.length;i++){
    const a=rows[i-1],b=rows[i],sa=stationById.get(a.station_id),sb=stationById.get(b.station_id);
    if(!sa||!sb||!isMapped(sa)||!isMapped(sb))continue;
-   const dist=map.distance([+sa.latitude,+sa.longitude],[+sb.latitude,+sb.longitude]);
-   add(key(lineId,a.station_id),{to:key(lineId,b.station_id),lineId,from:a.station_id,station:b.station_id,cost:Math.max(1,dist/1000),kind:'ride'});
-   add(key(lineId,b.station_id),{to:key(lineId,a.station_id),lineId,from:b.station_id,station:a.station_id,cost:Math.max(1,dist/1000),kind:'ride'});
+   // Route score is dimensionless: one point per adjacent station hop.
+   // Geographic distance is calculated separately for display/fare disclaimer, never mixed with minutes.
+   add(key(lineId,a.station_id),{to:key(lineId,b.station_id),lineId,from:a.station_id,station:b.station_id,cost:1,kind:'ride'});
+   add(key(lineId,b.station_id),{to:key(lineId,a.station_id),lineId,from:b.station_id,station:a.station_id,cost:1,kind:'ride'});
   }
  });
  // A shared station ID is a same-station line change; no walking penalty is invented.
@@ -259,7 +260,9 @@ function buildRouteGraph(){
   if(!la||!lb)return;
   if(!allStops.some(x=>x.line_id===la&&x.station_id===a&&x.service_status==='operational'))return;
   if(!allStops.some(x=>x.line_id===lb&&x.station_id===b&&x.service_status==='operational'))return;
-  const cost=t.connection_type==='through_service'?.01:Math.max(.1,Number(t.transfer_minutes)||5);
+  // An interchange adds one route-score point, like one ride hop.
+  // Do not use transfer_minutes: these are estimates, not comparable to geographic distance or train time.
+  const cost=t.connection_type==='through_service'?.001:1;
   add(key(la,a),{to:key(lb,b),lineId:lb,from:a,station:b,cost,kind:t.connection_type||'transfer',estimated:!!t.duration_is_estimate});
   add(key(lb,b),{to:key(la,a),lineId:la,from:b,station:a,cost,kind:t.connection_type||'transfer',estimated:!!t.duration_is_estimate});
  });
@@ -330,7 +333,7 @@ function showRoute(){
  const changesCount=changes.filter(c=>c.kind!=='through_service').length;
  const routeDistanceKm=route.path.filter(e=>e.kind==='ride').reduce((sum,e)=>{const a=stationById.get(e.from),b=stationById.get(e.station);return sum+(a&&b?haversineKm(+a.latitude,+a.longitude,+b.latitude,+b.longitude):0)},0);
  const fareMarkup=renderRouteFare(routeDistanceKm);
- out.innerHTML=`<div class="journey-actions"><button class="action" type="button" id="shareJourney">Share journey</button><button class="action" type="button" id="printJourney">Print itinerary</button></div><div class="journey-summary"><b>${esc(first.name)} → ${esc(last.name)}</b><span>${routeStations.length} stations · ${changesCount} line change${changesCount===1?'':'s'} · Approx. ${routeDistanceKm.toFixed(1)} km</span></div><div class="journey-legs">${itinerary}</div>${fareMarkup}<small class="journey-disclaimer">Station sequence follows the currently stored operational stop order. Map lines between stations are schematic straight segments, not surveyed track geometry. This is not a live service or travel-time guarantee.</small>`;
+ out.innerHTML=`<div class="journey-actions"><button class="action" type="button" id="shareJourney">Share journey</button><button class="action" type="button" id="printJourney">Print itinerary</button></div><div class="journey-summary"><b>${esc(first.name)} → ${esc(last.name)}</b><span>${routeStations.length} stations · ${changesCount} line change${changesCount===1?'':'s'} · Approx. ${routeDistanceKm.toFixed(1)} km</span><small class="small">Route selection minimises station-to-station hops plus line changes; it is not a fastest-time calculation.</small></div><div class="journey-legs">${itinerary}</div>${fareMarkup}<small class="journey-disclaimer">Route selection minimises station-to-station hops plus line changes; it does not calculate fastest travel time. Transfer durations are not used in route scoring. Station sequence follows the currently stored operational stop order. Map lines between stations are schematic straight segments, not surveyed track geometry. Displayed distance is approximate straight-line coordinate distance, not rail-track distance. This is not a live service or travel-time guarantee.</small>`;
  const shareButton=document.getElementById('shareJourney');
  const printButton=document.getElementById('printJourney');
  const shareText=buildJourneyShareText(first,last,routeStations,legs,changes,routeDistanceKm);
