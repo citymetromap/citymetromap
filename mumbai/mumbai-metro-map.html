@@ -163,6 +163,21 @@ async function loadStationFacilities(station,lines,container){
  container.innerHTML=`<h3>Station facilities and accessibility</h3><b class="small">Station-specific records</b>${renderCards(specific)}${corridor.length?`<div class="divider"></div><b class="small">Corridor-level guide provisions — not confirmation at this station</b>${renderCards(corridor)}`:''}<p class="small">“Listed in source” means the operator guide mentions the facility; it is not a guarantee of present-day availability. Historical planned items are not shown as operational. Check the linked source or operator before travelling.</p>`;
 }
 
+async function loadStationExits(station,lines,container){
+ const lineIds=lines.map(x=>x.line.id);
+ container.innerHTML='<h3>Station exits and nearby landmarks</h3><p class="small">Loading official station-guide exit information…</p>';
+ if(!lineIds.length){container.innerHTML='<h3>Station exits and nearby landmarks</h3><p class="small">No corridor is linked to this station in the current stop data.</p>';return;}
+ const {data,error}=await db.from('mumbai_station_exits')
+  .select('id,line_id,station_id,exit_code,hotspot_name,hotspot_type,source_name,source_url,source_page,source_note,verified_at')
+  .in('line_id',lineIds).eq('station_id',station.id).order('exit_code').order('hotspot_name');
+ if(error){container.innerHTML='<h3>Station exits and nearby landmarks</h3><p class="small">Exit information could not be loaded. Please try again later.</p>';console.warn('Station exits query failed:',error);return;}
+ const rows=data||[];
+ if(!rows.length){container.innerHTML='<h3>Station exits and nearby landmarks</h3><p class="small">No official exit/landmark list has been added for this station yet. This does not mean the station has no exits.</p>';return;}
+ const groups=new Map(); rows.forEach(x=>{if(!groups.has(x.exit_code))groups.set(x.exit_code,[]);groups.get(x.exit_code).push(x)});
+ const cards=[...groups.entries()].map(([exit,items])=>`<article class="facility-item"><strong>Exit ${esc(exit)}</strong><ul>${items.map(x=>`<li>${esc(x.hotspot_name)} <small>(${esc(x.hotspot_type.replaceAll('_',' '))})</small></li>`).join('')}</ul><small>${esc(items[0].source_name)} · ${esc(items[0].source_page||'Station guide')}</small><small><a href="${esc(items[0].source_url)}" target="_blank" rel="noopener">Open official guide</a></small></article>`).join('');
+ container.innerHTML=`<h3>Station exits and nearby landmarks</h3><p class="small">Landmarks below are grouped by exit exactly as listed in the operator guide. Their listing does not establish current walking distance, access status or opening hours.</p><div class="facility-grid">${cards}</div>`;
+}
+
 function showStationDetails(station){
  const panel=document.getElementById('stationPanel');
  const lines=stationLines(station.id);
@@ -191,6 +206,10 @@ function showStationDetails(station){
  </div>
  <div class="station-links"><b>Connections</b><ul>${transferMarkup}</ul><b>Coordinate evidence:</b> ${sourceLink}</div>
  <section class="nearby-section" id="nearbySection"><div class="nearby-head"><b>Nearby places and landmarks</b><button class="action" type="button" data-nearby-load>Find nearby places</button></div><div class="nearby-message">Search OpenStreetMap for named places within 1.2 km of this station. Distances are approximate straight-line distances.</div><div class="nearby-list"></div><p class="small">Source: OpenStreetMap contributors. Walking directions open Google Maps with this station as the origin and the selected place as the destination. Google Maps determines the available walking route; the distance shown above is only a straight-line estimate. Results depend on community-mapped coverage and may be incomplete or outdated.</p></section>
+ <section class="facilities-section" id="stationExits">
+  <h3>Station exits and nearby landmarks</h3>
+  <p class="small">Loading official station-guide exit information…</p>
+ </section>
  <section class="facilities-section" id="stationFacilities">
   <h3>Station facilities and accessibility</h3>
   <p class="small">Loading source-backed facility records…</p>
@@ -199,6 +218,8 @@ function showStationDetails(station){
   <h3>First and last train information</h3>
   ${renderStationTimings(station,lines)}
  </section>`; 
+ const exitContainer=panel.querySelector('#stationExits');
+ loadStationExits(station,lines,exitContainer);
  const facilityContainer=panel.querySelector('#stationFacilities');
  loadStationFacilities(station,lines,facilityContainer);
  const nearbyContainer=panel.querySelector('#nearbySection');
