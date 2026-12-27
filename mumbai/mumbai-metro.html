@@ -495,7 +495,7 @@ function renderTimings(stationName) {
   const line1TerminalRows=stationLineIds.includes(7)
     ?trainTimings.filter(t=>t.line_id===7&&!exactRows.some(x=>x.id===t.id)&&!corridorRows.some(c=>c.id===t.id)):[];
   const renderRow=t=>{
-    const dayLabel=(!t.is_verified&&/separate weekday\/weekend/i.test(t.source_note||""))?"day type not specified in source":t.day_type;
+    const dayLabel=/separate weekend first\/last times are not/i.test(t.source_note||"")?"corridor schedule; weekend first/last times not separately published":(!t.is_verified&&/separate weekday\/weekend/i.test(t.source_note||""))?"day type not specified in source":t.day_type;
     return `<div class="station">
     <span><b>${esc(lineById.get(t.line_id)?.name || "Metro")}</b><br><small>${esc(dayLabel)} · ${esc(t.direction_label || "Direction not stated")}</small><br><small>${t.is_verified?"Operator-source checked":"Guide-level reference; current timetable not reconfirmed"}</small>${t.source_url?`<br><small><a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name||"View source")}</a></small>`:""}<br><small>${esc(t.source_note||"")}</small></span>
     <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || t.last_train_window || "—")}</b></span>
