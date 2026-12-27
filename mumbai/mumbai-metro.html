@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
         <button class="card" onclick="location.href='mumbai-metro-map.html'"><div class="top"><b>Mumbai Metro Map</b><span class="arrow">›</span></div><p>Explore the Mumbai Metro network map.</p></button>
         <button class="card" onclick="showView('fare')"><div class="top"><b>Ticket Fare</b><span class="arrow">›</span></div><p>Calculate an estimated fare for your journey.</p></button>
         <button class="card" onclick="showView('news')"><div class="top"><b>Latest News</b><span class="arrow">›</span></div><p>Metro updates and service announcements in English and Hindi.</p></button>
-        <button class="card" onclick="showView('firstlast')"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p>Check first and last train timings by station and direction.</p></button>
+        <button class="card" onclick="showView('firstlast')"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p data-en="Check published terminal and corridor operating windows; station-specific times appear only where available." data-hi="प्रकाशित टर्मिनल और कॉरिडोर संचालन समय देखें; स्टेशन-विशिष्ट समय केवल उपलब्ध होने पर दिखाए जाते हैं।">Check published terminal and corridor operating windows; station-specific times appear only where available.</p></button>
         <button class="card" onclick="showView('upcoming')"><div class="top"><b>Upcoming Metro</b><span class="arrow">›</span></div><p>Mumbai Metro corridors and future expansion.</p></button>
         <button class="card" onclick="showView('popular')"><div class="top"><b>Popular Lines</b><span class="arrow">›</span></div><p>View key network statistics and popular lines.</p></button>
       </div>
@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
   </section>
   <section id="firstlast" class="view">
     <button class="back" onclick="showView('home')">‹ Back</button>
-    <div class="detail-head"><h1>First and Last Metro</h1><p class="sub">Station-wise timings loaded from the Mumbai timetable table.</p></div>
+    <div class="detail-head"><h1 data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</h1><p class="sub" data-en="Published terminal and corridor operating windows are shown where available. Intermediate-station departure times are not inferred." data-hi="जहाँ उपलब्ध हैं, वहाँ प्रकाशित टर्मिनल और कॉरिडोर संचालन समय दिखाए जाते हैं। मध्यवर्ती स्टेशनों के प्रस्थान समय का अनुमान नहीं लगाया जाता।">Published terminal and corridor operating windows are shown where available. Intermediate-station departure times are not inferred.</p></div>
     <div class="section"><div class="route-field"><label for="timingStation">SELECT STATION</label><input id="timingStation" autocomplete="off" placeholder="Search Mumbai Metro station"><div class="suggestions" id="timingSuggestions" role="listbox"></div></div></div>
     <div id="timingContent" class="section"><div class="empty">Loading train timings…</div></div>
   </section>
@@ -250,6 +250,7 @@ let lines = [];
 let transfers = [];
 let fareSlabs = [];
 let trainTimings = [];
+let lineStops = [];
 let stationById = new Map();
 let lineById = new Map();
 let allStations = [];
@@ -482,17 +483,40 @@ function renderTimings(stationName) {
     $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
     return;
   }
-  const rows=trainTimings.filter(t=>t.station_id===station.id);
-  if(!rows.length) {
-    $("timingContent").innerHTML='<div class="empty">No first/last train timings have been added for this station yet.</div>';
-    return;
-  }
-  $("timingContent").innerHTML=`<h2>${esc(station.name)}</h2><div class="station-list section">
-    ${rows.map(t=>`<div class="station"><span><b>${esc(lineById.get(t.line_id)?.name || t.direction_label || "Metro")}</b><br><small>${esc(t.day_type)} · ${esc(t.direction_label || "Direction not stated")}</small></span>
-      <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || t.last_train_window || "—")}</b></span>
-    </div>`).join("")}
-  </div><p class="sub section">MMRDA timetable entries may be corridor-wide rather than station-specific. A dash means the operator published a time range rather than an exact terminal/station value. Check the operator's latest timetable before travel.</p><div class="sub"><a href="https://mmrda.maharashtra.gov.in/en/news-and-announcements/mumbai-metro-introduces-simplified-passenger-friendly-timetables-april-8-new" target="_blank" rel="noopener">MMRDA timetable notice</a></div>
+  const stationLineIds=[...new Set(lineStops
+    .filter(x=>x.station_id===station.id&&(x.service_status||"operational")==="operational")
+    .map(x=>x.line_id))];
+  const stationRows=trainTimings.filter(t=>t.station_id===station.id);
+  const exactRows=stationRows.filter(t=>!/(corridor|integrated)/i.test(t.direction_label||""));
+  const storedCorridorRows=stationRows.filter(t=>/(corridor|integrated)/i.test(t.direction_label||""));
+  const knownIds=new Set([...exactRows,...storedCorridorRows].map(t=>t.id));
+  const corridorRows=[...storedCorridorRows,...trainTimings.filter(t=>stationLineIds.includes(t.line_id)
+    &&/(corridor|integrated)/i.test(t.direction_label||"")&&!knownIds.has(t.id))];
+  const line1TerminalRows=stationLineIds.includes(7)
+    ?trainTimings.filter(t=>t.line_id===7&&!exactRows.some(x=>x.id===t.id)&&!corridorRows.some(c=>c.id===t.id)):[];
+  const renderRow=t=>{
+    const dayLabel=(!t.is_verified&&/separate weekday\/weekend/i.test(t.source_note||""))?"day type not specified in source":t.day_type;
+    return `<div class="station">
+    <span><b>${esc(lineById.get(t.line_id)?.name || "Metro")}</b><br><small>${esc(dayLabel)} · ${esc(t.direction_label || "Direction not stated")}</small><br><small>${t.is_verified?"Operator-source checked":"Guide-level reference; current timetable not reconfirmed"}</small>${t.source_url?`<br><small><a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name||"View source")}</a></small>`:""}<br><small>${esc(t.source_note||"")}</small></span>
+    <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || t.last_train_window || "—")}</b></span>
   </div>`;
+  };
+  let html=`<h2>${esc(station.name)}</h2>`;
+  if(exactRows.length) {
+    html+=`<h3>Records stored for this station</h3><div class="station-list section">${exactRows.map(renderRow).join("")}</div>`;
+  }
+  if(corridorRows.length) {
+    html+=`<h3>Corridor-level operating window</h3><p class="sub">These are published corridor timings, not the actual first and last train departure times at ${esc(station.name)}.</p><div class="station-list section">${corridorRows.map(renderRow).join("")}</div>`;
+  }
+  if(line1TerminalRows.length && !exactRows.some(t=>t.line_id===7)) {
+    html+=`<h3>Line 1 terminal reference</h3><p class="sub">The operator publishes first/last times for Versova and Ghatkopar terminals. These are not departure times from ${esc(station.name)}.</p><div class="station-list section">${line1TerminalRows.map(renderRow).join("")}</div>`;
+  }
+  if(!exactRows.length&&!corridorRows.length&&!line1TerminalRows.length) {
+    html+=`<div class="empty">No verified first/last train record is currently stored for ${esc(station.name)}. We are not estimating intermediate-station departure times.</div>`;
+  }
+  html+=`<p class="sub section">Times are shown only at the level supported by the cited operator source. A corridor window must not be interpreted as a station-specific departure. Confirm the latest service with the operator before travel.</p>
+    <div class="sub">Official references: <a href="https://reliancemumbaimetro.com/metro-train-schedule" target="_blank" rel="noopener">Mumbai Metro One (Line 1)</a> · <a href="https://mmrda.maharashtra.gov.in/sites/default/files/2026-04/mumbai_metro_introduces_simplified_passenger-friendly_timetables_from_april_8.pdf" target="_blank" rel="noopener">MMRDA / MMMOCL timetable (Lines 2A, 2B, 7/9)</a> · <a href="https://mmrcl-development.s3.amazonaws.com/media/documents/BOOKLET.pdf#page=3" target="_blank" rel="noopener">MMRC Aqualine Guide (Line 3)</a></div>`;
+  $("timingContent").innerHTML=html;
 }
 
 async function loadMumbaiData() {
@@ -503,7 +527,7 @@ async function loadMumbaiData() {
     metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").order("sequence_no"),
     metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes,connection_type,line_a_id,line_b_id,duration_is_estimate"),
     metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note,verification_status,source_url,verified_at").order("min_distance_km"),
-    metroDb.from("mumbai_metro_train_timings").select("station_id,line_id,direction_label,day_type,first_train_time,last_train_time,last_train_window,is_verified").order("station_id")
+    metroDb.from("mumbai_metro_train_timings").select("id,station_id,line_id,direction_label,day_type,first_train_time,last_train_time,last_train_window,is_verified,source_name,source_url,source_note").order("station_id")
   ]);
   const labels=["stations","metro lines","line stops","station transfers","fare slabs","train timings"];
   const errors=results.map((r,i)=>r.error?`${labels[i]}: ${r.error.message}`:null).filter(Boolean);
@@ -518,6 +542,7 @@ async function loadMumbaiData() {
   transfers=transferRes.data||[];
   fareSlabs=fareRes.data||[];
   trainTimings=timingRes.data||[];
+  lineStops=stopRes.data||[];
   lines=(lineRes.data||[]).map(line=>{
     const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id);
     const directions=[...new Set(candidates.map(s=>s.direction||"default"))];
