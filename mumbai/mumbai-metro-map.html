@@ -33,6 +33,43 @@
 @media(max-width:700px){.exit-hotspot-controls{grid-template-columns:1fr 1fr}.exit-hotspot-controls label:first-child{grid-column:1/-1}.exit-hotspot-results{grid-template-columns:1fr}}
 @media print{.exit-hotspot-directory{display:none!important}}
 
+
+/* Line 3 exit & landmark directory — refined neutral/sage visual system */
+#exitHotspotDirectory{margin-top:30px;padding:24px;border:1px solid #e5eae6;border-radius:18px;background:linear-gradient(180deg,#fbfcfa 0%,#fff 180px);box-shadow:0 5px 20px rgba(28,45,35,.035)}
+#exitHotspotDirectory h2{font-size:clamp(20px,2.3vw,25px);letter-spacing:-.55px;color:#202b25;margin:0 0 7px}
+#exitHotspotDirectory .exit-directory-intro{max-width:980px;font-size:13px;line-height:1.65;color:#68766e;margin:0 0 19px}
+#exitHotspotDirectory .exit-hotspot-controls{grid-template-columns:minmax(260px,2fr) minmax(190px,1fr) minmax(150px,.8fr);gap:12px;padding:15px;border:1px solid #e7ece8;border-radius:13px;background:#f5f8f5}
+#exitHotspotDirectory .exit-hotspot-controls label{font-size:11px;font-weight:750;letter-spacing:.015em;color:#58675e}
+#exitHotspotDirectory .exit-hotspot-controls input,#exitHotspotDirectory .exit-hotspot-controls select{height:46px;margin-top:7px;padding:0 13px;border:1px solid #dce5de;border-radius:10px;background:#fff;color:#26342b;font-size:13px;box-shadow:0 1px 2px rgba(25,45,32,.025)}
+#exitHotspotDirectory .exit-hotspot-controls input::placeholder{color:#9aa69e}
+#exitHotspotDirectory .exit-hotspot-controls input:focus,#exitHotspotDirectory .exit-hotspot-controls select:focus{outline:none;border-color:#8da697;box-shadow:0 0 0 3px rgba(91,125,104,.13)}
+#exitHotspotDirectory .exit-hotspot-status{gap:9px;margin:15px 2px 12px;font-size:12px;color:#78847c}
+#exitHotspotDirectory .exit-hotspot-status strong{color:#29382f;font-size:13px;font-weight:800}
+#exitHotspotDirectory .exit-hotspot-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#exitHotspotDirectory .exit-hotspot-card{position:relative;display:flex;flex-direction:column;min-height:190px;padding:15px 15px 13px;border:1px solid #e4eae5;border-radius:13px;background:#fff;box-shadow:0 2px 8px rgba(26,43,32,.025);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#exitHotspotDirectory .exit-hotspot-card:hover{border-color:#b7c9bc;box-shadow:0 8px 22px rgba(26,43,32,.075);transform:translateY(-2px)}
+#exitHotspotDirectory .exit-hotspot-card-head{align-items:center;gap:10px;min-height:29px}
+#exitHotspotDirectory .exit-hotspot-code{padding:5px 9px;border:1px solid #d9e8df;border-radius:7px;background:#edf5ef;color:#426650;font-size:10px;letter-spacing:.025em}
+#exitHotspotDirectory .exit-hotspot-card h3{color:#26342c;font-size:15px;font-weight:760;line-height:1.4;letter-spacing:-.12px}
+#exitHotspotDirectory .exit-hotspot-station{margin:11px 0 3px;color:#34483b;font-size:12px;font-weight:800}
+#exitHotspotDirectory .exit-hotspot-type{color:#829087;font-size:11px}
+#exitHotspotDirectory .exit-hotspot-source{margin-top:12px;padding-top:10px;border-top:1px solid #edf0ed;color:#758078;font-size:11px;line-height:1.6}
+#exitHotspotDirectory .exit-hotspot-source b{color:#5c6b61;font-weight:750}
+#exitHotspotDirectory .exit-hotspot-source a{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:#557563;font-weight:750;text-decoration:none;border-bottom:1px solid #c9d8ce}
+#exitHotspotDirectory .exit-hotspot-source a:hover{color:#294d38;border-color:#789783}
+#exitHotspotDirectory .exit-hotspot-note{margin:9px 0 0;color:#8a938d;font-size:10px;line-height:1.55}
+#exitHotspotDirectory .exit-hotspot-actions{margin-top:auto;padding-top:12px}
+#exitHotspotDirectory .exit-hotspot-actions button{min-height:35px;padding:7px 11px;border:1px solid #d6e1d9;border-radius:9px;background:#f4f7f4;color:#405c49;font-size:11px;font-weight:750;transition:background .15s ease,border-color .15s ease}
+#exitHotspotDirectory .exit-hotspot-actions button:hover{border-color:#9db4a3;background:#eaf1ec}
+#exitHotspotDirectory .exit-hotspot-actions button:focus-visible,#exitHotspotDirectory .exit-hotspot-pagination button:focus-visible{outline:3px solid rgba(83,119,96,.2);outline-offset:2px}
+#exitHotspotDirectory .exit-hotspot-empty{padding:28px 18px;border:1px dashed #d9e3dc;border-radius:12px;background:#fafcf9;color:#718077;line-height:1.6}
+#exitHotspotDirectory .exit-hotspot-pagination{gap:14px;margin-top:18px}
+#exitHotspotDirectory .exit-hotspot-pagination button{min-height:36px;padding:7px 14px;border:1px solid #dce5de;border-radius:9px;background:#fff;color:#496452;font-weight:700}
+#exitHotspotDirectory .exit-hotspot-pagination button:not(:disabled):hover{background:#f0f5f1;border-color:#b9cbbf}
+#exitHotspotDirectory .exit-hotspot-pagination span{color:#77847b;font-size:12px}
+@media(max-width:760px){#exitHotspotDirectory{padding:17px;border-radius:14px}#exitHotspotDirectory .exit-hotspot-controls{grid-template-columns:1fr 1fr}#exitHotspotDirectory .exit-hotspot-controls label:first-child{grid-column:1/-1}#exitHotspotDirectory .exit-hotspot-results{grid-template-columns:1fr}}
+@media(max-width:480px){#exitHotspotDirectory{margin-top:22px;padding:13px}#exitHotspotDirectory .exit-hotspot-controls{grid-template-columns:1fr;padding:12px}#exitHotspotDirectory .exit-hotspot-controls label:first-child{grid-column:auto}#exitHotspotDirectory .exit-hotspot-card{min-height:0;padding:13px}#exitHotspotDirectory .exit-hotspot-actions button{width:100%}}
+
 </style>
 </head>
 <body>
