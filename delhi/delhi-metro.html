@@ -591,8 +591,19 @@ observer.observe(document.body,{childList:true,subtree:true});
  });
 })();
 
-function openLineFromUrl(){const m=location.hash.match(/^#line-(\d+)$/);if(m)openLine(Number(m[1]));}
-window.addEventListener('hashchange',openLineFromUrl);openLineFromUrl();
+function openLineFromUrl(){
+ const hashMatch=location.hash.match(/^#line-(\d+)$/);
+ const queryId=new URLSearchParams(location.search).get('line');
+ const id=hashMatch?Number(hashMatch[1]):(queryId?Number(queryId):null);
+ if(id!==null&&Number.isInteger(id)){
+  const launch=()=>{if(typeof openLine==='function'&&Array.isArray(lines)&&lines.some(x=>x.id===id)||typeof openLine==='function'&&Array.isArray(otherMetroLines)&&otherMetroLines.some(x=>x.id===id)){openLine(id);}};
+  launch();
+ }
+}
+window.addEventListener('hashchange',openLineFromUrl);
+window.addEventListener('pageshow',openLineFromUrl);
+document.addEventListener('DOMContentLoaded',openLineFromUrl);
+openLineFromUrl();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
