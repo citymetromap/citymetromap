@@ -100,6 +100,7 @@ h3{font-size:17px;margin:0}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#eef2f7;color:#475467;margin-bottom:10px}
 .project .meta{color:var(--muted);font-size:13px;margin-top:7px}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}
+.source-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #c7d7fe;border-radius:9px;background:#eff4ff;color:#2446a8!important;font-size:13px;font-weight:700;line-height:1.35;text-decoration:none!important;transition:background .15s ease,border-color .15s ease,transform .15s ease}.source-link:hover,.source-link:focus-visible{background:#dbe7ff;border-color:#91b4ff;color:#17378f!important;text-decoration:none!important;outline:3px solid rgba(59,130,246,.18);outline-offset:2px}.source-link span{font-weight:600;color:inherit}.official-sources{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.official-sources-title{margin-bottom:11px;color:var(--text);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.official-source-list{display:flex;flex-wrap:wrap;gap:9px}.official-source-list .source-link{background:#fff}@media(max-width:600px){.official-source-list{display:grid;grid-template-columns:1fr}.official-source-list .source-link{width:100%;box-sizing:border-box}}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98a2b3;font-size:11px}
 @media(max-width:760px){
   header{height:64px}.grid{grid-template-columns:1fr 1fr}
@@ -514,7 +515,7 @@ function renderTimings(stationName) {
     html+=plannedLines.map(({line,stop})=>{
       const status=(stop?.service_status||"operational")!=="operational"?stop.service_status:line.service_status;
       const reason=(stop?.service_status||"operational")!=="operational"?"This station is not yet marked operational.":"This metro corridor is not yet marked operational.";
-      return `<div class="empty"><b>${esc(line.name)} — ${esc((status||"planned").replace(/_/g," "))}</b><br>${reason} No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a href="${esc(line.source_url)}" target="_blank" rel="noopener">Check official project status</a>`:""}</div>`;
+      return `<div class="empty"><b>${esc(line.name)} — ${esc((status||"planned").replace(/_/g," "))}</b><br>${reason} No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a class="source-link" href="${esc(line.source_url)}" target="_blank" rel="noopener">View official project status <span aria-hidden="true">↗</span></a>`:""}</div>`;
     }).join("");
   }
   if(exactRows.length) {
@@ -530,7 +531,7 @@ function renderTimings(stationName) {
     html+=`<div class="empty">No verified first/last train record is currently stored for ${esc(station.name)}. We are not estimating intermediate-station departure times.</div>`;
   }
   html+=`<p class="sub section">Times are shown only at the level supported by the cited operator source. A corridor window must not be interpreted as a station-specific departure. Confirm the latest service with the operator before travel.</p>
-    <div class="sub">Official references: <a href="https://reliancemumbaimetro.com/metro-train-schedule" target="_blank" rel="noopener">Mumbai Metro One (Line 1)</a> · <a href="https://mmrda.maharashtra.gov.in/sites/default/files/2026-04/mumbai_metro_introduces_simplified_passenger-friendly_timetables_from_april_8.pdf" target="_blank" rel="noopener">MMRDA / MMMOCL timetable (Lines 2A, 2B, 7/9)</a> · <a href="https://mmrcl-development.s3.amazonaws.com/media/documents/BOOKLET.pdf#page=3" target="_blank" rel="noopener">MMRC Aqualine Guide (Line 3)</a></div>`;
+    <div class="official-sources"><div class="official-sources-title">Official timetable sources</div><div class="official-source-list"><a class="source-link" href="https://reliancemumbaimetro.com/metro-train-schedule" target="_blank" rel="noopener">Mumbai Metro One <span>(Line 1)</span> <span aria-hidden="true">↗</span></a><a class="source-link" href="https://mmrda.maharashtra.gov.in/sites/default/files/2026-04/mumbai_metro_introduces_simplified_passenger-friendly_timetables_from_april_8.pdf" target="_blank" rel="noopener">MMRDA / MMMOCL timetable <span>(Lines 2A, 2B, 7/9)</span> <span aria-hidden="true">↗</span></a><a class="source-link" href="https://mmrcl-development.s3.amazonaws.com/media/documents/BOOKLET.pdf#page=3" target="_blank" rel="noopener">MMRC Aqualine Guide <span>(Line 3)</span> <span aria-hidden="true">↗</span></a></div></div>`;
   $("timingContent").innerHTML=html;
 }
 
