@@ -483,9 +483,11 @@ function renderTimings(stationName) {
     $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
     return;
   }
+  const stationAllLineIds=[...new Set(lineStops.filter(x=>x.station_id===station.id).map(x=>x.line_id))];
   const stationLineIds=[...new Set(lineStops
     .filter(x=>x.station_id===station.id&&(x.service_status||"operational")==="operational")
     .map(x=>x.line_id))];
+  const plannedLines=stationAllLineIds.map(id=>lineById.get(id)).filter(line=>line&&line.service_status!=="operational");
   const stationRows=trainTimings.filter(t=>t.station_id===station.id);
   const exactRows=stationRows.filter(t=>!/(corridor|integrated)/i.test(t.direction_label||""));
   const storedCorridorRows=stationRows.filter(t=>/(corridor|integrated)/i.test(t.direction_label||""));
@@ -502,6 +504,9 @@ function renderTimings(stationName) {
   </div>`;
   };
   let html=`<h2>${esc(station.name)}</h2>`;
+  if(plannedLines.length) {
+    html+=plannedLines.map(line=>`<div class="empty"><b>${esc(line.name)} — ${esc((line.service_status||"planned").replace(/_/g," "))}</b><br>This station is listed on this metro corridor, but the corridor is not marked operational in the current database. No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a href="${esc(line.source_url)}" target="_blank" rel="noopener">Check official project status</a>`:""}</div>`).join("");
+  }
   if(exactRows.length) {
     html+=`<h3>Records stored for this station</h3><div class="station-list section">${exactRows.map(renderRow).join("")}</div>`;
   }
@@ -511,7 +516,7 @@ function renderTimings(stationName) {
   if(line1TerminalRows.length && !exactRows.some(t=>t.line_id===7)) {
     html+=`<h3>Line 1 terminal reference</h3><p class="sub">The operator publishes first/last times for Versova and Ghatkopar terminals. These are not departure times from ${esc(station.name)}.</p><div class="station-list section">${line1TerminalRows.map(renderRow).join("")}</div>`;
   }
-  if(!exactRows.length&&!corridorRows.length&&!line1TerminalRows.length) {
+  if(!exactRows.length&&!corridorRows.length&&!line1TerminalRows.length&&!plannedLines.length) {
     html+=`<div class="empty">No verified first/last train record is currently stored for ${esc(station.name)}. We are not estimating intermediate-station departure times.</div>`;
   }
   html+=`<p class="sub section">Times are shown only at the level supported by the cited operator source. A corridor window must not be interpreted as a station-specific departure. Confirm the latest service with the operator before travel.</p>
