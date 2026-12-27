@@ -99,7 +99,7 @@ h3{font-size:17px;margin:0}
 .project{padding:18px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#eef2f7;color:#475467;margin-bottom:10px}
 .project .meta{color:var(--muted);font-size:13px;margin-top:7px}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}.notice{margin:12px 0;padding:14px 16px;border:1px solid #f3d28b;border-left:4px solid #d69e36;border-radius:10px;background:#fffbeb;color:#744b08;font-size:14px;line-height:1.55}.notice b{color:#70420a}
 .source-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #c7d7fe;border-radius:9px;background:#eff4ff;color:#2446a8!important;font-size:13px;font-weight:700;line-height:1.35;text-decoration:none!important;transition:background .15s ease,border-color .15s ease,transform .15s ease}.source-link:hover,.source-link:focus-visible{background:#dbe7ff;border-color:#91b4ff;color:#17378f!important;text-decoration:none!important;outline:3px solid rgba(59,130,246,.18);outline-offset:2px}.source-link span{font-weight:600;color:inherit}.official-sources{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.official-sources-title{margin-bottom:11px;color:var(--text);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.official-source-list{display:flex;flex-wrap:wrap;gap:9px}.official-source-list .source-link{background:#fff}@media(max-width:600px){.official-source-list{display:grid;grid-template-columns:1fr}.official-source-list .source-link{width:100%;box-sizing:border-box}}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98a2b3;font-size:11px}
 @media(max-width:760px){
@@ -493,8 +493,11 @@ function renderTimings(stationName) {
     stop:lineStops.find(x=>x.station_id===station.id&&x.line_id===id)
   })).filter(x=>x.line&&(
     (x.stop?.service_status||"operational")!=="operational"||
-    x.line.service_status!=="operational"
+    (!x.stop&&x.line.service_status!=="operational")
   ));
+  const partialOperationalLines=stationLineIds
+    .map(id=>lineById.get(id))
+    .filter(line=>line&&line.service_status==="partially_operational");
   const stationRows=trainTimings.filter(t=>t.station_id===station.id);
   const exactRows=stationRows.filter(t=>!/(corridor|integrated)/i.test(t.direction_label||""));
   const storedCorridorRows=stationRows.filter(t=>/(corridor|integrated)/i.test(t.direction_label||""));
@@ -517,6 +520,9 @@ function renderTimings(stationName) {
       const reason=(stop?.service_status||"operational")!=="operational"?"This station is not yet marked operational.":"This metro corridor is not yet marked operational.";
       return `<div class="empty"><b>${esc(line.name)} — ${esc((status||"planned").replace(/_/g," "))}</b><br>${reason} No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a class="source-link" href="${esc(line.source_url)}" target="_blank" rel="noopener">View official project status <span aria-hidden="true">↗</span></a>`:""}</div>`;
     }).join("");
+  }
+  if(partialOperationalLines.length) {
+    html+=partialOperationalLines.map(line=>`<div class="notice"><b>${esc(line.name)} — partially operational</b><br>This station is marked operational. Other sections of this metro line are not yet open to passengers.${line.source_url?`<br><a class="source-link" href="${esc(line.source_url)}" target="_blank" rel="noopener">View official line status <span aria-hidden="true">↗</span></a>`:""}</div>`).join("");
   }
   if(exactRows.length) {
     html+=`<h3>Records stored for this station</h3><div class="station-list section">${exactRows.map(renderRow).join("")}</div>`;
