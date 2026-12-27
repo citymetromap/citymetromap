@@ -487,7 +487,13 @@ function renderTimings(stationName) {
   const stationLineIds=[...new Set(lineStops
     .filter(x=>x.station_id===station.id&&(x.service_status||"operational")==="operational")
     .map(x=>x.line_id))];
-  const plannedLines=stationAllLineIds.map(id=>lineById.get(id)).filter(line=>line&&line.service_status!=="operational");
+  const plannedLines=stationAllLineIds.map(id=>({
+    line:lineById.get(id),
+    stop:lineStops.find(x=>x.station_id===station.id&&x.line_id===id)
+  })).filter(x=>x.line&&(
+    (x.stop?.service_status||"operational")!=="operational"||
+    x.line.service_status!=="operational"
+  ));
   const stationRows=trainTimings.filter(t=>t.station_id===station.id);
   const exactRows=stationRows.filter(t=>!/(corridor|integrated)/i.test(t.direction_label||""));
   const storedCorridorRows=stationRows.filter(t=>/(corridor|integrated)/i.test(t.direction_label||""));
@@ -505,7 +511,11 @@ function renderTimings(stationName) {
   };
   let html=`<h2>${esc(station.name)}</h2>`;
   if(plannedLines.length) {
-    html+=plannedLines.map(line=>`<div class="empty"><b>${esc(line.name)} — ${esc((line.service_status||"planned").replace(/_/g," "))}</b><br>This station is listed on this metro corridor, but the corridor is not marked operational in the current database. No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a href="${esc(line.source_url)}" target="_blank" rel="noopener">Check official project status</a>`:""}</div>`).join("");
+    html+=plannedLines.map(({line,stop})=>{
+      const status=(stop?.service_status||"operational")!=="operational"?stop.service_status:line.service_status;
+      const reason=(stop?.service_status||"operational")!=="operational"?"This station is not yet marked operational.":"This metro corridor is not yet marked operational.";
+      return `<div class="empty"><b>${esc(line.name)} — ${esc((status||"planned").replace(/_/g," "))}</b><br>${reason} No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a href="${esc(line.source_url)}" target="_blank" rel="noopener">Check official project status</a>`:""}</div>`;
+    }).join("");
   }
   if(exactRows.length) {
     html+=`<h3>Records stored for this station</h3><div class="station-list section">${exactRows.map(renderRow).join("")}</div>`;
