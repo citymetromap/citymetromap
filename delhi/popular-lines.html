@@ -45,7 +45,7 @@ header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:
  {id:9,name:"Grey Line",from:"Dwarka",to:"Dhansa Bus Stand",stations:4,km:"5.491",color:"#777b83"},
  {id:10,name:"Airport Express",from:"New Delhi",to:"Yashobhoomi Dwarka Sector 25",stations:7,km:"24.917",color:"#ef7f27"}
 ];
-document.getElementById('lines').innerHTML=lines.slice(0,10).map(l=>`<a class="card" href="delhi-metro.html#line-${l.id}"><div class="swatch" style="background:${l.color}"></div><strong>${l.name}</strong><span class="arrow">›</span><p>${l.from} → ${l.to}<br>${l.stations} stations · ${l.km} km</p></a>`).join('');
+document.getElementById('lines').innerHTML=lines.slice(0,10).map(l=>`<a class="card" href="delhi-metro.html?line=${l.id}#line-${l.id}"><div class="swatch" style="background:${l.color}"></div><strong>${l.name}</strong><span class="arrow">›</span><p>${l.from} → ${l.to}<br>${l.stations} stations · ${l.km} km</p></a>`).join('');
 </script>
 <script>
 (function(){
