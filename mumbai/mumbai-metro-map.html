@@ -555,7 +555,30 @@ load().catch(e=>{console.error(e);document.getElementById('status').textContent=
  "Office Building":"कार्यालय भवन","Nearby Location":"आस-पास का स्थान","No results found.":"कोई परिणाम नहीं मिला।",
  "Previous":"पिछला","Next":"अगला","Station":"स्टेशन","Exit":"निकास","Source":"स्रोत","Official source":"आधिकारिक स्रोत",
  "This station is not yet marked operational.":"यह स्टेशन अभी संचालित चिह्नित नहीं है।","Search results":"खोज परिणाम","Select station":"स्टेशन चुनें","Loading…":"लोड हो रहा है…",
- "Map data could not be loaded.":"मानचित्र का डेटा लोड नहीं हो सका।"
+ "Map data could not be loaded.":"मानचित्र का डेटा लोड नहीं हो सका।",
+ "No named nearby places were returned. OpenStreetMap coverage may be incomplete.":"आस-पास के कोई नामित स्थान नहीं मिले। OpenStreetMap का डेटा अधूरा हो सकता है।",
+ "Nearby places could not be loaded right now. Please try again later.":"आस-पास के स्थान अभी लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।",
+ "Refresh nearby places":"आस-पास के स्थान फिर से खोजें","Not published":"प्रकाशित नहीं","Station / terminal record":"स्टेशन / टर्मिनल रिकॉर्ड",
+ "Corridor-level timing — not station-specific":"कॉरिडोर का समय — स्टेशन-विशिष्ट नहीं","Metro line":"मेट्रो लाइन","Direction not specified":"दिशा निर्दिष्ट नहीं",
+ "date not specified":"तिथि निर्दिष्ट नहीं","Listed in source — current status not confirmed":"स्रोत में सूचीबद्ध — वर्तमान स्थिति की पुष्टि नहीं",
+ "Planned in source — current status not confirmed":"स्रोत में प्रस्तावित — वर्तमान स्थिति की पुष्टि नहीं","Verified current":"वर्तमान स्थिति सत्यापित",
+ "Temporarily unavailable":"अस्थायी रूप से अनुपलब्ध","Not verified":"सत्यापित नहीं","Source not recorded":"स्रोत दर्ज नहीं",
+ "Guide page not specified":"गाइड का पृष्ठ निर्दिष्ट नहीं","Landmark":"प्रमुख स्थान","Unspecified":"निर्दिष्ट नहीं",
+ "Station name unavailable":"स्टेशन का नाम उपलब्ध नहीं","Line 3 – Aqua was not found in the Mumbai metro line records.":"मुंबई मेट्रो के लाइन रिकॉर्ड में लाइन 3 – एक्वा नहीं मिली।",
+ "The Line 3 exit directory could not be loaded. Please refresh the page and try again.":"लाइन 3 की निकास निर्देशिका लोड नहीं हो सकी। कृपया पृष्ठ रीफ्रेश करके फिर प्रयास करें।",
+ "Source link not recorded":"स्रोत लिंक दर्ज नहीं","Line 3 exit directory failed to load:":"लाइन 3 की निकास निर्देशिका लोड नहीं हो सकी:",
+ "Showing":"दिखाए जा रहे हैं","matching hotspots":"मेल खाते प्रमुख स्थान","Page":"पृष्ठ","Previous":"पिछला","Next":"अगला",
+ "Transfer":"इंटरचेंज","Through-service":"सीधी सेवा","Same-station line change":"एक ही स्टेशन पर लाइन बदलें",
+ "Interchange":"इंटरचेंज","Copy your journey summary:":"अपनी यात्रा का सारांश कॉपी करें:",
+ "Mumbai Metro journey":"मुंबई मेट्रो यात्रा","Search a station":"स्टेशन खोजें",
+ "planned/non-operational stop records are not connected as active route segments.":"प्रस्तावित/गैर-संचालित स्टॉप रिकॉर्ड सक्रिय मार्ग खंडों से नहीं जोड़े गए हैं।",
+ "of":"में से","station records have coordinates.":"स्टेशन रिकॉर्ड के निर्देशांक उपलब्ध हैं।",
+ "mapped operational stations":"मानचित्र पर संचालित स्टेशन","mapped planned / non-operational stations":"मानचित्र पर प्रस्तावित / गैर-संचालित स्टेशन",
+ "Important:":"महत्वपूर्ण:","A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.":"किसी स्टेशन का चिह्न न दिखने का अर्थ है कि उसके सत्यापित निर्देशांक अभी दर्ज नहीं हैं; इसका अर्थ यह नहीं कि स्टेशन नेटवर्क में मौजूद नहीं है।",
+ "Coordinate source:":"निर्देशांक का स्रोत:","Source not specified":"स्रोत निर्दिष्ट नहीं",
+ "No source note recorded.":"स्रोत टिप्पणी दर्ज नहीं है।","No station exits have been recorded.":"इस स्टेशन के निकास का रिकॉर्ड उपलब्ध नहीं है।",
+ "No facility records are available for this station.":"इस स्टेशन के लिए सुविधा रिकॉर्ड उपलब्ध नहीं हैं।",
+ "Search nearby places":"आस-पास के स्थान खोजें","Nearby places could not be loaded right now. Please try again later.":"आस-पास के स्थान अभी लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।"
  };
  const entries=Object.entries(d).sort((a,b)=>b[0].length-a[0].length);let lang='en';
  function tr(s){if(lang!=='hi')return s;let x=s;for(const [a,b] of entries)if(x.includes(a))x=x.split(a).join(b);
