@@ -69,6 +69,20 @@ h3{font-size:17px;margin:0}
 #news a.card p{margin-top:7px;color:#68766f;font-size:13px;line-height:1.55;text-decoration:none}
 #news>.sub.section{margin-top:22px;padding:13px 16px;border-left:3px solid #8ca596;border-radius:0 9px 9px 0;background:#f6f8f6;color:#65736b;line-height:1.55}
 @media(max-width:600px){#news a.card{min-height:0;padding:16px}#news a.card::before{margin-bottom:9px}}
+/* Upcoming metro: match the neutral operator-card design */
+#upcoming .grid{gap:14px}
+#upcoming a.card{display:block;min-height:112px;box-sizing:border-box;border:1px solid #e2e7e4;border-radius:14px;background:linear-gradient(145deg,#fff 0%,#fafcfb 100%);color:#202b27;text-decoration:none!important;padding:19px 20px;box-shadow:0 2px 8px rgba(24,39,33,.035);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#upcoming a.card:visited{color:#202b27}
+#upcoming a.card:hover{border-color:#9aafa5;background:#fff;box-shadow:0 8px 22px rgba(24,39,33,.08);transform:translateY(-2px)}
+#upcoming a.card:focus-visible{outline:3px solid rgba(66,112,91,.25);outline-offset:3px}
+#upcoming a.card::before{content:"PROJECT AUTHORITY";display:inline-flex;align-items:center;margin-bottom:12px;padding:4px 8px;border:1px solid #dce7e0;border-radius:999px;background:#f1f6f2;color:#557061;font-size:9px;font-weight:800;letter-spacing:.09em}
+#upcoming a.card .top{align-items:center}
+#upcoming a.card .top b{color:#263b32;font-size:16px;font-weight:750;text-decoration:none}
+#upcoming a.card .arrow{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid #e1e8e3;border-radius:8px;background:#f6f8f6;color:#63766c;font-size:15px}
+#upcoming a.card p{margin-top:7px;color:#68766f;font-size:13px;line-height:1.55;text-decoration:none}
+#upcoming .empty{margin-top:4px;padding:18px 20px;border:1px solid #e2e7e4;border-left:3px solid #8ca596;border-radius:0 11px 11px 0;background:#f6f8f6;color:#65736b;text-align:left;line-height:1.6}
+@media(max-width:600px){#upcoming a.card{min-height:0;padding:16px}#upcoming a.card::before{margin-bottom:9px}}
+
 
 .line-swatch{height:4px;border-radius:4px;margin:0 0 15px}
 .statbar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
