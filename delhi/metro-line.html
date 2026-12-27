@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delhi Metro Line Details | cityMetroMap</title>
+<style>
+:root{--text:#151922;--muted:#697386;--line:#e8ebf0;--soft:#f7f8fa;--blue:#2864b4}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#fff}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:#fff;z-index:10}.header-inner{width:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center}.site-logo{display:block;width:270px;max-height:64px;object-fit:contain;object-position:left center}.header-actions{display:flex;align-items:center;gap:10px}.explore-menu{position:relative}.explore-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:13px;color:#475467;background:#fff;cursor:pointer}.explore-dropdown{display:none;position:absolute;right:0;top:calc(100% + 8px);width:190px;padding:4px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #14203224;z-index:20}.explore-dropdown.open{display:block}.explore-dropdown a{display:block;padding:10px 7px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-size:13px}.explore-dropdown a:last-child{border:0}.lang-toggle{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.lang-toggle button{border:0;background:transparent;padding:8px 10px;border-radius:7px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}.lang-toggle button.active{background:var(--text);color:white}
+main{padding:24px 26px 70px;max-width:1500px;margin:auto}.back{display:inline-block;margin-bottom:22px;color:var(--blue);text-decoration:none;font-size:14px}.detail-head{border-bottom:1px solid var(--line);padding-bottom:22px}.detail-head h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.6px;margin:8px 0}.detail-head p{color:var(--muted);font-size:15px;margin:0}.line-swatch{height:4px;border-radius:4px;margin-bottom:16px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-size:11px;font-weight:800}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.info{background:var(--soft);border-radius:11px;padding:16px}.info label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.info b{font-size:15px}.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head small{color:var(--muted)}.station-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}.station{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}.station:last-child{border-bottom:0}.station-number{display:inline-block;background:var(--soft);border-radius:8px;padding:5px 7px;margin-right:8px;color:#647084;font-size:12px}.station-count,.station-direction{color:var(--muted);font-size:12px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}.error{color:#9b2c2c}
+@media(max-width:760px){.header-inner{padding:0 16px}.site-logo{width:175px;max-height:48px}.header-actions{gap:6px}.lang-toggle button{padding:7px 8px}main{padding:22px 16px 50px}.info-grid{grid-template-columns:1fr}.section-head{align-items:start;gap:8px;flex-direction:column}.station{align-items:flex-start}.station-direction{white-space:nowrap}}
+</style></head><body>
+<header><div class="header-inner"><a class="brand" href="../index.html"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a><div class="header-actions"><div class="explore-menu"><button class="explore-pill" id="exploreToggle" type="button">Explore ▾</button><nav class="explore-dropdown" id="exploreDropdown"><a href="delhi-metro.html">Find Metro Route</a><a href="metro-map.html">Delhi Metro Map</a><a href="ticket-fare.html">Ticket Fare</a><a href="latest-news.html">Latest News</a><a href="first-last-metro.html">First and Last Metro</a><a href="delhi-metro.html#upcoming">Upcoming Metro</a><a href="popular-lines.html">Popular Lines</a></nav></div><div class="lang-toggle"><button class="active" data-lang="en">English</button><button data-lang="hi">हिन्दी</button></div></div></div></header>
+<main><a class="back" href="popular-lines.html">‹ Back to Popular Lines</a><div id="lineDetail"><div class="empty">Loading metro line…</div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL="https://dygejgqiajsqtmcnbvjz.supabase.co";const SUPABASE_PUBLISHABLE_KEY="sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";const metroDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const lines=[
+ {id:1,name:"Red Line",from:"Rithala",to:"Shaheed Sthal",stations:29,km:"34.549",color:"#e33b32"},
+ {id:2,name:"Yellow Line",from:"Samaypur Badli",to:"Millennium City Centre Gurugram",stations:37,km:"49.019",color:"#e5c400"},
+ {id:3,name:"Blue Line — Noida Route",from:"Dwarka Sector 21",to:"Noida Electronic City",stations:50,km:"56.114",color:"#1769d2"},
+ {id:4,name:"Blue Line — Vaishali Route",from:"Dwarka Sector 21",to:"Vaishali",stations:41,km:"—",color:"#1769d2"},
+ {id:5,name:"Green Line",from:"Kirti Nagar / Inderlok",to:"Brig. Hoshiar Singh",stations:24,km:"28.781",color:"#1c9b59"},
+ {id:6,name:"Violet Line",from:"Kashmere Gate",to:"Raja Nahar Singh",stations:34,km:"46.341",color:"#7a3fb0"},
+ {id:7,name:"Pink Line",from:"Majlis Park",to:"Shiv Vihar",stations:38,km:"59.242",color:"#e85a91"},
+ {id:8,name:"Magenta Line",from:"Krishna Park Extn. / Janakpuri West",to:"Botanical Garden",stations:26,km:"39.271",color:"#a447b9"},
+ {id:9,name:"Grey Line",from:"Dwarka",to:"Dhansa Bus Stand",stations:4,km:"5.491",color:"#777b83"},
+ {id:10,name:"Airport Express",from:"New Delhi",to:"Yashobhoomi Dwarka Sector 25",stations:7,km:"24.917",color:"#ef7f27"}
+];
+const otherMetroLines=[
+ {id:12,name:"Aqua Line",from:"Noida Sector 51",to:"Depot Station",stations:21,km:"—",color:"#1f8a9e"},
+ {id:11,name:"Rapid Metro",from:"Sector 55-56",to:"Phase 3",stations:11,km:"—",color:"#4a8f65"}
+];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function openLine(id){
+ const l=lines.find(x=>x.id===id)||otherMetroLines.find(x=>x.id===id);
+ if(!l)return;
+ const detail=document.getElementById('lineDetail');
+ const supported=[1,2,3,4,5,6,7,8,9,10,11,12].includes(l.id);
+ detail.innerHTML=`
+  <div class="detail-head"><div class="line-swatch" style="background:${l.color};width:100px"></div>
+  <div class="eyebrow">${l.id===3||l.id===4?'Blue Line':`Line ${l.id}`}</div><h1>${l.name}</h1><p class="sub">${l.from} → ${l.to}</p></div>
+  <div class="info-grid">
+   <div class="info"><label>STATIONS</label><b>${l.stations}</b></div>
+   <div class="info"><label>ROUTE LENGTH</label><b>${l.km==='—'?'Not verified':l.km+' km'}</b></div>
+  </div>
+  <div class="section"><div class="section-head"><h2>${l.id===5?"Kirti Nagar Branch — to Brig. Hoshiar Singh":"Station list"}</h2><small>${supported?'Ordered station sequence':'Coming next · one line at a time'}</small></div>
+   <div id="lineStationList" class="station-list"><div class="empty">Loading station sequence…</div></div>
+  </div>`;
+ document.getElementById('lineDetail').scrollIntoView({behavior:'smooth',block:'start'});
+ const list=document.getElementById('lineStationList');
+ if(!supported){
+  list.innerHTML='<div class="empty">This line will be connected next. We are adding the verified station sequences one line at a time.</div>';
+  return;
+ }
+ // Red Line, Blue Line, Vaishali Branch, and Green Line main route use forward order; Yellow Line uses reverse order for its displayed direction.
+ const direction=(l.id===2||l.id===10)?'reverse':'forward';
+ const sequenceLineId=l.id===4?3:l.id;
+ try{
+  const {data:stops,error:stopsError}=await metroDb.from('line_stops').select('station_id,sequence_no').eq('line_id',sequenceLineId).eq('direction',direction).order('sequence_no',{ascending:true});
+  if(stopsError)throw stopsError;
+  if(!stops||!stops.length)throw new Error('No station sequence found for '+l.name+'.');
+  const ids=stops.map(s=>s.station_id);
+  const {data:stationRows,error:stationError}=await metroDb.from('stations').select('id,name').in('id',ids);
+  if(stationError)throw stationError;
+  const byId=new Map((stationRows||[]).map(s=>[String(s.id),s.name]));
+  const ordered=stops.map(s=>({sequence:s.sequence_no,name:byId.get(String(s.station_id))})).filter(s=>s.name);
+  if(ordered.length!==stops.length)throw new Error('Some station names could not be loaded.');
+  let branchHtml='';
+  if(l.id===4){
+   // Vaishali route: travel from Dwarka Sector 21 along the shared Blue Line to Yamuna Bank, then follow the Vaishali branch.
+   const {data:branchStops,error:branchError}=await metroDb.from('line_stops').select('station_id,sequence_no').eq('line_id',4).eq('direction','forward').order('sequence_no',{ascending:true});
+   if(branchError)throw branchError;
+   if(!branchStops||!branchStops.length)throw new Error('No station sequence found for the Blue Line Vaishali Link.');
+   const branchIds=branchStops.map(s=>s.station_id);
+   const {data:branchRows,error:branchRowsError}=await metroDb.from('stations').select('id,name').in('id',branchIds);
+   if(branchRowsError)throw branchRowsError;
+   const branchNames=new Map((branchRows||[]).map(s=>[String(s.id),s.name]));
+   const branch=branchStops.map(s=>({id:String(s.station_id),name:branchNames.get(String(s.station_id))})).filter(s=>s.name);
+   if(branch.length!==branchStops.length)throw new Error('Some Vaishali Link station names could not be loaded.');
+   const yamunaIndex=ordered.findIndex(s=>/yamuna bank/i.test(s.name));
+   if(yamunaIndex<0)throw new Error('Yamuna Bank was not found on the shared Blue Line route.');
+   const vaishaliRoute=ordered.slice(0,yamunaIndex+1).concat(branch.filter(s=>!(/yamuna bank/i.test(s.name))).map(s=>({name:s.name})));
+   ordered.splice(0,ordered.length,...vaishaliRoute);
+   if(ordered.length!==l.stations)console.warn('Vaishali route expected '+l.stations+' stations; loaded '+ordered.length+'.');
+  }
+  if(l.id===5){
+   const {data:branchStops,error:branchError}=await metroDb.from('line_stops').select('station_id,sequence_no').eq('line_id',5).eq('direction','ind erl ok_branch_forward').order('sequence_no',{ascending:true});
+   if(branchError)throw branchError;
+   if(!branchStops||!branchStops.length)throw new Error('No Inderlok branch sequence found.');
+   const branchIds=branchStops.map(s=>s.station_id);
+   const {data:branchRows,error:branchRowsError}=await metroDb.from('stations').select('id,name').in('id',branchIds);
+   if(branchRowsError)throw branchRowsError;
+   const branchNames=new Map((branchRows||[]).map(s=>[String(s.id),s.name]));
+   const branch=branchStops.map(s=>branchNames.get(String(s.station_id))).filter(Boolean);
+   const inderlokName=branch.find(name=>/inderlok/i.test(name));
+   const ashokIndex=ordered.findIndex(s=>/ashok park main/i.test(s.name));
+   if(!inderlokName)throw new Error('Inderlok was not found in the branch sequence.');
+   if(ashokIndex<0)throw new Error('Ashok Park Main was not found in the main Green Line sequence.');
+   // Complete second passenger route: Inderlok, then the shared Green Line from Ashok Park Main to Brig. Hoshiar Singh.
+   const inderlokRoute=[{name:inderlokName},...ordered.slice(ashokIndex)];
+   branchHtml='<div class="section"><div class="section-head"><h2>Inderlok Branch — to Brig. Hoshiar Singh</h2><small>'+inderlokRoute.length+' stations</small></div><div class="station-list">'+inderlokRoute.map((stop,i)=>'<div class="station"><span><b class="station-number">'+String(i+1).padStart(2,'0')+'</b> '+esc(stop.name)+(i===0?'<span class="station-count">START</span>':i===inderlokRoute.length-1?'<span class="station-count">END</span>':'')+'</span><span class="station-direction">'+(i===0?'Inderlok':i===inderlokRoute.length-1?'Brig. Hoshiar Singh':'')+'</span></div>').join('')+'</div></div>';
+  }
+  if(ordered.length!==l.stations)console.warn(l.name+' main route expected '+l.stations+' listed stations; loaded '+ordered.length+' main-route stations. Branch displayed separately.');
+  list.innerHTML=ordered.map((s,i)=>`<div class="station"><span><b class="station-number">${String(i+1).padStart(2,'0')}</b> ${esc(s.name)}${i===0?'<span class="station-count">START</span>':i===ordered.length-1?'<span class="station-count">END</span>':''}</span><span class="station-direction">${i===0?esc(l.from):i===ordered.length-1?esc(l.to):''}</span></div>`).join('')+branchHtml;
+ }catch(error){
+  console.error('Could not load '+l.name+' station list:',error);
+  list.innerHTML='<div class="empty">Could not load the station list. Please check the station data connection.</div>';
+ }
+}
+(async()=>{const id=Number(new URLSearchParams(location.search).get('line'));if(!Number.isInteger(id)){document.getElementById('lineDetail').innerHTML='<div class="empty error">No valid metro line was selected.</div>';return;}const l=lines.find(x=>x.id===id)||otherMetroLines.find(x=>x.id===id);if(!l){document.getElementById('lineDetail').innerHTML='<div class="empty error">The selected line could not be found.</div>';return;}await openLine(id);})();
+document.getElementById('exploreToggle').addEventListener('click',()=>document.getElementById('exploreDropdown').classList.toggle('open'));document.addEventListener('click',e=>{if(!e.target.closest('.explore-menu'))document.getElementById('exploreDropdown').classList.remove('open')});
+</script></body></html>
