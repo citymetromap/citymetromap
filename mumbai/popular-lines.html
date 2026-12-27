@@ -1,1 +1,671 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./mumbai-metro.html#popular"><title>Popular Mumbai Metro Lines | cityMetroMap</title><link rel="canonical" href="./mumbai-metro.html#popular"></head><body><p>Mumbai Metro line information is available on the Mumbai Metro page. <a href="./mumbai-metro.html#popular">Open Popular Mumbai Metro Lines</a>.</p><script>location.replace("./mumbai-metro.html#popular");</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Popular Mumbai Metro Lines | cityMetroMap</title>
+<meta name="description" content="Explore Mumbai Metro corridors, search stations, plan routes, view fare slabs and available first/last train information, and open the Mumbai Metro map.">
+<style>
+:root{
+  --text:#151922; --muted:#697386; --line:#e8ebf0; --soft:#f7f8fa;
+  --blue:#2457d6; --blue-soft:#eef3ff; --danger:#c0392b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#fff}
+body{min-height:100dvh;-webkit-text-size-adjust:100%}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+header{
+  height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  position:sticky;top:0;background:rgba(255,255,255,.97);z-index:20
+}
+.header-inner{width:100%;padding:0 24px;margin:0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.site-logo{display:block;width:270px;height:auto;max-height:64px;object-fit:contain;object-position:left center}
+.brand-copy{display:flex;flex-direction:column;gap:2px}
+.brand-tagline{font-size:11px;color:var(--muted);line-height:1.2}
+.mark{width:34px;height:34px;border-radius:10px;background:#1d1d1d;color:#fff;display:grid;place-items:center;font-weight:800}
+.brand strong{font-size:19px;letter-spacing:-.4px}
+.city-pill{border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-size:13px;color:#475467;background:#fff}
+main{width:100%;max-width:none;margin:0;padding:8px 24px 70px}
+.view{display:none}.view.active{display:block}
+.hero{padding:0 0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-size:11px;font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1.7px;line-height:1.08;margin:10px 0 8px}
+h2{font-size:22px;letter-spacing:-.5px;margin:0}
+h3{font-size:17px;margin:0}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.search{position:relative;margin:20px 0 34px}
+.search input{width:100%;height:50px;border:1px solid #d9dee7;border-radius:11px;padding:0 16px 0 44px;outline:none}
+.search input:focus{border-color:#9eb5ef;box-shadow:0 0 0 4px var(--blue-soft)}
+.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#8a93a3}
+.section{margin-top:34px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px;
+  text-align:left;transition:.15s
+}
+.card:hover{border-color:#c5ccd8;box-shadow:0 5px 18px rgba(20,30,50,.06);transform:translateY(-1px)}
+.card .top{display:flex;justify-content:space-between;gap:12px}
+.card .arrow{color:#98a2b3}
+.card p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+/* Official operator directory: restrained, accessible styling without default hyperlink blue */
+#news .grid{gap:14px}
+#news a.card{display:block;min-height:112px;box-sizing:border-box;border:1px solid #e2e7e4;border-radius:14px;background:linear-gradient(145deg,#fff 0%,#fafcfb 100%);color:#202b27;text-decoration:none!important;padding:19px 20px;box-shadow:0 2px 8px rgba(24,39,33,.035);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#news a.card:visited{color:#202b27}
+#news a.card:hover{border-color:#9aafa5;background:#fff;box-shadow:0 8px 22px rgba(24,39,33,.08);transform:translateY(-2px)}
+#news a.card:focus-visible{outline:3px solid rgba(66,112,91,.25);outline-offset:3px}
+#news a.card::before{content:"OFFICIAL SOURCE";display:inline-flex;align-items:center;margin-bottom:12px;padding:4px 8px;border:1px solid #dce7e0;border-radius:999px;background:#f1f6f2;color:#557061;font-size:9px;font-weight:800;letter-spacing:.09em}
+#news a.card .top{align-items:center}
+#news a.card .top b{color:#263b32;font-size:16px;font-weight:750;text-decoration:none}
+#news a.card .arrow{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid #e1e8e3;border-radius:8px;background:#f6f8f6;color:#63766c;font-size:15px}
+#news a.card p{margin-top:7px;color:#68766f;font-size:13px;line-height:1.55;text-decoration:none}
+#news>.sub.section{margin-top:22px;padding:13px 16px;border-left:3px solid #8ca596;border-radius:0 9px 9px 0;background:#f6f8f6;color:#65736b;line-height:1.55}
+@media(max-width:600px){#news a.card{min-height:0;padding:16px}#news a.card::before{margin-bottom:9px}}
+/* Upcoming metro: match the neutral operator-card design */
+#upcoming .grid{gap:14px}
+#upcoming a.card{display:block;min-height:112px;box-sizing:border-box;border:1px solid #e2e7e4;border-radius:14px;background:linear-gradient(145deg,#fff 0%,#fafcfb 100%);color:#202b27;text-decoration:none!important;padding:19px 20px;box-shadow:0 2px 8px rgba(24,39,33,.035);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#upcoming a.card:visited{color:#202b27}
+#upcoming a.card:hover{border-color:#9aafa5;background:#fff;box-shadow:0 8px 22px rgba(24,39,33,.08);transform:translateY(-2px)}
+#upcoming a.card:focus-visible{outline:3px solid rgba(66,112,91,.25);outline-offset:3px}
+#upcoming a.card::before{content:"PROJECT AUTHORITY";display:inline-flex;align-items:center;margin-bottom:12px;padding:4px 8px;border:1px solid #dce7e0;border-radius:999px;background:#f1f6f2;color:#557061;font-size:9px;font-weight:800;letter-spacing:.09em}
+#upcoming a.card .top{align-items:center}
+#upcoming a.card .top b{color:#263b32;font-size:16px;font-weight:750;text-decoration:none}
+#upcoming a.card .arrow{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid #e1e8e3;border-radius:8px;background:#f6f8f6;color:#63766c;font-size:15px}
+#upcoming a.card p{margin-top:7px;color:#68766f;font-size:13px;line-height:1.55;text-decoration:none}
+#upcoming .empty{margin-top:4px;padding:18px 20px;border:1px solid #e2e7e4;border-left:3px solid #8ca596;border-radius:0 11px 11px 0;background:#f6f8f6;color:#65736b;text-align:left;line-height:1.6}
+@media(max-width:600px){#upcoming a.card{min-height:0;padding:16px}#upcoming a.card::before{margin-bottom:9px}}
+
+
+.line-swatch{height:4px;border-radius:4px;margin:0 0 15px}
+.statbar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.stat{padding:16px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px;margin:18px 0}
+.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-size:13px}
+.tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+.back{border:0;background:none;padding:0;color:var(--blue);font-size:14px;margin-bottom:22px}
+.detail-head{border-bottom:1px solid var(--line);padding-bottom:22px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.route-planner{margin-top:0}
+.route-field{position:relative;background:var(--soft);border-radius:11px;padding:12px 16px}
+.route-field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.route-field input{width:100%;border:0;outline:none;background:transparent;font-weight:600;padding:4px 0;color:var(--text)}
+.suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,30,50,.12);z-index:30;max-height:240px;overflow:auto;display:none}
+.suggestions.show{display:block}
+.suggestion{display:block;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;color:var(--text)}
+.suggestion:last-child{border-bottom:0}.suggestion:hover,.suggestion:focus,.suggestion.active{background:var(--blue-soft)}.suggestion-empty{cursor:default;color:var(--muted);font-size:13px}
+.route-button{margin-top:14px;width:100%;text-align:center;background:var(--text);color:#fff;border-color:var(--text)}
+.route-result{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px}
+.route-step{padding:10px 0;border-bottom:1px solid var(--line)}.route-step:last-child{border-bottom:0}
+.route-line{display:inline-block;border-radius:20px;padding:4px 8px;color:white;font-size:12px;margin:4px 0}
+.route-station-list{list-style:none;margin:10px 0 2px;padding:0 0 0 8px;border-left:2px solid var(--line)}
+.route-station-list li{position:relative;padding:5px 8px 5px 14px;font-size:14px;line-height:1.4}
+.route-station-list li:before{content:"";position:absolute;left:-14px;top:11px;width:8px;height:8px;border:2px solid var(--blue);background:#fff;border-radius:50%}
+.route-station-list li:first-child,.route-station-list li:last-child{font-weight:700}
+.route-station-list li:first-child:before,.route-station-list li:last-child:before{background:var(--blue)}
+.route-station-list .station-end{color:var(--text)}
+.route-station-list .station-count{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+.journey-duration{display:flex;align-items:center;gap:10px;margin:12px 0 16px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.duration-icon{font-size:22px;color:var(--blue);line-height:1}
+.journey-duration b{display:block;font-size:14px}
+.journey-duration small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.info{background:var(--soft);border-radius:11px;padding:16px}.info label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.info b{font-size:15px}
+.station-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.station{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
+.station:last-child{border-bottom:0}
+.station-number{display:inline-grid;place-items:center;width:28px;height:26px;margin-right:8px;border-radius:7px;background:var(--soft);color:var(--muted);font-size:12px}
+.station-count{font-size:10px;letter-spacing:.04em;color:var(--muted);margin-left:8px;font-weight:700}
+.station-direction{font-size:11px;color:var(--muted);text-align:right}
+.project{padding:18px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#eef2f7;color:#475467;margin-bottom:10px}
+.project .meta{color:var(--muted);font-size:13px;margin-top:7px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d9dee7;border-radius:12px}.notice{margin:12px 0;padding:14px 16px;border:1px solid #f3d28b;border-left:4px solid #d69e36;border-radius:10px;background:#fffbeb;color:#744b08;font-size:14px;line-height:1.55}.notice b{color:#70420a}
+.source-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #c7d7fe;border-radius:9px;background:#eff4ff;color:#2446a8!important;font-size:13px;font-weight:700;line-height:1.35;text-decoration:none!important;transition:background .15s ease,border-color .15s ease,transform .15s ease}.source-link:hover,.source-link:focus-visible{background:#dbe7ff;border-color:#91b4ff;color:#17378f!important;text-decoration:none!important;outline:3px solid rgba(59,130,246,.18);outline-offset:2px}.source-link span{font-weight:600;color:inherit}.official-sources{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.official-sources-title{margin-bottom:11px;color:var(--text);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.official-source-list{display:flex;flex-wrap:wrap;gap:9px}.official-source-list .source-link{background:#fff}@media(max-width:600px){.official-source-list{display:grid;grid-template-columns:1fr}.official-source-list .source-link{width:100%;box-sizing:border-box}}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98a2b3;font-size:11px}
+@media(max-width:760px){
+  header{height:64px}.grid{grid-template-columns:1fr 1fr}
+  .statbar{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}
+}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.explore-menu{position:relative}.explore-pill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:13px;color:#475467;background:#fff;white-space:nowrap}.explore-dropdown{display:none;position:absolute;right:0;top:calc(100% + 8px);width:190px;padding:4px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,30,50,.14);z-index:50}.explore-dropdown.open{display:block}.explore-dropdown a{display:block;padding:10px 7px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-size:13px;white-space:nowrap}.explore-dropdown a:last-child{border-bottom:0}.explore-dropdown a:hover,.explore-dropdown a:focus{background:var(--soft);color:var(--blue)}.lang-toggle{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.lang-toggle button{border:0;background:transparent;padding:8px 10px;border-radius:7px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}.lang-toggle button.active{background:var(--text);color:white}
+@media(max-width:760px){.header-actions{gap:6px}.explore-pill{padding:8px 9px}.explore-dropdown{width:180px}.lang-toggle button{padding:7px 8px}.site-logo{width:175px;max-height:48px}}
+@media(max-width:370px){.site-logo{width:150px}.explore-pill{gap:5px;padding:7px}.lang-toggle button{padding:6px 6px;font-size:12px}.explore-dropdown{right:-35px;width:170px}}
+
+</style>
+<link rel="manifest" href="../manifest.json">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a>
+    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-hi="मुंबई मेट्रो मानचित्र">Mumbai Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="popular-lines.html" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="view active">
+    <div class="hero">
+      <h1>Find Route</h1>
+      <p class="sub">Plan a journey between Mumbai Metro stations.</p>
+    </div>
+    <div class="section route-planner">
+      <div class="info-grid">
+        <div class="route-field"><label for="routeFrom">FROM</label><input id="routeFrom" autocomplete="off" placeholder="Search starting station" aria-label="Starting station"><div class="suggestions" id="fromSuggestions" role="listbox"></div></div>
+        <div class="route-field"><label for="routeTo">TO</label><input id="routeTo" autocomplete="off" placeholder="Search destination station" aria-label="Destination station"><div class="suggestions" id="toSuggestions" role="listbox"></div></div>
+      </div>
+      <button class="card route-button" id="findRouteButton" type="button">FIND ROUTE</button>
+      <div id="routeResult" aria-live="polite"></div>
+      <p id="dataStatus" class="sub" role="status" hidden></p>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Explore</h2><small>Choose a service</small></div>
+      <div class="grid">
+        <button class="card" onclick="location.href='mumbai-metro-map.html'"><div class="top"><b>Mumbai Metro Map</b><span class="arrow">›</span></div><p>Explore the Mumbai Metro network map.</p></button>
+        <button class="card" onclick="location.href='ticket-fare.html'"><div class="top"><b>Ticket Fare</b><span class="arrow">›</span></div><p>Calculate an estimated fare for your journey.</p></button>
+        <button class="card" onclick="location.href='latest-news.html'"><div class="top"><b>Latest News</b><span class="arrow">›</span></div><p>Metro updates and service announcements in English and Hindi.</p></button>
+        <button class="card" onclick="location.href='first-last-metro.html'"><div class="top"><b>First and Last Metro</b><span class="arrow">›</span></div><p data-en="Check published terminal and corridor operating windows; station-specific times appear only where available." data-hi="प्रकाशित टर्मिनल और कॉरिडोर संचालन समय देखें; स्टेशन-विशिष्ट समय केवल उपलब्ध होने पर दिखाए जाते हैं।">Check published terminal and corridor operating windows; station-specific times appear only where available.</p></button>
+        <button class="card" onclick="showView('upcoming')"><div class="top"><b>Upcoming Metro</b><span class="arrow">›</span></div><p>Mumbai Metro corridors and future expansion.</p></button>
+        <button class="card" onclick="location.href='popular-lines.html'"><div class="top"><b>Popular Lines</b><span class="arrow">›</span></div><p>View key network statistics and popular lines.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="network" class="view">
+    <div class="detail-head"><div class="eyebrow">Mumbai Metro</div><h1>Metro Network</h1><p class="sub">Explore Mumbai Metro corridors and the station sequence records currently available in the database.</p></div>
+    <div class="section"><div class="grid" id="allLines"></div></div>
+    
+  </section>
+
+  <section id="line" class="view">
+    <button class="back" onclick="showView('network')">‹ Back to Metro Network</button>
+    <div id="lineDetail"></div>
+  </section>
+
+  <section id="fare" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1>Ticket Fare</h1><p class="sub">Indicative distance slabs only; current operator fares are awaiting independent verification.</p></div>
+    <div id="fareContent" class="section"><div class="empty">Loading fare data…</div></div>
+  </section>
+  <section id="news" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1>Latest News & Service Updates</h1>
+      <p class="sub">Use the official operator channels below for current service notices, commissioning updates, timetable changes and passenger announcements. This page does not display unverified headlines.</p>
+    </div>
+    <div class="section grid">
+      <a class="card" href="https://mmrda.maharashtra.gov.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRDA</b><span class="arrow">↗</span></div>
+        <p>Official updates for MMRDA metro projects and corridors.</p>
+      </a>
+      <a class="card" href="https://www.mmmocl.co.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMMOCL</b><span class="arrow">↗</span></div>
+        <p>Passenger information, fares and operational updates for its metro corridors.</p>
+      </a>
+      <a class="card" href="https://mmrcl.com/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRCL — Aqua Line 3</b><span class="arrow">↗</span></div>
+        <p>Official information for Mumbai Metro Line 3.</p>
+      </a>
+      <a class="card" href="https://www.mumbaimetroone.com/" target="_blank" rel="noopener">
+        <div class="top"><b>Mumbai Metro One</b><span class="arrow">↗</span></div>
+        <p>Official Line 1 passenger information and service notices.</p>
+      </a>
+    </div>
+    <p class="sub section">Always check the relevant operator before travelling. Mumbai's metro corridors are operated by different agencies, so one operator's notice may not apply to every line.</p>
+  </section>
+  <section id="firstlast" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head"><h1 data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</h1><p class="sub" data-en="Published terminal and corridor operating windows are shown where available. Intermediate-station departure times are not inferred." data-hi="जहाँ उपलब्ध हैं, वहाँ प्रकाशित टर्मिनल और कॉरिडोर संचालन समय दिखाए जाते हैं। मध्यवर्ती स्टेशनों के प्रस्थान समय का अनुमान नहीं लगाया जाता।">Published terminal and corridor operating windows are shown where available. Intermediate-station departure times are not inferred.</p></div>
+    <div class="section"><div class="route-field"><label for="timingStation">SELECT STATION</label><input id="timingStation" autocomplete="off" placeholder="Search Mumbai Metro station"><div class="suggestions" id="timingSuggestions" role="listbox"></div></div></div>
+    <div id="timingContent" class="section"><div class="empty">Loading train timings…</div></div>
+  </section>
+  <section id="popular" class="view"><div class="detail-head"><h1>Popular Lines</h1><p class="sub">Mumbai Metro operational network.</p></div><div class="statbar"><div class="stat"><b id="networkCount">0 lines</b><span>Corridors in Mumbai database</span></div><div class="stat"><b id="stationCount">0 stations</b><span>Station records in Mumbai database</span></div><div class="stat"><b>Live database</b><span>Data shown from Mumbai-specific tables</span></div></div><div class="section"><div class="grid" id="popularLines"></div></div></section>
+  <section id="upcoming" class="view">
+    <button class="back" onclick="showView('home')">‹ Back</button>
+    <div class="detail-head">
+      <h1>Upcoming & Under-Development Metro</h1>
+      <p class="sub">Mumbai metro projects are delivered by different authorities. Check the official project pages for current construction status, approvals, opening dates and revised alignments.</p>
+    </div>
+    <div class="section grid">
+      <a class="card" href="https://mmrda.maharashtra.gov.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRDA projects</b><span class="arrow">↗</span></div>
+        <p>Project and construction updates for MMRDA metro corridors.</p>
+      </a>
+      <a class="card" href="https://www.mmmocl.co.in/" target="_blank" rel="noopener">
+        <div class="top"><b>MMMOCL corridors</b><span class="arrow">↗</span></div>
+        <p>Official information for Lines 2A, 2B, 7 and 9.</p>
+      </a>
+      <a class="card" href="https://mmrcl.com/" target="_blank" rel="noopener">
+        <div class="top"><b>MMRCL — Line 3</b><span class="arrow">↗</span></div>
+        <p>Official Aqua Line project and passenger updates.</p>
+      </a>
+    </div>
+    <div class="section">
+      <div class="empty">A verified project-by-project construction tracker has not yet been added to the Mumbai database. No opening dates or completion estimates are shown here unless confirmed by the responsible authority.</div>
+    </div>
+  </section>
+
+  <section id="route" class="view"><button class="back" onclick="showView('home')">‹ Back to journey planner</button><div class="detail-head"><h1>Find Route</h1><p class="sub">Use the From and To fields on the home page to plan your journey.</p></div><button class="card" style="margin-top:14px" onclick="showView('home')">Go to journey planner ›</button></section>
+</main>
+<footer>cityMetroMap · Find. Route. Travel. · Mumbai data is provided for planning guidance; verify fares, timings and service status with the relevant operator.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dygejgqiajsqtmcnbvjz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MQmkFkUkoF-PoGAETUKzow_yn_vjsRl";
+const metroDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+
+/* Native bilingual UI: local translations only; Google Translate is not used. */
+const MUMBAI_HI_TRANSLATIONS={"Find Route":"मार्ग खोजें","Plan a journey between Mumbai Metro stations.":"मुंबई मेट्रो स्टेशनों के बीच यात्रा की योजना बनाएं।","FROM":"से","TO":"तक","Search starting station":"प्रस्थान स्टेशन खोजें","Search destination station":"गंतव्य स्टेशन खोजें","FIND ROUTE":"मार्ग खोजें","Explore":"एक्सप्लोर करें","Choose a service":"सेवा चुनें","Mumbai Metro Map":"मुंबई मेट्रो मानचित्र","Explore the Mumbai Metro network map.":"मुंबई मेट्रो नेटवर्क मानचित्र देखें।","Ticket Fare":"टिकट किराया","Calculate an estimated fare for your journey.":"अपनी यात्रा का अनुमानित किराया जानें।","Latest News":"ताज़ा समाचार","Metro updates and service announcements in English and Hindi.":"मेट्रो अपडेट और सेवा घोषणाएं अंग्रेज़ी और हिंदी में।","First and Last Metro":"पहली और आखिरी मेट्रो","Check published terminal and corridor operating windows; station-specific times appear only where available.":"प्रकाशित टर्मिनल और कॉरिडोर संचालन समय देखें; स्टेशन-विशिष्ट समय केवल उपलब्ध होने पर दिखाए जाते हैं।","Upcoming Metro":"आगामी मेट्रो","Mumbai Metro corridors and future expansion.":"मुंबई मेट्रो कॉरिडोर और भविष्य का विस्तार।","Popular Lines":"लोकप्रिय लाइनें","View key network statistics and popular lines.":"नेटवर्क के प्रमुख आँकड़े और लोकप्रिय लाइनें देखें।","Back to Metro Network":"मेट्रो नेटवर्क पर वापस जाएं","STATION RECORDS":"स्टेशन रिकॉर्ड","OPERATOR":"संचालक","Source note:":"स्रोत टिप्पणी:","Official/source document":"आधिकारिक/स्रोत दस्तावेज़","Station sequence":"स्टेशन क्रम","START":"प्रारंभ","END":"अंतिम","Station sequence has not been added yet.":"स्टेशन क्रम अभी तक नहीं जोड़ा गया है।","Station data pending":"स्टेशन डेटा उपलब्ध नहीं है","Station sequence not yet verified":"स्टेशन क्रम का अभी सत्यापन नहीं हुआ है","operational":"संचालित","planned":"नियोजित","under_construction":"निर्माणाधीन","temporarily_closed":"अस्थायी रूप से बंद","closed":"बंद","Metro Network":"मेट्रो नेटवर्क","Explore Mumbai Metro corridors and the station sequence records currently available in the database.":"मुंबई मेट्रो कॉरिडोर और डेटाबेस में उपलब्ध स्टेशन क्रम रिकॉर्ड देखें।","Indicative distance slabs only; current operator fares are awaiting independent verification.":"यहाँ केवल सांकेतिक दूरी-आधारित किराया श्रेणियाँ दी गई हैं; वर्तमान संचालक किरायों का स्वतंत्र सत्यापन लंबित है।","Loading fare data…":"किराया डेटा लोड हो रहा है…","Latest News & Service Updates":"ताज़ा समाचार और सेवा अपडेट","Use the official operator channels below for current service notices, commissioning updates, timetable changes and passenger announcements. This page does not display unverified headlines.":"वर्तमान सेवा सूचनाओं, कमीशनिंग अपडेट, समय-सारणी में बदलाव और यात्री घोषणाओं के लिए नीचे दिए गए आधिकारिक संचालक चैनल देखें। इस पृष्ठ पर अप्रमाणित समाचार शीर्षक नहीं दिखाए जाते।","Official updates for MMRDA metro projects and corridors.":"एमएमआरडीए मेट्रो परियोजनाओं और कॉरिडोर के आधिकारिक अपडेट।","Passenger information, fares and operational updates for its metro corridors.":"इसके मेट्रो कॉरिडोर की यात्री जानकारी, किराये और संचालन संबंधी अपडेट।","Official information for Mumbai Metro Line 3.":"मुंबई मेट्रो लाइन 3 की आधिकारिक जानकारी।","Official Line 1 passenger information and service notices.":"लाइन 1 की आधिकारिक यात्री जानकारी और सेवा सूचनाएं।","Always check the relevant operator before travelling. Mumbai's metro corridors are operated by different agencies, so one operator's notice may not apply to every line.":"यात्रा से पहले संबंधित संचालक से जानकारी अवश्य जांचें। मुंबई के मेट्रो कॉरिडोर अलग-अलग एजेंसियों द्वारा संचालित हैं, इसलिए एक संचालक की सूचना हर लाइन पर लागू नहीं हो सकती।","Published terminal and corridor operating windows are shown where available. Intermediate-station departure times are not inferred.":"जहाँ उपलब्ध हैं, वहाँ प्रकाशित टर्मिनल और कॉरिडोर संचालन समय दिखाए जाते हैं। मध्यवर्ती स्टेशनों के प्रस्थान समय का अनुमान नहीं लगाया जाता।","SELECT STATION":"स्टेशन चुनें","Search Mumbai Metro station":"मुंबई मेट्रो स्टेशन खोजें","Loading train timings…":"ट्रेन का समय लोड हो रहा है…","Mumbai Metro operational network.":"मुंबई मेट्रो का परिचालित नेटवर्क।","Corridors in Mumbai database":"मुंबई डेटाबेस में कॉरिडोर","Station records in Mumbai database":"मुंबई डेटाबेस में स्टेशन रिकॉर्ड","Live database":"लाइव डेटाबेस","Data shown from Mumbai-specific tables":"मुंबई-विशिष्ट तालिकाओं से दिखाया गया डेटा","Upcoming & Under-Development Metro":"आगामी और निर्माणाधीन मेट्रो","Mumbai metro projects are delivered by different authorities. Check the official project pages for current construction status, approvals, opening dates and revised alignments.":"मुंबई मेट्रो परियोजनाएँ विभिन्न प्राधिकरणों द्वारा संचालित की जाती हैं। निर्माण की वर्तमान स्थिति, स्वीकृतियों, उद्घाटन तिथियों और संशोधित मार्गों के लिए आधिकारिक परियोजना पृष्ठ देखें।","Project and construction updates for MMRDA metro corridors.":"एमएमआरडीए मेट्रो कॉरिडोर की परियोजना और निर्माण संबंधी जानकारी।","Official information for Lines 2A, 2B, 7 and 9.":"लाइन 2A, 2B, 7 और 9 की आधिकारिक जानकारी।","Official Aqua Line project and passenger updates.":"आधिकारिक एक्वा लाइन परियोजना और यात्री अपडेट।","A verified project-by-project construction tracker has not yet been added to the Mumbai database. No opening dates or completion estimates are shown here unless confirmed by the responsible authority.":"मुंबई डेटाबेस में अभी परियोजना-वार सत्यापित निर्माण ट्रैकर उपलब्ध नहीं है। संबंधित प्राधिकरण की पुष्टि के बिना यहाँ उद्घाटन तिथियाँ या पूर्णता के अनुमान नहीं दिखाए जाते।","Use the From and To fields on the home page to plan your journey.":"यात्रा की योजना बनाने के लिए होम पेज पर प्रस्थान और गंतव्य फ़ील्ड भरें।","Go to journey planner":"यात्रा योजनाकार पर जाएं","Back to journey planner":"यात्रा योजनाकार पर वापस जाएं","Back":"वापस","Find. Route. Travel.":"खोजें। मार्ग। यात्रा।","Station name unavailable":"स्टेशन का नाम उपलब्ध नहीं है"};
+let siteLanguage="en";
+function translateMumbaiLineName(name){
+ const value=String(name||"");
+ return value.replace(/^Line\s+(\d+[A-Z]?)\s*[-–—]\s*(.+)$/i,(_,number,colour)=>"लाइन "+number+" - "+({yellow:"पीली",red:"लाल",blue:"नीली",green:"हरी",pink:"गुलाबी",aqua:"एक्वा"}[colour.trim().toLowerCase()]||colour));
+}
+function applyMumbaiLanguage(lang,root=document){
+ siteLanguage=lang==="hi"?"hi":"en";
+ document.documentElement.lang=siteLanguage;
+ root.querySelectorAll("[data-en][data-hi]").forEach(el=>{el.textContent=el.dataset[siteLanguage]});
+ root.querySelectorAll("body *").forEach(el=>{
+  if(el.children.length||el.closest("script,style,noscript,svg")||el.hasAttribute("data-en")||el.hasAttribute("data-hi"))return;
+  if(!el.dataset.nativeEnglish)el.dataset.nativeEnglish=el.textContent;
+  const original=el.dataset.nativeEnglish.trim();
+  if(Object.prototype.hasOwnProperty.call(MUMBAI_HI_TRANSLATIONS,original))el.textContent=siteLanguage==="hi"?MUMBAI_HI_TRANSLATIONS[original]:el.dataset.nativeEnglish;
+ });
+ root.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{
+  if(!el.dataset.nativePlaceholder)el.dataset.nativePlaceholder=el.placeholder;
+  const original=el.dataset.nativePlaceholder;
+  if(Object.prototype.hasOwnProperty.call(MUMBAI_HI_TRANSLATIONS,original))el.placeholder=siteLanguage==="hi"?MUMBAI_HI_TRANSLATIONS[original]:original;
+ });
+ document.querySelectorAll("[data-lang]").forEach(btn=>{
+  const active=btn.dataset.lang===siteLanguage;
+  btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));
+ });
+}
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+
+let stations = [];
+let lines = [];
+let transfers = [];
+let fareSlabs = [];
+let trainTimings = [];
+let lineStops = [];
+let stationById = new Map();
+let lineById = new Map();
+let allStations = [];
+let graph = new Map();
+
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $(id);
+  if (target) target.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("load",()=>{
+  const initialView=location.hash.slice(1)||"popular";
+  if(initialView && $(initialView)?.classList.contains("view")) showView(initialView);
+});
+
+function lineCard(line) {
+  const first = line.sequence[0]?.name || "Station data pending";
+  const last = line.sequence[line.sequence.length - 1]?.name || "Station data pending";
+  const stationSummary = line.sequence.length
+    ? `${line.sequence.length} listed stations · ${line.operationalSequence.length} operational`
+    : "Station sequence not yet verified";
+  return `<button class="card" onclick="openLine(${line.id})">
+    <div class="line-swatch" style="background:${esc(line.color || "#2457d6")}"></div>
+    <div class="top"><b>${esc(line.name)}</b><span class="arrow">›</span></div>
+    <p>${esc(first)} → ${esc(last)}<br>${stationSummary} · ${esc((line.service_status||"operational").replaceAll("_"," "))}</p>
+  </button>`;
+}
+
+function renderLines() {
+  const cards = lines.length
+    ? lines.map(lineCard).join("")
+    : '<div class="empty">No Mumbai Metro lines have been added to mumbai_metro_lines yet.</div>';
+  $("allLines").innerHTML = cards;
+  $("popularLines").innerHTML = cards;
+  $("networkCount").textContent = `${lines.length} lines`;
+  $("stationCount").textContent = `${stations.length} stations`;
+}
+
+function openLine(id) {
+  const line = lineById.get(Number(id));
+  if (!line) return;
+  const sequence = line.sequence;
+  const lineTitle=translateMumbaiLineName(line.name);
+  $("lineDetail").innerHTML = `
+    <div class="detail-head">
+      <div class="line-swatch" style="background:${esc(line.color || "#2457d6")};width:100px"></div>
+      <div class="eyebrow" data-en="Mumbai Metro" data-hi="मुंबई मेट्रो">Mumbai Metro</div>
+      <h1 data-en="${esc(line.name)}" data-hi="${esc(lineTitle)}">${esc(siteLanguage==="hi"?lineTitle:line.name)}</h1>
+      <p class="sub">${esc(sequence[0]?.name || "—")} → ${esc(sequence.at(-1)?.name || "—")}</p>
+    </div>
+    <div class="info-grid">
+      <div class="info"><label data-en="STATION RECORDS" data-hi="स्टेशन रिकॉर्ड">STATION RECORDS</label><b>${sequence.length}</b></div>
+      <div class="info"><label data-en="OPERATOR" data-hi="संचालक">OPERATOR</label><b>${esc(line.operator || "Mumbai Metro")}</b></div>
+    </div>
+    ${line.source_note ? `<p class="sub"><span data-en="Source note:" data-hi="स्रोत टिप्पणी:">Source note:</span> ${esc(line.source_note)} ${line.source_url ? `<a href="${esc(line.source_url)}" target="_blank" rel="noopener" data-en="Official/source document" data-hi="आधिकारिक/स्रोत दस्तावेज़">${siteLanguage==="hi"?"आधिकारिक/स्रोत दस्तावेज़":"Official/source document"}</a>` : ""}</p>` : ""}
+    <div class="section">
+      <div class="section-head"><h2 data-en="Station sequence" data-hi="स्टेशन क्रम">Station sequence</h2><small>${sequence.length} <span data-en="stations" data-hi="स्टेशन">stations</span></small></div>
+      ${sequence.length ? `<div class="station-list">${sequence.map((s,i)=>{const status=String(s.service_status||"operational").replaceAll("_"," ");const hiStatus=MUMBAI_HI_TRANSLATIONS[status]||status;return `
+        <div class="station">
+          <span><b class="station-number">${String(i+1).padStart(2,"0")}</b>${esc(s.name)}
+          <small class="sub" data-en="${esc(status)}" data-hi="${esc(hiStatus)}">${esc(siteLanguage==="hi"?hiStatus:status)}</small>
+          ${i===0?'<span class="station-count" data-en="START" data-hi="प्रारंभ">'+(siteLanguage==="hi"?"प्रारंभ":"START")+'</span>':i===sequence.length-1?'<span class="station-count" data-en="END" data-hi="अंतिम">'+(siteLanguage==="hi"?"अंतिम":"END")+'</span>':""}</span>
+        </div>`}).join("")}</div>` : '<div class="empty" data-en="Station sequence has not been added yet." data-hi="स्टेशन क्रम अभी तक नहीं जोड़ा गया है।">'+(siteLanguage==="hi"?"स्टेशन क्रम अभी तक नहीं जोड़ा गया है।":"Station sequence has not been added yet.")+'</div>'}
+    </div>`;
+  showView("line");
+  applyMumbaiLanguage(siteLanguage,$("lineDetail"));
+}
+
+function buildGraph() {
+  graph = new Map();
+  const add = (a,b,lineId,transferMinutes=0,isTransfer=false,isThrough=false,sourceLineId=null) => {
+    if (!graph.has(a)) graph.set(a, []);
+    graph.get(a).push({to:b,lineId,transferMinutes,isTransfer,isThrough,sourceLineId});
+  };
+  lines.forEach(line => {
+    const routeSequence=line.operationalSequence || line.sequence.filter(s=>(s.service_status||"operational")==="operational");
+    for (let i=1;i<routeSequence.length;i++) {
+      const a=routeSequence[i-1].id, b=routeSequence[i].id;
+      add(a,b,line.id); add(b,a,line.id);
+    }
+  });
+  transfers.forEach(t => {
+    if(t.connection_type === "through_service") {
+      add(t.station_a_id,t.station_b_id,t.line_b_id,0,false,true,t.line_a_id);
+      add(t.station_b_id,t.station_a_id,t.line_a_id,0,false,true,t.line_b_id);
+    } else {
+      add(t.station_a_id,t.station_b_id,t.line_b_id,Number(t.transfer_minutes || 5),true,false);
+      add(t.station_b_id,t.station_a_id,t.line_a_id,Number(t.transfer_minutes || 5),true,false);
+    }
+  });
+}
+
+function findPath(fromId,toId) {
+  if (fromId===toId) return [];
+  const queue=[{station:fromId,line:null,path:[],cost:0}];
+  const best=new Map();
+  while(queue.length) {
+    queue.sort((a,b)=>a.cost-b.cost);
+    const cur=queue.shift();
+    if(cur.station===toId) return cur.path;
+    const key=cur.station+"|"+cur.line;
+    if(best.has(key)&&best.get(key)<=cur.cost) continue;
+    best.set(key,cur.cost);
+    for(const edge of graph.get(cur.station)||[]) {
+      const lineChange = edge.isTransfer ? 0 : edge.isThrough ?
+        (cur.line!==null && cur.line!==edge.sourceLineId ? 5 : 0) :
+        (cur.line!==null && cur.line!==edge.lineId ? 5 : 0);
+      const stepCost = edge.isTransfer ? Math.max(1,edge.transferMinutes) : 1;
+      queue.push({
+        station:edge.to,
+        line:edge.lineId,
+        path:[...cur.path,{from:cur.station,to:edge.to,lineId:edge.lineId,
+          isTransfer:edge.isTransfer,isThrough:edge.isThrough,transferMinutes:edge.transferMinutes}],
+        cost:cur.cost+stepCost+lineChange
+      });
+    }
+  }
+  return null;
+}
+
+function renderRoute(path,start,end) {
+  const segments=[];
+  path.forEach(step=>{
+    if(step.isTransfer) {
+      segments.push({transfer:true,from:step.from,to:step.to,minutes:step.transferMinutes});
+      return;
+    }
+    if(step.isThrough) {
+      segments.push({through:true,from:step.from,to:step.to});
+    }
+    const last=segments[segments.length-1];
+    if(last&&!last.transfer&&last.lineId===step.lineId) last.stations.push(step.to);
+    else {
+      if(last&&!last.transfer&&last.lineId!==step.lineId&&last.stations.includes(step.from))
+        segments.push({transfer:true,sameStation:true,from:step.from,to:step.from,minutes:0});
+      segments.push({lineId:step.lineId,stations:[step.from,step.to]});
+    }
+  });
+  const stationName=id=>stationById.get(id)?.name || "Unknown station";
+  $("routeResult").innerHTML=`<div class="route-result">
+    <h2>Suggested route</h2><p class="sub">${esc(stationName(start))} → ${esc(stationName(end))}</p>
+    <div class="journey-duration"><span class="duration-icon">↗</span><div>
+      <b>${path.filter(x=>!x.isTransfer).length} station-to-station legs</b>
+      <small>Based on Mumbai station, line and transfer records in Supabase.</small>
+    </div></div>
+    ${segments.map(seg=>{
+      if(seg.transfer && seg.sameStation) return `<div class="route-step"><b>Change line at ${esc(stationName(seg.from))}</b><p>Interchange at the same station. No separate walking duration is published here.</p></div>`;
+      if(seg.transfer) return `<div class="route-step"><b>Interchange / transfer</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · ~${seg.minutes} min planning estimate (not an operator-published interchange time)</p></div>`;
+      if(seg.through) return `<div class="route-step"><b>Continue on integrated Line 7/9 service</b><p>${esc(stationName(seg.from))} → ${esc(stationName(seg.to))} · no train change</p></div>`;
+      const line=lineById.get(seg.lineId);
+      return `<div class="route-step"><b>${esc(line?.name || "Metro line")}</b>
+        <ol class="route-station-list">${seg.stations.map(id=>`<li>${esc(stationName(id))}</li>`).join("")}</ol>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function findRouteInline() {
+  const from=norm($("routeFrom").value), to=norm($("routeTo").value);
+  $("routeResult").innerHTML="";
+  const start=stations.find(s=>norm(s.name)===from);
+  const end=stations.find(s=>norm(s.name)===to);
+  if(!start||!end) {
+    $("routeResult").innerHTML='<div class="empty">Choose both stations from the Mumbai station suggestions.</div>';
+    return;
+  }
+  if(start.id===end.id) {
+    $("routeResult").innerHTML='<div class="empty">Choose two different stations.</div>';
+    return;
+  }
+  const path=findPath(start.id,end.id);
+  if(path===null) {
+    $("routeResult").innerHTML='<div class="empty">No connected route is available in the Mumbai line and transfer data currently stored in Supabase.</div>';
+    return;
+  }
+  renderRoute(path,start.id,end.id);
+}
+
+function setupSuggestions(inputId,boxId,onChoose) {
+  const input=$(inputId), box=$(boxId);
+  if(!input||!box) return;
+  let active=-1,items=[];
+  function close(){box.classList.remove("show");box.innerHTML="";active=-1;}
+  function render(){
+    const q=norm(input.value);
+    if(!q){close();return;}
+    items=allStations.filter(s=>norm(s).includes(q)).slice(0,10);
+    box.innerHTML=items.length
+      ? items.map((s,i)=>`<button type="button" class="suggestion" data-i="${i}">${esc(s)}</button>`).join("")
+      : '<div class="suggestion suggestion-empty">No matching station in Mumbai data.</div>';
+    box.classList.add("show");
+    box.querySelectorAll("[data-i]").forEach(btn=>btn.addEventListener("click",()=>{
+      const value=items[Number(btn.dataset.i)];
+      input.value=value; close(); if(onChoose) onChoose(value);
+    }));
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",render);
+  input.addEventListener("keydown",e=>{
+    const buttons=[...box.querySelectorAll("button[data-i]")];
+    if(e.key==="Escape"){close();return;}
+    if(e.key==="ArrowDown"&&buttons.length){
+      e.preventDefault(); active=Math.min(active+1,buttons.length-1);
+      buttons.forEach((b,i)=>b.classList.toggle("active",i===active));
+    }
+    if(e.key==="Enter"&&active>=0&&items[active]){
+      e.preventDefault(); input.value=items[active]; close(); if(onChoose) onChoose(items[active]);
+    }
+  });
+  document.addEventListener("click",e=>{if(e.target!==input&&!box.contains(e.target))close();});
+}
+
+function renderFare() {
+  if(!fareSlabs.length) {
+    $("fareContent").innerHTML='<div class="empty">No Mumbai fare slabs have been added to mumbai_metro_fare_slabs yet.</div>';
+    return;
+  }
+  $("fareContent").innerHTML=`<div class="station-list">
+    ${fareSlabs.map(f=>`<div class="station">
+      <span>${esc(f.min_distance_km)}–${f.max_distance_km===null?"Above":esc(f.max_distance_km)} km</span>
+      <span><b>₹${esc(f.weekday_token_fare)}</b> weekday · <b>₹${esc(f.holiday_token_fare)}</b> holiday</span>
+    </div>`).join("")}
+  </div>
+  <p class="sub section"><b>Unverified fare data:</b> These stored distance slabs are retained for reference only and must not be treated as confirmed current fares. MMRDA project documents include historical/proposed fare structures, which are not proof of the current fare. Lines 1 and 3 have separate fare systems. Check the relevant operator before relying on any amount.</p>
+  <p class="sub">Official operator reference: <a href="https://www.mmmocl.co.in/fare_table" target="_blank" rel="noopener">MMMOCL fare table</a>. The live fare table has not yet been validated against the values shown above.</p>`;
+}
+
+function renderTimings(stationName) {
+  const station=stations.find(s=>norm(s.name)===norm(stationName));
+  if(!station) {
+    $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
+    return;
+  }
+  const stationAllLineIds=[...new Set(lineStops.filter(x=>x.station_id===station.id).map(x=>x.line_id))];
+  const stationLineIds=[...new Set(lineStops
+    .filter(x=>x.station_id===station.id&&(x.service_status||"operational")==="operational")
+    .map(x=>x.line_id))];
+  const plannedLines=stationAllLineIds.map(id=>({
+    line:lineById.get(id),
+    stop:lineStops.find(x=>x.station_id===station.id&&x.line_id===id)
+  })).filter(x=>x.line&&(
+    (x.stop?.service_status||"operational")!=="operational"||
+    (!x.stop&&x.line.service_status!=="operational")
+  ));
+  const partialOperationalLines=stationLineIds
+    .map(id=>lineById.get(id))
+    .filter(line=>line&&line.service_status==="partially_operational");
+  const stationRows=trainTimings.filter(t=>t.station_id===station.id);
+  const exactRows=stationRows.filter(t=>!/(corridor|integrated)/i.test(t.direction_label||""));
+  const storedCorridorRows=stationRows.filter(t=>/(corridor|integrated)/i.test(t.direction_label||""));
+  const knownIds=new Set([...exactRows,...storedCorridorRows].map(t=>t.id));
+  const corridorRows=[...storedCorridorRows,...trainTimings.filter(t=>stationLineIds.includes(t.line_id)
+    &&/(corridor|integrated)/i.test(t.direction_label||"")&&!knownIds.has(t.id))];
+  const line1TerminalRows=stationLineIds.includes(7)
+    ?trainTimings.filter(t=>t.line_id===7&&!exactRows.some(x=>x.id===t.id)&&!corridorRows.some(c=>c.id===t.id)):[];
+  const renderRow=t=>{
+    const dayLabel=/separate weekend first\/last times are not/i.test(t.source_note||"")?"corridor schedule; weekend first/last times not separately published":(!t.is_verified&&/separate weekday\/weekend/i.test(t.source_note||""))?"day type not specified in source":t.day_type;
+    return `<div class="station">
+    <span><b>${esc(lineById.get(t.line_id)?.name || "Metro")}</b><br><small>${esc(dayLabel)} · ${esc(t.direction_label || "Direction not stated")}</small><br><small>${t.is_verified?"Operator-source checked":"Guide-level reference; current timetable not reconfirmed"}</small>${t.source_url?`<br><small><a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name||"View source")}</a></small>`:""}<br><small>${esc(t.source_note||"")}</small></span>
+    <span>First: <b>${esc(t.first_train_time || "—")}</b><br>Last: <b>${esc(t.last_train_time || t.last_train_window || "—")}</b></span>
+  </div>`;
+  };
+  let html=`<h2>${esc(station.name)}</h2>`;
+  if(plannedLines.length) {
+    html+=plannedLines.map(({line,stop})=>{
+      const status=(stop?.service_status||"operational")!=="operational"?stop.service_status:line.service_status;
+      const reason=(stop?.service_status||"operational")!=="operational"?"This station is not yet marked operational.":"This metro corridor is not yet marked operational.";
+      return `<div class="empty"><b>${esc(line.name)} — ${esc((status||"planned").replace(/_/g," "))}</b><br>${reason} No passenger first/last train timetable is available for this station yet.${line.source_url?`<br><a class="source-link" href="${esc(line.source_url)}" target="_blank" rel="noopener">View official project status <span aria-hidden="true">↗</span></a>`:""}</div>`;
+    }).join("");
+  }
+  if(partialOperationalLines.length) {
+    html+=partialOperationalLines.map(line=>`<div class="notice"><b>${esc(line.name)} — partially operational</b><br>This station is marked operational. Other sections of this metro line are not yet open to passengers.${line.source_url?`<br><a class="source-link" href="${esc(line.source_url)}" target="_blank" rel="noopener">View official line status <span aria-hidden="true">↗</span></a>`:""}</div>`).join("");
+  }
+  if(exactRows.length) {
+    html+=`<h3>Records stored for this station</h3><div class="station-list section">${exactRows.map(renderRow).join("")}</div>`;
+  }
+  if(corridorRows.length) {
+    html+=`<h3>Corridor-level operating window</h3><p class="sub">These are published corridor timings, not the actual first and last train departure times at ${esc(station.name)}.</p><div class="station-list section">${corridorRows.map(renderRow).join("")}</div>`;
+  }
+  if(line1TerminalRows.length && !exactRows.some(t=>t.line_id===7)) {
+    html+=`<h3>Line 1 terminal reference</h3><p class="sub">The operator publishes first/last times for Versova and Ghatkopar terminals. These are not departure times from ${esc(station.name)}.</p><div class="station-list section">${line1TerminalRows.map(renderRow).join("")}</div>`;
+  }
+  if(!exactRows.length&&!corridorRows.length&&!line1TerminalRows.length&&!plannedLines.length) {
+    html+=`<div class="empty">No verified first/last train record is currently stored for ${esc(station.name)}. We are not estimating intermediate-station departure times.</div>`;
+  }
+  html+=`<p class="sub section">Times are shown only at the level supported by the cited operator source. A corridor window must not be interpreted as a station-specific departure. Confirm the latest service with the operator before travel.</p>
+    <div class="official-sources"><div class="official-sources-title">Official timetable sources</div><div class="official-source-list"><a class="source-link" href="https://reliancemumbaimetro.com/metro-train-schedule" target="_blank" rel="noopener">Mumbai Metro One <span>(Line 1)</span> <span aria-hidden="true">↗</span></a><a class="source-link" href="https://mmrda.maharashtra.gov.in/sites/default/files/2026-04/mumbai_metro_introduces_simplified_passenger-friendly_timetables_from_april_8.pdf" target="_blank" rel="noopener">MMRDA / MMMOCL timetable <span>(Lines 2A, 2B, 7/9)</span> <span aria-hidden="true">↗</span></a><a class="source-link" href="https://mmrcl-development.s3.amazonaws.com/media/documents/BOOKLET.pdf#page=3" target="_blank" rel="noopener">MMRC Aqualine Guide <span>(Line 3)</span> <span aria-hidden="true">↗</span></a></div></div>`;
+  $("timingContent").innerHTML=html;
+}
+
+async function loadMumbaiData() {
+  $("dataStatus").textContent="Connecting to Mumbai Metro database…";
+  const results=await Promise.all([
+    metroDb.from("mumbai_stations").select("id,name,normalized_name,latitude,longitude").order("name"),
+    metroDb.from("mumbai_metro_lines").select("id,name,color,operator,service_status,source_url,source_note,source_verified_at").order("id"),
+    metroDb.from("mumbai_line_stops").select("line_id,station_id,sequence_no,direction,service_status").order("sequence_no"),
+    metroDb.from("mumbai_station_transfers").select("station_a_id,station_b_id,transfer_minutes,notes,connection_type,line_a_id,line_b_id,duration_is_estimate"),
+    metroDb.from("mumbai_metro_fare_slabs").select("min_distance_km,max_distance_km,weekday_token_fare,holiday_token_fare,smart_card_discount_percent,active_from,source_note,verification_status,source_url,verified_at").order("min_distance_km"),
+    metroDb.from("mumbai_metro_train_timings").select("id,station_id,line_id,direction_label,day_type,first_train_time,last_train_time,last_train_window,is_verified,source_name,source_url,source_note").order("station_id")
+  ]);
+  const labels=["stations","metro lines","line stops","station transfers","fare slabs","train timings"];
+  const errors=results.map((r,i)=>r.error?`${labels[i]}: ${r.error.message}`:null).filter(Boolean);
+  if(errors.length) {
+    $("dataStatus").textContent="Could not load some Mumbai data: "+errors.join(" · ");
+    console.error("Mumbai Supabase data errors",errors);
+  }
+  const [stationRes,lineRes,stopRes,transferRes,fareRes,timingRes]=results;
+  stations=stationRes.data||[];
+  stationById=new Map(stations.map(s=>[s.id,s]));
+  allStations=stations.map(s=>s.name).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  transfers=transferRes.data||[];
+  fareSlabs=fareRes.data||[];
+  trainTimings=timingRes.data||[];
+  lineStops=stopRes.data||[];
+  lines=(lineRes.data||[]).map(line=>{
+    const candidates=(stopRes.data||[]).filter(s=>s.line_id===line.id);
+    const directions=[...new Set(candidates.map(s=>s.direction||"default"))];
+    const selected=directions.includes("forward")?"forward":
+      directions.includes("default")?"default":directions[0];
+    const selectedStops=candidates.filter(s=>(s.direction||"default")===selected)
+      .sort((a,b)=>a.sequence_no-b.sequence_no);
+    const sequence=selectedStops.map(s=>{
+      const station=stationById.get(s.station_id);
+      return station?{...station,service_status:s.service_status||"operational"}:null;
+    }).filter(Boolean);
+    const operationalSequence=sequence.filter(s=>s.service_status==="operational");
+    return {...line,sequence,operationalSequence};
+  });
+  lineById=new Map(lines.map(l=>[l.id,l]));
+  buildGraph();
+  renderLines();
+  renderFare();
+  $("timingContent").innerHTML='<div class="empty">Select a station to view available first and last train records.</div>';
+  setupSuggestions("routeFrom","fromSuggestions");
+  setupSuggestions("routeTo","toSuggestions");
+  setupSuggestions("timingStation","timingSuggestions",renderTimings);
+  const stopCount=(stopRes.data||[]).filter(s=>(s.service_status||"operational")==="operational").length;
+  const plannedCount=(stopRes.data||[]).filter(s=>s.service_status==="planned").length;
+  const mappedCount=stations.filter(s=>Number.isFinite(Number(s.latitude)) && Number.isFinite(Number(s.longitude))).length;
+  $("dataStatus").textContent=errors.length
+    ? `Mumbai data partially loaded: ${stations.length} stations · ${lines.length} lines · ${stopCount} operational station-sequence records · ${plannedCount} planned stops. Some data could not be loaded.`
+    : `Mumbai data connected: ${stations.length} stations · ${lines.length} corridors · ${stopCount} operational station-sequence records · ${plannedCount} planned stops · ${transfers.length} interchange records · ${mappedCount} stations with map coordinates.`;
+}
+
+$("findRouteButton").addEventListener("click",findRouteInline);
+const toggle=$("exploreToggle"),dropdown=$("exploreDropdown");
+if(toggle&&dropdown) toggle.addEventListener("click",()=>{
+  const open=dropdown.classList.toggle("open");
+  toggle.setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>applyMumbaiLanguage(btn.dataset.lang)));
+
+applyMumbaiLanguage("en");
+loadMumbaiData().catch(error=>{
+  console.error(error);
+  $("dataStatus").textContent="Unable to connect to Mumbai Metro database. Please try again later.";
+});
+</script>
+</body>
+</html>
