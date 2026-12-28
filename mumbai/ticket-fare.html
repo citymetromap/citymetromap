@@ -51,7 +51,7 @@ input,select{width:100%;height:48px;border:1px solid #d9dee7;border-radius:10px;
 <header>
   <div class="header-inner">
     <a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a>
-    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-hi="मुंबई मेट्रो मानचित्र">Mumbai Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="popular-lines.html" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
+    <div class="header-actions"><div class="explore-menu"><button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-mr="अन्वेषण">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-mr="मेट्रो मार्ग शोधा">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-mr="मुंबई मेट्रो नकाशा">Mumbai Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-mr="तिकीट भाडे">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-mr="ताज्या बातम्या">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-mr="पहिली आणि शेवटची मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-mr="आगामी मेट्रो">Upcoming Metro</a><a href="popular-lines.html" data-en="Popular Lines" data-mr="लोकप्रिय मार्ग">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="भाषा निवडा"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="mr" aria-pressed="false">मराठी</button></div></div>
   </div>
 </header>
 <main>
@@ -178,59 +178,103 @@ $("fareForm").addEventListener("submit",calculate);
 loadData().catch(error=>{console.error("Mumbai fare page Supabase load failed",error);$("fareSlabs").innerHTML='<tr><td colspan="3">Could not load Mumbai fare data. Check Supabase read permissions and refresh.</td></tr>';$("formError").textContent="Could not connect to the Mumbai Metro database. Please refresh or try again later.";$("formError").classList.remove("hidden")});
 </script>
 <script>
-(function(){const buttons=[...document.querySelectorAll('[data-lang]')],translatable=[...document.querySelectorAll('[data-en][data-hi]')],menuButton=document.getElementById('exploreToggle'),menu=document.getElementById('exploreDropdown');function setLanguage(lang){document.documentElement.lang=lang;translatable.forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder][data-hi-placeholder]').forEach(el=>{el.placeholder=lang==='hi'?el.dataset.hiPlaceholder:el.dataset.enPlaceholder});buttons.forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.dispatchEvent(new CustomEvent('site-language-change',{detail:{lang}}))}buttons.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!e.target.closest('.explore-menu')){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}))})();
+(function(){const buttons=[...document.querySelectorAll('[data-lang]')],translatable=[...document.querySelectorAll('[data-en][data-mr]')],menuButton=document.getElementById('exploreToggle'),menu=document.getElementById('exploreDropdown');function setLanguage(lang){document.documentElement.lang=lang;translatable.forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder][data-mr-placeholder]').forEach(el=>{el.placeholder=lang==='mr'?el.dataset.mrPlaceholder:el.dataset.enPlaceholder});buttons.forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.dispatchEvent(new CustomEvent('site-language-change',{detail:{lang}}))}buttons.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!e.target.closest('.explore-menu')){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}))})();
 </script>
 <script id="site-bilingual-fallback">
 (function(){
+const mrTranslations={
+"Plan your fare":"भाड्याचे नियोजन करा",
+"FROM STATION *":"प्रस्थान स्थानक *",
+"TO STATION *":"गंतव्य स्थानक *",
+"Search starting station":"प्रस्थान स्थानक शोधा",
+"Search destination station":"गंतव्य स्थानक शोधा",
+"CALCULATE FARE":"भाडे मोजा",
+"Published fare slabs":"प्रकाशित भाडे दर",
+"Estimated distance":"अंदाजित अंतर",
+"Normal day":"सामान्य दिवस",
+"Sunday / national holiday":"रविवार / राष्ट्रीय सुट्टी",
+"Loading fare slabs from Supabase…":"Supabase मधून भाडे दर लोड होत आहेत…",
+"Mumbai Metro fare information":"मुंबई मेट्रो भाडे माहिती",
+"Fare estimates are calculated from mapped station-to-station distances along the selected route.":"निवडलेल्या मार्गावरील स्थानकांमधील नकाशावरील अंतरानुसार भाड्याचा अंदाज मोजला जातो.",
+"Actual track distance, route availability, operator fare rules and line-specific tariffs may change the payable amount.":"प्रत्यक्ष रेल्वेमार्गाचे अंतर, मार्गाची उपलब्धता, ऑपरेटरचे भाडे नियम आणि मार्गानुसार दर यामुळे देय रक्कम बदलू शकते.",
+"No smart-card, QR, Sunday or holiday discount is assumed unless confirmed by the operator.":"ऑपरेटरने पुष्टी केल्याशिवाय स्मार्ट कार्ड, QR, रविवार किंवा सुट्टीची सवलत गृहीत धरलेली नाही.",
+"Please verify the final fare with the Mumbai Metro operator before travelling.":"प्रवासापूर्वी अंतिम भाड्याची मुंबई मेट्रो ऑपरेटरकडून खात्री करा.",
+"Indicative one-way fare":"एकेरी प्रवासाचे अंदाजित भाडे",
+"Approx. route distance":"अंदाजे मार्ग अंतर",
+"Station-to-station hops":"स्थानकांमधील टप्पे",
+"Line changes":"मार्ग बदल",
+"Fare slab":"भाडे श्रेणी",
+"Starting station":"प्रारंभिक स्थानक",
+"Destination station":"गंतव्य स्थानक",
+"Route:":"मार्ग:",
+"Starting station and destination stations must be different.":"प्रारंभिक आणि गंतव्य स्थानक वेगवेगळी असावीत.",
+"Choose your metro city":"तुमचे मेट्रो शहर निवडा",
+"Find. Route. Travel.":"शोधा. मार्ग ठरवा. प्रवास करा.",
+"Popular cities":"लोकप्रिय शहरे",
+"Explore metro networks":"मेट्रो नेटवर्क पाहा",
+"Delhi NCR":"दिल्ली एनसीआर",
+"Delhi Metro":"दिल्ली मेट्रो",
+"Mumbai":"मुंबई",
+"Mumbai Metro":"मुंबई मेट्रो",
+"Bengaluru":"बेंगळुरू",
+"Namma Metro":"नम्मा मेट्रो",
+"Hyderabad":"हैदराबाद",
+"Hyderabad Metro":"हैदराबाद मेट्रो",
+"Chennai":"चेन्नई",
+"Chennai Metro":"चेन्नई मेट्रो",
+"Kolkata":"कोलकाता",
+"Kolkata Metro":"कोलकाता मेट्रो",
+"Patna":"पाटणा",
+"Patna Metro":"पाटणा मेट्रो",
+"All Cities":"सर्व शहरे",
+"Explore all metro cities":"सर्व मेट्रो शहरे पाहा",
+"All cities":"सर्व शहरे",
+"Agra":"आग्रा",
+"Ahmedabad":"अहमदाबाद",
+"Bhopal":"भोपाळ",
+"Gurugram":"गुरुग्राम",
+"Jaipur":"जयपूर",
+"Kanpur":"कानपूर",
+"Kochi":"कोची",
+"Lucknow":"लखनौ",
+"Nagpur":"नागपूर",
+"Noida":"नोएडा",
+"Pune":"पुणे",
+"Find Route":"मार्ग शोधा",
+"FROM":"पासून",
+"TO":"पर्यंत",
+"FIND ROUTE":"मार्ग शोधा",
+"Choose a service":"सेवा निवडा",
+"Ticket Fare":"तिकीट भाडे",
+"Latest News":"ताज्या बातम्या",
+"First and Last Metro":"पहिली आणि शेवटची मेट्रो",
+"Upcoming Metro":"आगामी मेट्रो",
+"Popular Lines":"लोकप्रिय मार्ग",
+"Starting station and destination stations must be different.":"प्रारंभिक आणि गंतव्य स्थानक वेगवेगळी असावीत.",
+"Could not connect to the Mumbai Metro database. Please refresh or try again later.":"मुंबई मेट्रो डेटाबेसशी जोडणी होऊ शकली नाही. कृपया पृष्ठ रीफ्रेश करा किंवा नंतर पुन्हा प्रयत्न करा.",
+"Please select both stations from the suggestion list so the fare can be calculated.":"भाडे मोजण्यासाठी कृपया सूचनांच्या यादीतून दोन्ही स्थानके निवडा."
+};
 const translations={"Calculate an indicative Mumbai Metro fare by selecting your starting and destination stations.":"प्रस्थान और गंतव्य स्टेशन चुनकर मुंबई मेट्रो का अनुमानित किराया जानें।","Plan your fare":"किराये की योजना बनाएं","Station names, line sequences and fare slabs are loaded from the Mumbai Metro database.":"स्टेशन के नाम, लाइन क्रम और किराया श्रेणियां मुंबई मेट्रो डेटाबेस से लोड होती हैं।","Search starting station":"प्रस्थान स्टेशन खोजें","Search destination station":"गंतव्य स्टेशन खोजें","FROM STATION *":"प्रस्थान स्टेशन *","TO STATION *":"गंतव्य स्टेशन *","CALCULATE FARE":"किराया गणना करें","Published fare slabs":"प्रकाशित किराया श्रेणियां","Estimated distance":"अनुमानित दूरी","Normal day":"सामान्य दिन","Sunday / national holiday":"रविवार / राष्ट्रीय अवकाश","Loading fare slabs from Supabase…":"Supabase से किराया श्रेणियां लोड हो रही हैं…","Mumbai Metro fare information":"मुंबई मेट्रो किराया जानकारी","The current fare-slab records in the database are marked unverified. They are retained for indicative planning only and are not an official fare quotation.":"डेटाबेस में वर्तमान किराया श्रेणियां असत्यापित चिह्नित हैं। इन्हें केवल अनुमानित योजना के लिए रखा गया है, यह आधिकारिक किराया उद्धरण नहीं है।","Fare estimates are calculated from mapped station-to-station distances along the selected route.":"किराये का अनुमान चुने गए मार्ग पर स्टेशन-दर-स्टेशन मानचित्रित दूरी से लगाया जाता है।","Actual track distance, route availability, operator fare rules and line-specific tariffs may change the payable amount.":"वास्तविक ट्रैक दूरी, मार्ग उपलब्धता, ऑपरेटर के किराया नियम और लाइन-विशिष्ट दरों से देय राशि बदल सकती है।","No smart-card, QR, Sunday or holiday discount is assumed unless confirmed by the operator.":"ऑपरेटर द्वारा पुष्टि के बिना स्मार्ट कार्ड, QR, रविवार या अवकाश की कोई छूट नहीं मानी गई है।","Please verify the final fare with the Mumbai Metro operator before travelling.":"यात्रा से पहले अंतिम किराये की पुष्टि मुंबई मेट्रो ऑपरेटर से करें।","Indicative one-way fare":"एकतरफा अनुमानित किराया","Stored weekday slab estimate. Holiday slab:":"संग्रहीत कार्यदिवस स्लैब का अनुमान। अवकाश स्लैब:","Approx. route distance":"लगभग मार्ग दूरी","Station-to-station hops":"स्टेशन-दर-स्टेशन पड़ाव","Line changes":"लाइन परिवर्तन","Fare slab":"किराया श्रेणी","Starting station":"प्रारंभिक स्टेशन","Destination station":"गंतव्य स्टेशन","Route:":"मार्ग:","Starting station and destination stations must be different.":"प्रस्थान और गंतव्य स्टेशन अलग-अलग होने चाहिए।","*Approximate straight-line distances between consecutive stations, summed along the selected database route. Actual track distance and fare may differ. Do not treat this as an official fare quote.":"*चुने गए डेटाबेस मार्ग पर लगातार स्टेशनों के बीच सीधी रेखा की अनुमानित दूरी का योग। वास्तविक ट्रैक दूरी और किराया अलग हो सकते हैं। इसे आधिकारिक किराया न मानें।","Choose your metro city":"अपना मेट्रो शहर चुनें","Find. Route. Travel.":"खोजें। मार्ग। यात्रा।","Popular cities":"लोकप्रिय शहर","Explore metro networks":"मेट्रो नेटवर्क देखें","Delhi NCR":"दिल्ली एनसीआर","Delhi Metro":"दिल्ली मेट्रो","Mumbai":"मुंबई","Mumbai Metro":"मुंबई मेट्रो","Bengaluru":"बेंगलुरु","Namma Metro":"नम्मा मेट्रो","Hyderabad":"हैदराबाद","Hyderabad Metro":"हैदराबाद मेट्रो","Chennai":"चेन्नई","Chennai Metro":"चेन्नई मेट्रो","Kolkata":"कोलकाता","Kolkata Metro":"कोलकाता मेट्रो","Patna":"पटना","Patna Metro":"पटना मेट्रो","All Cities":"सभी शहर","Explore all metro cities":"सभी मेट्रो शहर देखें","All cities":"सभी शहर","Agra":"आगरा","Ahmedabad":"अहमदाबाद","Bhopal":"भोपाल","Gurugram":"गुरुग्राम","Jaipur":"जयपुर","Kanpur":"कानपुर","Kochi":"कोच्चि","Lucknow":"लखनऊ","Nagpur":"नागपुर","Noida":"नोएडा","Pune":"पुणे","Find Route":"मार्ग खोजें","Plan a journey between Delhi NCR Metro stations.":"दिल्ली एनसीआर मेट्रो स्टेशनों के बीच यात्रा की योजना बनाएं।","FROM":"से","TO":"तक","FIND ROUTE":"मार्ग खोजें","Choose a service":"सेवा चुनें","Explore the official Delhi NCR Metro network map.":"दिल्ली एनसीआर मेट्रो का आधिकारिक नेटवर्क मानचित्र देखें।","Ticket Fare":"टिकट किराया","Calculate an estimated fare for your journey.":"अपनी यात्रा का अनुमानित किराया जानें।","Latest News":"ताज़ा समाचार","Metro updates and service announcements in English and Hindi.":"मेट्रो अपडेट और सेवा घोषणाएं अंग्रेज़ी और हिंदी में।","First and Last Metro":"पहली और आखिरी मेट्रो","Check first and last train timings by station and direction.":"स्टेशन और दिशा के अनुसार पहली और आखिरी ट्रेन का समय देखें।","Upcoming Metro":"आगामी मेट्रो","Phase IV corridors and future expansion.":"फेज़ IV कॉरिडोर और भविष्य का विस्तार।","Popular Lines":"लोकप्रिय लाइनें","View key network statistics and popular lines.":"नेटवर्क के प्रमुख आँकड़े और लोकप्रिय लाइनें देखें।","Delhi Metro Map":"दिल्ली मेट्रो मानचित्र","Calculate an estimated Delhi Metro fare by selecting your starting and destination stations.":"प्रस्थान और गंतव्य स्टेशन चुनकर दिल्ली मेट्रो का अनुमानित किराया जानें।","Plan your fare":"किराये की योजना बनाएं","Station names are loaded from the MetroGuide Supabase database.":"स्टेशन के नाम MetroGuide Supabase डेटाबेस से लोड किए जाते हैं।","FROM STATION":"प्रस्थान स्टेशन","TO STATION":"गंतव्य स्टेशन","CALCULATE FARE":"किराया गणना करें","Published fare slabs":"प्रकाशित किराया श्रेणियां","Estimated distance":"अनुमानित दूरी","Normal day":"सामान्य दिन","Sunday / national holiday":"रविवार / राष्ट्रीय अवकाश","Loading fare slabs from Supabase…":"Supabase से किराया श्रेणियां लोड हो रही हैं…","Smart Card & off-peak discounts":"स्मार्ट कार्ड और ऑफ-पीक छूट","Save on eligible Delhi Metro journeys with a Smart Card.":"स्मार्ट कार्ड से पात्र दिल्ली मेट्रो यात्राओं पर बचत करें।","Discounts are applied automatically by the fare system.":"किराया प्रणाली द्वारा छूट अपने आप लागू होती है।","Smart Card: approximately 10% off the normal token fare on every journey.":"स्मार्ट कार्ड: प्रत्येक यात्रा पर सामान्य टोकन किराये में लगभग 10% छूट।","Sunday / national holiday: a reduced base fare applies; Smart Card journeys also receive the 10% Smart Card discount.":"रविवार / राष्ट्रीय अवकाश: कम आधार किराया लागू होता है; स्मार्ट कार्ड यात्रा पर 10% स्मार्ट कार्ड छूट भी मिलती है।","Off-peak Smart Card: an additional 10% discount applies during eligible off-peak periods on weekdays, giving an approximate total discount of 20% compared with the token fare.":"ऑफ-पीक स्मार्ट कार्ड: कार्यदिवसों के पात्र ऑफ-पीक समय में अतिरिक्त 10% छूट मिलती है, जिससे टोकन किराये की तुलना में कुल छूट लगभग 20% हो जाती है।","Off-peak periods (Monday–Saturday, excluding national holidays)":"ऑफ-पीक समय (सोमवार–शनिवार, राष्ट्रीय अवकाश छोड़कर)","From start of service until 8:00 AM":"सेवा शुरू होने से सुबह 8:00 बजे तक","12:00 PM to 5:00 PM":"दोपहर 12:00 से शाम 5:00 बजे तक","9:00 PM until end of service":"रात 9:00 बजे से सेवा समाप्ति तक","Fare values are rounded to the nearest rupee for estimation.":"अनुमान के लिए किराये को निकटतम रुपये तक पूर्णांकित किया जाता है।","Actual fare may vary by route, fare rules and line (especially Airport Express).":"वास्तविक किराया मार्ग, किराया नियमों और लाइन के अनुसार बदल सकता है (विशेषकर एयरपोर्ट एक्सप्रेस)।","Confirm the final fare using the official DMRC journey planner.":"अंतिम किराये की पुष्टि आधिकारिक DMRC यात्रा योजनाकार से करें।","Latest Metro News":"मेट्रो की ताज़ा खबरें","Important Delhi Metro Rail Corporation (DMRC) announcements and commuter updates, in one place.":"दिल्ली मेट्रो रेल कॉर्पोरेशन (DMRC) की महत्वपूर्ण घोषणाएं और यात्रियों के अपडेट एक जगह।","For travel on the day, always verify service changes and station access with official DMRC announcements.":"यात्रा वाले दिन सेवा में बदलाव और स्टेशन प्रवेश की जानकारी आधिकारिक DMRC घोषणाओं से अवश्य जांचें।","News reports below are summaries; tap “Read source” for the full report.":"नीचे दी गई खबरें सारांश हैं; पूरी खबर के लिए “स्रोत पढ़ें” चुनें।","Recent updates":"हाल के अपडेट","Service timings":"सेवा समय","Official announcement":"आधिकारिक घोषणा","Crowd management":"भीड़ प्रबंधन","Network development":"नेटवर्क विकास","Passenger advisory":"यात्री सूचना","Read source":"स्रोत पढ़ें","Official updates":"आधिकारिक अपडेट","First and Last Metro Timings":"पहली और आखिरी मेट्रो का समय","Metro station":"मेट्रो स्टेशन","For official first/last train timings, visit DMRC official website":"पहली/आखिरी ट्रेन के आधिकारिक समय के लिए DMRC की आधिकारिक वेबसाइट देखें","Typical service start":"सामान्य सेवा शुरू","Typical final departures":"आमतौर पर आखिरी प्रस्थान","Explore the Delhi NCR metro network, colour-coded lines and interchange stations.":"दिल्ली एनसीआर मेट्रो नेटवर्क, रंग-कोडित लाइनों और इंटरचेंज स्टेशनों को देखें।","Official DMRC interactive map":"DMRC का आधिकारिक इंटरैक्टिव मानचित्र","Zoom and inspect station names in the map viewer.":"मानचित्र में ज़ूम करें और स्टेशन के नाम देखें।","Open Official DMRC Map":"आधिकारिक DMRC मानचित्र खोलें","Source: Delhi Metro Rail Corporation (DMRC).":"स्रोत: दिल्ली मेट्रो रेल कॉर्पोरेशन (DMRC)।","The map is hosted by DMRC; if it does not display in your browser, use the Open Official DMRC Map link above.":"यह मानचित्र DMRC द्वारा होस्ट किया गया है; यदि यह ब्राउज़र में न दिखे, तो ऊपर दिया गया आधिकारिक DMRC मानचित्र लिंक खोलें।","Red Line":"रेड लाइन","Yellow Line":"येलो लाइन","Blue Line":"ब्लू लाइन","Green Line":"ग्रीन लाइन","Violet Line":"वायलेट लाइन","Pink Line":"पिंक लाइन","Magenta Line":"मैजेंटा लाइन","Grey Line":"ग्रे लाइन","Airport Express":"एयरपोर्ट एक्सप्रेस","Aqua Line (NCR)":"एक्वा लाइन (एनसीआर)","MetroGuide · Find. Route. Travel.":"MetroGuide · खोजें। मार्ग। यात्रा।","cityMetroMap · Find. Route. Travel.":"cityMetroMap · खोजें। मार्ग। यात्रा।","Other NCR Metros":"अन्य एनसीआर मेट्रो","Current operational lines in Delhi NCR.":"दिल्ली एनसीआर में वर्तमान में संचालित लाइनें।","Fare calculation will be connected after verified fare data is added.":"सत्यापित किराया डेटा जोड़ने के बाद किराया गणना उपलब्ध होगी।","Verified service updates will appear here when a news source is connected.":"समाचार स्रोत जुड़ने पर सत्यापित सेवा अपडेट यहां दिखाई देंगे।","Station-wise timings will appear after timetable data is imported.":"समय-सारणी डेटा आयात होने के बाद स्टेशन-वार समय यहां दिखाई देगा।","Operational lines":"संचालित लाइनें","DMRC stations":"DMRC स्टेशन","DMRC network":"DMRC नेटवर्क","Delhi Metro operational network.":"दिल्ली मेट्रो का परिचालित नेटवर्क।","Delhi Metro Phase IV corridors and expansion.":"दिल्ली मेट्रो फेज़ IV कॉरिडोर और विस्तार।","All Priority corridors Other Phase IV":"सभी प्राथमिकता कॉरिडोर अन्य फेज़ IV","Use the From and To fields on the home page to plan your journey.":"यात्रा की योजना बनाने के लिए होम पेज पर प्रस्थान और गंतव्य फ़ील्ड भरें।","Go to journey planner":"यात्रा योजनाकार पर जाएं"};
 function applyFallbackLanguage(lang){
  document.querySelectorAll('body *').forEach(el=>{
   if(el.children.length===0 && !el.closest('script,style,noscript,svg') && !el.hasAttribute('data-en') && !el.hasAttribute('data-hi')){
    if(!el.dataset.fallbackEnglish)el.dataset.fallbackEnglish=el.textContent;
    const en=el.dataset.fallbackEnglish.trim();
-   if(translations[en]){const target=lang==='hi'?translations[en]:en;if(el.textContent!==target)el.textContent=target;}
+   if(translations[en]){const target=lang==='mr'?(mrTranslations[en]||en):en;if(el.textContent!==target)el.textContent=target;}
   }
  });
  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{
   if(!el.dataset.fallbackPlaceholder)el.dataset.fallbackPlaceholder=el.placeholder;
   const en=el.dataset.fallbackPlaceholder;
-  if(translations[en]){const target=lang==='hi'?translations[en]:en;if(el.placeholder!==target)el.placeholder=target;}
+  if(translations[en]){const target=lang==='mr'?(mrTranslations[en]||en):en;if(el.placeholder!==target)el.placeholder=target;}
  });
 }
 document.addEventListener('site-language-change',e=>applyFallbackLanguage(e.detail.lang));
 document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>applyFallbackLanguage(btn.dataset.lang)));
-const observer=new MutationObserver(()=>{if(document.documentElement.lang==='hi')applyFallbackLanguage('hi')});
+const observer=new MutationObserver(()=>{if(document.documentElement.lang==='mr')applyFallbackLanguage('mr')});
 observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
-<script>
-(function(){
- function googleTranslateElementInit(){
-  if(window.google&&google.translate&&google.translate.TranslateElement){
-   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false},'google_translate_element');
-  }
- }
- window.googleTranslateElementInit=googleTranslateElementInit;
- window.siteTranslateTo=function(lang){
-  var attempts=0;
-  var timer=setInterval(function(){
-   var select=document.querySelector('.goog-te-combo');
-   if(select){
-    select.value=lang;
-    select.dispatchEvent(new Event('change'));
-    clearInterval(timer);
-   } else if(++attempts>40){clearInterval(timer);console.warn('Translation service did not load.');}
-  },250);
- };
- document.addEventListener('click',function(e){
-  var btn=e.target.closest('[data-lang]');
-  if(!btn)return;
-  var lang=btn.dataset.lang;
-  if(lang==='hi'||lang==='en')window.siteTranslateTo(lang);
- });
-})();
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>
