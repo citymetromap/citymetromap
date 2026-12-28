@@ -15,6 +15,13 @@ main{width:100%;padding:20px 24px 64px}.hero{padding:0 0 18px;border-bottom:1px 
 .hidden-controls{display:none!important}footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98a2b3;font-size:11px}
 @media(max-width:760px){header{height:64px}.header-inner{padding:0 12px}.site-logo{width:175px;max-height:48px}.header-actions{gap:6px}.explore-pill{padding:8px 9px}.explore-dropdown{width:190px}.lang-toggle button{padding:7px 8px}main{padding:16px 12px 48px}.map-viewer{height:70vh;min-height:500px}.map-controls{right:9px;top:9px;gap:5px}.map-control{width:38px;height:38px}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.site-logo{width:150px}.explore-pill{gap:5px;padding:7px}.lang-toggle button{padding:6px;font-size:12px}.lines{grid-template-columns:1fr}.map-viewer{min-height:440px}}
+
+/* cityMetroMap global layout and heading standard */
+main{width:100%!important;max-width:none!important;margin:0!important;padding:20px 24px 64px!important;text-align:left}
+main h1,main .intro h1,main .detail-head h1,main .route-hero h1,main .hero h1{font-size:26px!important;line-height:1.2!important;letter-spacing:-.6px!important;margin:0 0 5px!important}
+main .sub,main .intro p,main .detail-head p,main .hero p,main .tagline{font-size:15px!important;line-height:1.5!important;margin:0!important;max-width:850px!important;color:var(--muted,var(--m,#697386))!important}
+main .hero,main .intro,main .detail-head,main .route-hero{text-align:left!important}
+@media(max-width:760px){main{padding:16px 14px 48px!important}}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></head><body>
 <header>
   <div class="header-inner">
