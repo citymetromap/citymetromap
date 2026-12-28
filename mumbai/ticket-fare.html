@@ -106,11 +106,20 @@ async function loadData(){
  if(!fareSlabs.length)$("fareSlabs").innerHTML='<tr><td colspan="3">Fare data is not available.</td></tr>';
  attachHints("fromStation","fromHints");attachHints("toStation","toHints");
 }
+function stationServiceInfo(stationId){
+ const records=stops.filter(x=>String(x.station_id)===String(stationId));
+ const names=[...new Set(records.map(x=>lines.find(l=>String(l.id)===String(x.line_id))).filter(Boolean).map(l=>l.name))];
+ const operational=records.some(x=>x.service_status==="operational"&&lines.some(l=>String(l.id)===String(x.line_id)&&l.service_status==="operational"));
+ if(operational)return {operational:true,label:names.join(" · ")+" · Operational"};
+ const statuses=records.map(x=>lines.find(l=>String(l.id)===String(x.line_id))).filter(Boolean);
+ const label=statuses.length?statuses.map(l=>l.name+" · "+(l.service_status==="under_construction"?"Under construction":l.service_status==="partially_operational"?"Partially operational":"Planned")).join(" · "):"Service status not available";
+ return {operational:false,label};
+}
 function attachHints(inputId,boxId){
  const input=$(inputId),box=$(boxId);let timer;
  input.addEventListener("input",()=>{clearTimeout(timer);input.dataset.stationId="";const q=norm(input.value);box.innerHTML="";box.classList.remove("show");if(q.length<2)return;
  timer=setTimeout(()=>{const matches=stations.filter(s=>norm(s.name).includes(q)||(s.normalized_name&&norm(s.normalized_name).includes(q))).sort((a,b)=>(norm(a.name).startsWith(q)?0:1)-(norm(b.name).startsWith(q)?0:1)||a.name.localeCompare(b.name)).slice(0,10);
- box.innerHTML=matches.length?matches.map(s=>'<button class="suggestion" type="button" data-id="'+esc(s.id)+'" data-name="'+esc(s.name)+'">'+esc(s.name)+'</button>').join(""):'<div class="suggestion">No matching station</div>';box.classList.add("show");
+ box.innerHTML=matches.length?matches.map(s=>{const info=stationServiceInfo(s.id);return '<button class="suggestion" type="button" data-id="'+esc(s.id)+'" data-name="'+esc(s.name)+'">'+esc(s.name)+'<small>'+esc(info.label)+'</small></button>'}).join(""):'<div class="suggestion">No matching station</div>';box.classList.add("show");
  },80);
  });
  box.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;input.value=b.dataset.name;input.dataset.stationId=b.dataset.id;box.classList.remove("show");box.innerHTML=""});
@@ -142,6 +151,14 @@ function calculate(e){
  const fromId=$("fromStation").dataset.stationId,toId=$("toStation").dataset.stationId;
  if(!fromId||!toId){$("formError").textContent="Please select both stations from the suggestion list so the station IDs are verified.";$("formError").classList.remove("hidden");return}
  if(fromId===toId){$("formError").textContent="Starting and destination stations must be different.";$("formError").classList.remove("hidden");return}
+ const fromInfo=stationServiceInfo(fromId),toInfo=stationServiceInfo(toId);
+ if(!fromInfo.operational||!toInfo.operational){
+  const unavailable=[];
+  if(!fromInfo.operational)unavailable.push($("fromStation").value+" ("+fromInfo.label+")");
+  if(!toInfo.operational)unavailable.push($("toStation").value+" ("+toInfo.label+")");
+  $("formError").textContent="A current fare cannot be calculated because this station is not on an operational service: "+unavailable.join("; ")+". Please choose an operational station.";
+  $("formError").classList.remove("hidden");return;
+ }
  if(!fareSlabs.length){$("formError").textContent="Fare data could not be loaded. Please refresh and try again.";$("formError").classList.remove("hidden");return}
  const route=findShortestRoute(fromId,toId);
  if(!route){$("formError").textContent="No connected operational route was found between these stations in the current database.";$("formError").classList.remove("hidden");return}
