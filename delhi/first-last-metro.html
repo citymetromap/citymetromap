@@ -91,23 +91,24 @@ suggestions.classList.add("show");
 }
 function render(s){
 selected=s;input.value=s.name;suggestions.innerHTML="";suggestions.classList.remove("show");
-const at=stops.filter(x=>Number(x.station_id)===Number(s.id)),byLine=new Map();
-at.forEach(st=>{const l=lines.find(x=>Number(x.id)===Number(st.line_id));if(l){const dir=st.direction||"unknown",key=String(l.id)+"|"+dir;if(!byLine.has(key))byLine.set(key,{line:l,sequence:st.sequence_no,direction:dir})}});
-const distinctLineCount=new Set([...byLine.values()].map(x=>Number(x.line.id))).size;
-let html="",renderedTimingLines=new Set();
-for(const {line,sequence,direction} of byLine.values()){
-const seq=Number(sequence),rows=stops.filter(x=>Number(x.line_id)===Number(line.id)&&(x.direction||"unknown")===direction);
-const prev=rows.filter(x=>Number(x.sequence_no)<seq).sort((a,b)=>Number(b.sequence_no)-Number(a.sequence_no))[0],next=rows.filter(x=>Number(x.sequence_no)>seq).sort((a,b)=>Number(a.sequence_no)-Number(b.sequence_no))[0];
-const pn=prev?stations.find(x=>Number(x.id)===Number(prev.station_id))?.name:null,nn=next?stations.find(x=>Number(x.id)===Number(next.station_id))?.name:null;
-const matches=renderedTimingLines.has(Number(line.id))?[]:timings.filter(tm=>Number(tm.station_id)===Number(s.id)&&Number(tm.line_id)===Number(line.id)&&tm.day_type==="weekday");
-let timingHtml="";
-if(matches.length){renderedTimingLines.add(Number(line.id));timingHtml=matches.map((tm,i)=>'<div style="border-top:'+(i===0?'0':'1px solid var(--line)')+';padding:10px 0"><div class="time-row" style="border-top:0;padding:0"><span>'+esc(tm.direction_label||t("Direction","दिशा"))+'</span><strong>'+t("First","पहली")+": "+esc(tm.first_train_time?tm.first_train_time.slice(0,5):"—")+" · "+t("Last","आखिरी")+": "+esc(tm.last_train_time?tm.last_train_time.slice(0,5):"—")+'</strong></div></div>').join("")}
-html+='<div style="margin-top:0">'+(timingHtml?'<div style="margin-top:0">'+timingHtml+'</div>':"")+"</div>";
+const at=stops.filter(x=>Number(x.station_id)===Number(s.id));
+const lineIds=[...new Set(at.map(x=>Number(x.line_id)))];
+const tags=lineIds.map(id=>{const l=lines.find(x=>Number(x.id)===Number(id));return l?'<span class="line-tag"><i class="line-dot" style="background:'+esc(l.color||"#667085")+'"></i>'+esc(l.name)+'</span>':""}).join("");
+const records=timings.filter(tm=>Number(tm.station_id)===Number(s.id));
+let html='<h3>'+esc(s.name)+'</h3><p class="muted">'+t("Available line and timetable records for this station.","इस स्टेशन के लिए उपलब्ध लाइन और समय-सारणी रिकॉर्ड।")+'</p><div class="line-tags">'+(tags||'<span class="muted">'+t("No line mapping is recorded for this station.","इस स्टेशन के लिए लाइन मैपिंग दर्ज नहीं है।")+'</span>')+'</div>';
+if(records.length){
+html+='<div class="timing-grid">';
+records.forEach(tm=>{
+const line=lines.find(x=>Number(x.id)===Number(tm.line_id));
+const verified=tm.is_verified===true;
+const day=tm.day_type==="weekday"?t("Weekday","कार्यदिवस"):(tm.day_type==="sunday"||tm.day_type==="holiday")?t("Sunday / holiday","रविवार / अवकाश"):(tm.day_type||t("Day not specified","दिन निर्दिष्ट नहीं"));
+html+='<article class="timing-card"><h3>'+esc(line?.name||t("Metro line","मेट्रो लाइन"))+'</h3><p class="muted">'+esc(tm.direction_label||t("Direction not specified","दिशा निर्दिष्ट नहीं"))+' · '+esc(day)+'</p><div class="time-row"><span>'+t("First train","पहली ट्रेन")+'</span><strong>'+esc(tm.first_train_time?tm.first_train_time.slice(0,5):"—")+'</strong></div><div class="time-row"><span>'+t("Last train","आखिरी ट्रेन")+'</span><strong>'+esc(tm.last_train_time?tm.last_train_time.slice(0,5):"—")+'</strong></div><div class="time-row"><span>'+t("Verification","सत्यापन")+'</span><strong>'+t(verified?"Verified":"Not verified",verified?"सत्यापित":"सत्यापित नहीं")+'</strong></div>'+(tm.source_url?'<a class="official-button" href="'+esc(tm.source_url)+'" target="_blank" rel="noopener noreferrer">'+t("View source ↗","स्रोत देखें ↗")+'</a>':"")+'</article>';
+});
+html+='</div>';
+}else{
+html+='<div class="timing-unavailable"><strong>'+t("No station-specific timetable records are currently available for this station.","इस स्टेशन के लिए स्टेशन-विशिष्ट समय-सारणी रिकॉर्ड अभी उपलब्ध नहीं हैं।")+'</strong><br>'+t("Please confirm the first and last train times with DMRC before travelling.","यात्रा से पहले पहली और आखिरी ट्रेन के समय की पुष्टि DMRC से करें।")+'</div>';
 }
-const day="weekday",dayName=t("Monday–Friday","सोमवार–शुक्रवार");
-const stationHasTimings=timings.some(tm=>Number(tm.station_id)===Number(s.id)&&tm.day_type==="weekday");
-output.innerHTML=`${html||'<p class="muted">'+t("No line mapping was found for this station.","इस स्टेशन के लिए लाइन मैपिंग नहीं मिली।")+"</p>"}${stationHasTimings?"":'<div class="timing-unavailable" style="margin-top:16px"><strong>'+t("No station-specific timetable records are available for this station and day yet.","इस स्टेशन और दिन के लिए स्टेशन-विशिष्ट समय-सारणी रिकॉर्ड अभी उपलब्ध नहीं हैं。")+"</strong><br>"+t("Confirm exact times on DMRC’s official service.","DMRC की आधिकारिक सेवा पर सही समय की पुष्टि करें。")+'</div>'}`;
-output.classList.add("show");
+output.innerHTML=html;output.classList.add("show");
 }
 document.addEventListener("site-language-change",()=>{input.placeholder=t("Type a station name…","स्टेशन का नाम लिखें…");status.textContent=stations.length?t(stations.length+" stations loaded. Start typing to search.",stations.length+" स्टेशन लोड हुए। खोजने के लिए नाम लिखें।"):status.textContent;if(selected)render(selected)});
 input.addEventListener("input",search);
