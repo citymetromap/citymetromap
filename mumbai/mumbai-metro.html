@@ -339,7 +339,7 @@ const MUMBAI_MR_TRANSLATIONS={
 "Station name unavailable":"स्थानकाचे नाव उपलब्ध नाही"
 };
 let siteLanguage="en";
-let siteLanguage="en";
+
 function translateMumbaiLineName(name){
  const value=String(name||"");
  return value.replace(/^Line\\s+(\\d+[A-Z]?)\\s*[-–—]\\s*(.+)$/i,(_,number,colour)=>"मार्गिका "+number+" - "+({yellow:"पिवळी",red:"लाल",blue:"निळी",green:"हिरवी",pink:"गुलाबी",aqua:"अ‍ॅक्वा"}[colour.trim().toLowerCase()]||colour));
