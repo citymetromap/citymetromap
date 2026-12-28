@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#89
 <body>
 <header><div class="header-inner">
 <a class="brand" href="../index.html" aria-label="cityMetroMap home"><img class="site-logo" src="../assets/citymetromap-logo-spaced.svg?v=12" alt="cityMetroMap — Find. Route. Travel."></a>
-<div class="header-actions"><div class="explore-menu"><button type="button" class="pill explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-mr="अन्वेषण">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-mr="मेट्रो मार्ग शोधा">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-mr="दिल्ली मेट्रो मानचित्र">Mumbai Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-mr="तिकीट भाडे">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-mr="ताज्या बातम्या">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-mr="पहिली आणि शेवटची मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-mr="आगामी मेट्रो">Upcoming Metro</a><a href="mumbai-metro.html#popular" data-en="Popular Lines" data-mr="लोकप्रिय मार्गिका">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="mr" aria-pressed="false">मराठी</button></div></div>
+<div class="header-actions"><div class="explore-menu"><button type="button" class="pill explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-mr="अन्वेषण">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="mumbai-metro.html" data-en="Find Metro Route" data-mr="मेट्रो मार्ग शोधा">Find Metro Route</a><a href="mumbai-metro-map.html" data-en="Mumbai Metro Map" data-mr="मुंबई मेट्रो नकाशा">Mumbai Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-mr="तिकीट भाडे">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-mr="ताज्या बातम्या">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-mr="पहिली आणि शेवटची मेट्रो">First and Last Metro</a><a href="mumbai-metro.html#upcoming" data-en="Upcoming Metro" data-mr="आगामी मेट्रो">Upcoming Metro</a><a href="mumbai-metro.html#popular" data-en="Popular Lines" data-mr="लोकप्रिय मार्गिका">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="भाषा निवडा"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="mr" aria-pressed="false">मराठी</button></div></div>
 </div></header>
 <main>
 <section class="hero"><h1 data-en="First and Last Metro" data-mr="पहिली आणि शेवटची मेट्रो">First and Last Metro</h1>
@@ -54,24 +54,20 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#89
 
 <section class="station-search-panel" aria-label="Station timing search">
 <div class="station-search-grid">
-<div class="form-field station-results"><label for="stationSearch" data-en="Metro station" data-mr="मेट्रो स्थानक">Metro station</label><input id="stationSearch" type="search" autocomplete="off" placeholder="Type a station name…" data-en-placeholder="Type a station name…" data-hi-placeholder="स्थानकाचे नाव लिहा…"><div id="stationSuggestions" class="station-suggestions" role="listbox"></div><div id="stationSearchStatus" class="search-status" aria-live="polite"></div></div>
+<div class="form-field station-results"><label for="stationSearch" data-en="Metro station" data-mr="मेट्रो स्थानक">Metro station</label><input id="stationSearch" type="search" autocomplete="off" placeholder="Type a station name…" data-en-placeholder="Type a station name…" data-mr-placeholder="स्थानकाचे नाव लिहा…"><div id="stationSuggestions" class="station-suggestions" role="listbox"></div><div id="stationSearchStatus" class="search-status" aria-live="polite"></div></div>
 
 </div>
 
 <div id="stationOutput" class="station-output" aria-live="polite"></div>
 </section>
 
-<p class="source-line"><span data-en="For official Mumbai Metro first/last train information, check " data-mr="पहिल्या/शेवटच्या मेट्रोच्या अधिकृत वेळांसाठी ">For official first/last train timings, visit </span><a href="https://www.mmmocl.co.in/" target="_blank" rel="noopener noreferrer" data-en="relevant official operator website ↗" data-mr="संबंधित अधिकृत मेट्रो संकेतस्थळ ↗">DMRC official website ↗</a>.</p>
+<p class="source-line"><span data-en="For official Mumbai Metro first/last train information, check " data-mr="पहिल्या/शेवटच्या मेट्रोच्या अधिकृत वेळांसाठी ">For official first/last train timings, visit </span><a href="https://www.mmmocl.co.in/" target="_blank" rel="noopener noreferrer" data-en="relevant official operator website ↗" data-mr="संबंधित अधिकृत मेट्रो संकेतस्थळ ↗">relevant official operator website ↗</a>.</p>
 
 
-<section class="timing-grid">
-<article class="timing-card"><div class="time-row"><span data-en="Typical service start" data-mr="पासूनवा शुरू होने का सामान्य समय">Typical service start</span><strong></strong></div><div class="time-row"><span data-en="Typical final departures" data-mr="आखिरी प्रस्थान का सामान्य समय">Typical final departures</span><strong></strong></div></article>
-
-
-</section>
+<section class="notice" data-en="Mumbai Metro corridors are operated by different agencies. Station-specific times are shown only when a timetable record is available; confirm your journey with the relevant operator." data-mr="मुंबई मेट्रोच्या मार्गिका वेगवेगळ्या संस्थांकडून चालवल्या जातात. स्थानकनिहाय वेळापत्रक उपलब्ध असल्यासच वेळा दाखवल्या जातात; प्रवासापूर्वी संबंधित प्रचालकाकडून खात्री करा.">Mumbai Metro corridors are operated by different agencies. Station-specific times are shown only when a timetable record is available; confirm your journey with the relevant operator.</section>
 
 </main>
-<footer><span data-en="cityMetroMap · Find. Route. Travel." data-mr="cityMetroMap · शोधा. मार्ग. प्रवास.">cityMetroMap · Find. Route. Travel.</span> · <a href="https://delhimetrorail.com/" target="_blank" rel="noopener noreferrer" data-en="Official Mumbai Metro operator" data-mr="संबंधित अधिकृत मेट्रो संकेतस्थळ">Official DMRC website</a></footer>
+<footer><span data-en="cityMetroMap · Find. Route. Travel." data-mr="cityMetroMap · शोधा. मार्ग. प्रवास.">cityMetroMap · Find. Route. Travel.</span> · <a href="https://delhimetrorail.com/" target="_blank" rel="noopener noreferrer" data-en="Official Mumbai Metro operator" data-mr="संबंधित अधिकृत मेट्रो संकेतस्थळ">Official Mumbai Metro operator</a></footer>
 <script>
 (async function(){
 const SUPABASE_URL="https://dygejgqiajsqtmcnbvjz.supabase.co/rest/v1/";
