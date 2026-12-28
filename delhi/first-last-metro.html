@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="notranslate" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="google" content="notranslate">
 <title>First & Last Metro Timings | cityMetroMap</title>
 <meta name="description" content="Check first and last Delhi Metro train timings by station, direction and day, with direct links to official DMRC information.">
 <style>
@@ -14,15 +15,15 @@ header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:
 .brand{display:flex;align-items:center;text-decoration:none;min-width:0}.site-logo{display:block;width:270px;height:auto;max-height:64px;object-fit:contain;object-position:left center}
 .header-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:13px;color:#475467;text-decoration:none;white-space:nowrap;background:#fff}.explore-menu{position:relative}.explore-pill{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit}.explore-dropdown{display:none;position:absolute;right:0;top:calc(100% + 8px);width:190px;min-width:0;padding:4px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,30,50,.14);z-index:30}.explore-dropdown.open{display:block}.explore-dropdown a{display:block;padding:10px 7px;border-bottom:1px solid var(--line);border-radius:0;text-decoration:none;color:var(--text);font-size:13px;white-space:nowrap}.explore-dropdown a:last-child{border-bottom:0}.explore-dropdown a:hover,.explore-dropdown a:focus{background:var(--blue-soft);color:var(--blue)}
 .lang-toggle{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.lang-toggle button{border:0;background:transparent;padding:8px 11px;border-radius:7px;font-weight:700;font-size:13px;color:var(--muted)}.lang-toggle button.active{background:var(--text);color:white}
-main{padding:8px 24px 64px;width:100%}.back{display:inline-block;text-decoration:none;color:var(--blue);font-size:14px;margin:8px 0 20px}
-.hero{padding:0 0 18px;border-bottom:1px solid var(--line)}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-size:11px;font-weight:800}
+main{padding:24px 24px 64px;width:100%;max-width:1240px;margin:0 auto}.back{display:inline-block;text-decoration:none;color:var(--blue);font-size:14px;margin:8px 0 20px}
+.hero{padding:12px 0 24px;border-bottom:1px solid var(--line)}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-size:11px;font-weight:800}
 h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.7px;line-height:1.08;margin:10px 0}.sub{color:var(--muted);font-size:16px;line-height:1.6;margin:0;max-width:850px}
 .quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
 .action-card{display:flex;align-items:flex-start;gap:14px;border:1px solid var(--line);border-radius:14px;padding:19px;text-decoration:none;background:#fff}.action-card:hover{border-color:#b9c9f2;box-shadow:0 6px 20px rgba(20,30,50,.05)}
 .action-icon{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-size:22px;font-weight:800}.action-card strong{display:block;font-size:16px;margin:1px 0 6px}.action-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.arrow{display:block;color:var(--blue);font-size:13px;font-weight:750;margin-top:9px}
 .notice{border:1px solid #dbe5ff;background:var(--blue-soft);padding:14px 16px;border-radius:12px;margin:20px 0;color:#34466e;font-size:13px;line-height:1.6}
 h2{font-size:22px;letter-spacing:-.5px;margin:30px 0 7px}.section-sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-.station-search-panel{border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:18px;background:#fff}
+.station-search-panel{border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0 18px;background:#fff;box-shadow:0 8px 28px rgba(20,30,50,.045)}
 .station-search-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .form-field label{display:block;font-size:12px;font-weight:750;color:var(--muted);margin-bottom:7px}
 .form-field input,.form-field select{width:100%;height:46px;border:1px solid #d9dee7;border-radius:10px;padding:0 12px;background:white;color:var(--text);font:inherit;outline:none}
@@ -30,15 +31,15 @@ h2{font-size:22px;letter-spacing:-.5px;margin:30px 0 7px}.section-sub{color:var(
 .station-results{position:relative}.station-suggestions{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(20,30,50,.13);z-index:8;max-height:260px;overflow:auto;display:none}.station-suggestions.show{display:block}
 .station-option{width:100%;display:block;text-align:left;padding:11px 13px;background:#fff;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}.station-option:last-child{border-bottom:0}.station-option:hover,.station-option:focus{background:var(--blue-soft)}.station-option small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .day-switch{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.day-switch button{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white;color:var(--muted);font:inherit;font-size:13px;font-weight:700}.day-switch button.active{background:var(--text);border-color:var(--text);color:#fff}
-.station-output{display:none;border-top:0;margin-top:4px;padding-top:0}.station-output.show{display:block}.station-output h3{font-size:19px;margin:0 0 5px}.station-output .muted{font-size:13px;color:var(--muted);line-height:1.55}.line-tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.line-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:6px 9px;font-size:12px;font-weight:700}.line-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.timing-unavailable{border:1px solid #f0d9a7;background:#fff9e9;border-radius:11px;padding:13px 14px;font-size:13px;line-height:1.55;color:#76541a}.official-button{display:inline-flex;margin-top:12px;border-radius:9px;background:var(--text);color:#fff;text-decoration:none;padding:11px 14px;font-size:13px;font-weight:750}.search-status{display:none}
+.station-output{display:none;border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.station-output.show{display:block}.station-output h3{font-size:19px;margin:0 0 5px}.station-output .muted{font-size:13px;color:var(--muted);line-height:1.55}.line-tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.line-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:6px 9px;font-size:12px;font-weight:700}.line-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.timing-unavailable{border:1px solid #f0d9a7;background:#fff9e9;border-radius:11px;padding:13px 14px;font-size:13px;line-height:1.55;color:#76541a}.official-button{display:inline-flex;margin-top:12px;border-radius:9px;background:var(--text);color:#fff;text-decoration:none;padding:11px 14px;font-size:13px;font-weight:750}.search-status{display:block;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:760px){.station-search-grid{grid-template-columns:1fr}.station-search-panel{padding:15px}}
-.timing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.timing-card{border:1px solid var(--line);border-radius:13px;padding:17px}.timing-card h3{font-size:16px;margin:0 0 12px}.time-row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.time-row span{color:var(--muted)}.time-row strong{white-space:nowrap}
+.timing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.timing-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}.timing-card h3{font-size:16px;margin:0 0 12px}.time-row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.time-row span{color:var(--muted)}.time-row strong{white-space:nowrap}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.step{background:var(--soft);border-radius:12px;padding:16px}.step b{display:block;margin-bottom:7px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.num{display:grid;place-items:center;width:27px;height:27px;background:#fff;border:1px solid var(--line);border-radius:50%;font-size:12px;font-weight:800;margin-bottom:10px}
 .source-line{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.6}.source-line a{color:var(--blue)}
 footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#8993a4;font-size:12px}footer a{color:var(--blue);text-decoration:none}
-@media(max-width:760px){.site-logo{width:180px;max-height:48px}.header-inner{padding:0 12px}.pill{display:none}.explore-pill{display:inline-flex!important;padding:8px 10px}.header-actions{gap:7px}.explore-dropdown{right:-45px;width:180px;min-width:0}main{padding:20px 14px 44px}.quick-links{grid-template-columns:1fr}.timing-grid,.steps{grid-template-columns:1fr}.timing-card{padding:15px}.sub{font-size:14px}}
+@media(max-width:760px){.site-logo{width:180px;max-height:48px}.header-inner{padding:0 12px}.pill{display:none}.explore-pill{display:inline-flex!important;padding:8px 10px}.header-actions{gap:7px}.explore-dropdown{right:-45px;width:180px;min-width:0}main{padding:18px 14px 44px}.quick-links{grid-template-columns:1fr}.timing-grid,.steps{grid-template-columns:1fr}.timing-card{padding:15px}.sub{font-size:14px}}
 @media(max-width:370px){.site-logo{width:165px}.lang-toggle button{padding:7px 9px}}
 
 </style>
@@ -49,10 +50,9 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#89
 <div class="header-actions"><div class="explore-menu"><button type="button" class="pill explore-pill" id="exploreToggle" aria-expanded="false"><span data-en="Explore" data-hi="एक्सप्लोर करें">Explore</span><span aria-hidden="true">▾</span></button><nav class="explore-dropdown" id="exploreDropdown" aria-label="Explore links"><a href="delhi-metro.html" data-en="Find Metro Route" data-hi="मेट्रो मार्ग खोजें">Find Metro Route</a><a href="metro-map.html" data-en="Delhi Metro Map" data-hi="दिल्ली मेट्रो मानचित्र">Delhi Metro Map</a><a href="ticket-fare.html" data-en="Ticket Fare" data-hi="टिकट किराया">Ticket Fare</a><a href="latest-news.html" data-en="Latest News" data-hi="ताज़ा समाचार">Latest News</a><a href="first-last-metro.html" data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</a><a href="delhi-metro.html#upcoming" data-en="Upcoming Metro" data-hi="आगामी मेट्रो">Upcoming Metro</a><a href="delhi-metro.html#popular" data-en="Popular Lines" data-hi="लोकप्रिय लाइनें">Popular Lines</a></nav></div><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div></div>
 </div></header>
 <main>
-<section class="hero"><h1 data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</h1>
-</section>
+<section class="hero"><div class="eyebrow" data-en="DELHI METRO" data-hi="दिल्ली मेट्रो">DELHI METRO</div><h1 data-en="First and Last Metro" data-hi="पहली और आखिरी मेट्रो">First and Last Metro</h1><p class="sub" data-en="Search a Delhi Metro station to check the first and last train information available for each line and direction." data-hi="प्रत्येक लाइन और दिशा के लिए उपलब्ध पहली और आखिरी ट्रेन की जानकारी देखने हेतु दिल्ली मेट्रो स्टेशन खोजें।">Search a Delhi Metro station to check the first and last train information available for each line and direction.</p></section>
 
-<section class="station-search-panel" aria-label="Station timing search">
+<section class="station-search-panel" aria-label="Station timing search"><h2 style="margin:0 0 14px" data-en="Find station timings" data-hi="स्टेशन का समय खोजें">Find station timings</h2>
 <div class="station-search-grid">
 <div class="form-field station-results"><label for="stationSearch" data-en="Metro station" data-hi="मेट्रो स्टेशन">Metro station</label><input id="stationSearch" type="search" autocomplete="off" placeholder="Type a station name…" data-en-placeholder="Type a station name…" data-hi-placeholder="स्टेशन का नाम लिखें…"><div id="stationSuggestions" class="station-suggestions" role="listbox"></div><div id="stationSearchStatus" class="search-status" aria-live="polite"></div></div>
 
@@ -61,14 +61,10 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#89
 <div id="stationOutput" class="station-output" aria-live="polite"></div>
 </section>
 
-<p class="source-line"><span data-en="For official first/last train timings, visit " data-hi="पहली/आखिरी ट्रेन के आधिकारिक समय के लिए ">For official first/last train timings, visit </span><a href="https://delhimetrorail.com/" target="_blank" rel="noopener noreferrer" data-en="DMRC official website ↗" data-hi="DMRC की आधिकारिक वेबसाइट ↗">DMRC official website ↗</a>.</p>
+<div class="notice" data-en="Train timings may vary by line, direction, station and day. Use available station records as a guide and confirm the latest service information with DMRC before travelling." data-hi="ट्रेन का समय लाइन, दिशा, स्टेशन और दिन के अनुसार बदल सकता है। उपलब्ध स्टेशन रिकॉर्ड को मार्गदर्शन के रूप में देखें और यात्रा से पहले DMRC से नवीनतम सेवा जानकारी की पुष्टि करें।">Train timings may vary by line, direction, station and day. Use available station records as a guide and confirm the latest service information with DMRC before travelling. <a href="https://delhimetrorail.com/" target="_blank" rel="noopener noreferrer">DMRC official website ↗</a></div>
 
 
-<section class="timing-grid">
-<article class="timing-card"><div class="time-row"><span data-en="Typical service start" data-hi="सेवा शुरू होने का सामान्य समय">Typical service start</span><strong>~5:30–6:00 AM</strong></div><div class="time-row"><span data-en="Typical final departures" data-hi="आखिरी प्रस्थान का सामान्य समय">Typical final departures</span><strong>~11:00–11:30 PM</strong></div></article>
 
-
-</section>
 
 </main>
 <footer><span data-en="cityMetroMap · Find. Route. Travel." data-hi="cityMetroMap · खोजें। रूट जानें। यात्रा करें।">cityMetroMap · Find. Route. Travel.</span> · <a href="https://delhimetrorail.com/" target="_blank" rel="noopener noreferrer" data-en="Official DMRC website" data-hi="DMRC की आधिकारिक वेबसाइट">Official DMRC website</a></footer>
@@ -127,57 +123,7 @@ initStationSearch();
 
 (function(){const buttons=[...document.querySelectorAll('[data-lang]')];const translatable=[...document.querySelectorAll('[data-en][data-hi]')];const menuButton=document.getElementById('exploreToggle'),menu=document.getElementById('exploreDropdown');function setLanguage(lang){document.documentElement.lang=lang;translatable.forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder][data-hi-placeholder]').forEach(el=>{el.placeholder=lang==='hi'?el.dataset.hiPlaceholder:el.dataset.enPlaceholder});buttons.forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.title=lang==='hi'?'पहली और आखिरी मेट्रो का समय | cityMetroMap':'First & Last Metro Timings | cityMetroMap';document.dispatchEvent(new CustomEvent('site-language-change',{detail:{lang}}))}buttons.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));menuButton.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!e.target.closest('.explore-menu')){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}))})();
 </script>
-<script id="site-bilingual-fallback">
-(function(){
-const translations={"Choose your metro city":"अपना मेट्रो शहर चुनें","Find. Route. Travel.":"खोजें। मार्ग। यात्रा।","Popular cities":"लोकप्रिय शहर","Explore metro networks":"मेट्रो नेटवर्क देखें","Delhi NCR":"दिल्ली एनसीआर","Delhi Metro":"दिल्ली मेट्रो","Mumbai":"मुंबई","Mumbai Metro":"मुंबई मेट्रो","Bengaluru":"बेंगलुरु","Namma Metro":"नम्मा मेट्रो","Hyderabad":"हैदराबाद","Hyderabad Metro":"हैदराबाद मेट्रो","Chennai":"चेन्नई","Chennai Metro":"चेन्नई मेट्रो","Kolkata":"कोलकाता","Kolkata Metro":"कोलकाता मेट्रो","Patna":"पटना","Patna Metro":"पटना मेट्रो","All Cities":"सभी शहर","Explore all metro cities":"सभी मेट्रो शहर देखें","All cities":"सभी शहर","Agra":"आगरा","Ahmedabad":"अहमदाबाद","Bhopal":"भोपाल","Gurugram":"गुरुग्राम","Jaipur":"जयपुर","Kanpur":"कानपुर","Kochi":"कोच्चि","Lucknow":"लखनऊ","Nagpur":"नागपुर","Noida":"नोएडा","Pune":"पुणे","Find Route":"मार्ग खोजें","Plan a journey between Delhi NCR Metro stations.":"दिल्ली एनसीआर मेट्रो स्टेशनों के बीच यात्रा की योजना बनाएं।","FROM":"से","TO":"तक","FIND ROUTE":"मार्ग खोजें","Choose a service":"सेवा चुनें","Explore the official Delhi NCR Metro network map.":"दिल्ली एनसीआर मेट्रो का आधिकारिक नेटवर्क मानचित्र देखें।","Ticket Fare":"टिकट किराया","Calculate an estimated fare for your journey.":"अपनी यात्रा का अनुमानित किराया जानें।","Latest News":"ताज़ा समाचार","Metro updates and service announcements in English and Hindi.":"मेट्रो अपडेट और सेवा घोषणाएं अंग्रेज़ी और हिंदी में।","First and Last Metro":"पहली और आखिरी मेट्रो","Check first and last train timings by station and direction.":"स्टेशन और दिशा के अनुसार पहली और आखिरी ट्रेन का समय देखें।","Upcoming Metro":"आगामी मेट्रो","Phase IV corridors and future expansion.":"फेज़ IV कॉरिडोर और भविष्य का विस्तार।","Popular Lines":"लोकप्रिय लाइनें","View key network statistics and popular lines.":"नेटवर्क के प्रमुख आँकड़े और लोकप्रिय लाइनें देखें।","Delhi Metro Map":"दिल्ली मेट्रो मानचित्र","Calculate an estimated Delhi Metro fare by selecting your starting and destination stations.":"प्रस्थान और गंतव्य स्टेशन चुनकर दिल्ली मेट्रो का अनुमानित किराया जानें।","Plan your fare":"किराये की योजना बनाएं","Station names are loaded from the MetroGuide Supabase database.":"स्टेशन के नाम MetroGuide Supabase डेटाबेस से लोड किए जाते हैं।","FROM STATION":"प्रस्थान स्टेशन","TO STATION":"गंतव्य स्टेशन","CALCULATE FARE":"किराया गणना करें","Published fare slabs":"प्रकाशित किराया श्रेणियां","Estimated distance":"अनुमानित दूरी","Normal day":"सामान्य दिन","Sunday / national holiday":"रविवार / राष्ट्रीय अवकाश","Loading fare slabs from Supabase…":"Supabase से किराया श्रेणियां लोड हो रही हैं…","Smart Card & off-peak discounts":"स्मार्ट कार्ड और ऑफ-पीक छूट","Save on eligible Delhi Metro journeys with a Smart Card.":"स्मार्ट कार्ड से पात्र दिल्ली मेट्रो यात्राओं पर बचत करें।","Discounts are applied automatically by the fare system.":"किराया प्रणाली द्वारा छूट अपने आप लागू होती है।","Smart Card: approximately 10% off the normal token fare on every journey.":"स्मार्ट कार्ड: प्रत्येक यात्रा पर सामान्य टोकन किराये में लगभग 10% छूट।","Sunday / national holiday: a reduced base fare applies; Smart Card journeys also receive the 10% Smart Card discount.":"रविवार / राष्ट्रीय अवकाश: कम आधार किराया लागू होता है; स्मार्ट कार्ड यात्रा पर 10% स्मार्ट कार्ड छूट भी मिलती है।","Off-peak Smart Card: an additional 10% discount applies during eligible off-peak periods on weekdays, giving an approximate total discount of 20% compared with the token fare.":"ऑफ-पीक स्मार्ट कार्ड: कार्यदिवसों के पात्र ऑफ-पीक समय में अतिरिक्त 10% छूट मिलती है, जिससे टोकन किराये की तुलना में कुल छूट लगभग 20% हो जाती है।","Off-peak periods (Monday–Saturday, excluding national holidays)":"ऑफ-पीक समय (सोमवार–शनिवार, राष्ट्रीय अवकाश छोड़कर)","From start of service until 8:00 AM":"सेवा शुरू होने से सुबह 8:00 बजे तक","12:00 PM to 5:00 PM":"दोपहर 12:00 से शाम 5:00 बजे तक","9:00 PM until end of service":"रात 9:00 बजे से सेवा समाप्ति तक","Fare values are rounded to the nearest rupee for estimation.":"अनुमान के लिए किराये को निकटतम रुपये तक पूर्णांकित किया जाता है।","Actual fare may vary by route, fare rules and line (especially Airport Express).":"वास्तविक किराया मार्ग, किराया नियमों और लाइन के अनुसार बदल सकता है (विशेषकर एयरपोर्ट एक्सप्रेस)।","Confirm the final fare using the official DMRC journey planner.":"अंतिम किराये की पुष्टि आधिकारिक DMRC यात्रा योजनाकार से करें।","Latest Metro News":"मेट्रो की ताज़ा खबरें","Important Delhi Metro Rail Corporation (DMRC) announcements and commuter updates, in one place.":"दिल्ली मेट्रो रेल कॉर्पोरेशन (DMRC) की महत्वपूर्ण घोषणाएं और यात्रियों के अपडेट एक जगह।","For travel on the day, always verify service changes and station access with official DMRC announcements.":"यात्रा वाले दिन सेवा में बदलाव और स्टेशन प्रवेश की जानकारी आधिकारिक DMRC घोषणाओं से अवश्य जांचें।","News reports below are summaries; tap “Read source” for the full report.":"नीचे दी गई खबरें सारांश हैं; पूरी खबर के लिए “स्रोत पढ़ें” चुनें।","Recent updates":"हाल के अपडेट","Service timings":"सेवा समय","Official announcement":"आधिकारिक घोषणा","Crowd management":"भीड़ प्रबंधन","Network development":"नेटवर्क विकास","Passenger advisory":"यात्री सूचना","Read source":"स्रोत पढ़ें","Official updates":"आधिकारिक अपडेट","First and Last Metro Timings":"पहली और आखिरी मेट्रो का समय","Metro station":"मेट्रो स्टेशन","For official first/last train timings, visit DMRC official website":"पहली/आखिरी ट्रेन के आधिकारिक समय के लिए DMRC की आधिकारिक वेबसाइट देखें","Typical service start":"सामान्य सेवा शुरू","Typical final departures":"आमतौर पर आखिरी प्रस्थान","Explore the Delhi NCR metro network, colour-coded lines and interchange stations.":"दिल्ली एनसीआर मेट्रो नेटवर्क, रंग-कोडित लाइनों और इंटरचेंज स्टेशनों को देखें।","Official DMRC interactive map":"DMRC का आधिकारिक इंटरैक्टिव मानचित्र","Zoom and inspect station names in the map viewer.":"मानचित्र में ज़ूम करें और स्टेशन के नाम देखें।","Open Official DMRC Map":"आधिकारिक DMRC मानचित्र खोलें","Source: Delhi Metro Rail Corporation (DMRC).":"स्रोत: दिल्ली मेट्रो रेल कॉर्पोरेशन (DMRC)।","The map is hosted by DMRC; if it does not display in your browser, use the Open Official DMRC Map link above.":"यह मानचित्र DMRC द्वारा होस्ट किया गया है; यदि यह ब्राउज़र में न दिखे, तो ऊपर दिया गया आधिकारिक DMRC मानचित्र लिंक खोलें।","Red Line":"रेड लाइन","Yellow Line":"येलो लाइन","Blue Line":"ब्लू लाइन","Green Line":"ग्रीन लाइन","Violet Line":"वायलेट लाइन","Pink Line":"पिंक लाइन","Magenta Line":"मैजेंटा लाइन","Grey Line":"ग्रे लाइन","Airport Express":"एयरपोर्ट एक्सप्रेस","Aqua Line (NCR)":"एक्वा लाइन (एनसीआर)","MetroGuide · Find. Route. Travel.":"MetroGuide · खोजें। मार्ग। यात्रा।","cityMetroMap · Find. Route. Travel.":"cityMetroMap · खोजें। मार्ग। यात्रा।","Other NCR Metros":"अन्य एनसीआर मेट्रो","Current operational lines in Delhi NCR.":"दिल्ली एनसीआर में वर्तमान में संचालित लाइनें।","Fare calculation will be connected after verified fare data is added.":"सत्यापित किराया डेटा जोड़ने के बाद किराया गणना उपलब्ध होगी।","Verified service updates will appear here when a news source is connected.":"समाचार स्रोत जुड़ने पर सत्यापित सेवा अपडेट यहां दिखाई देंगे।","Station-wise timings will appear after timetable data is imported.":"समय-सारणी डेटा आयात होने के बाद स्टेशन-वार समय यहां दिखाई देगा।","Operational lines":"संचालित लाइनें","DMRC stations":"DMRC स्टेशन","DMRC network":"DMRC नेटवर्क","Delhi Metro operational network.":"दिल्ली मेट्रो का परिचालित नेटवर्क।","Delhi Metro Phase IV corridors and expansion.":"दिल्ली मेट्रो फेज़ IV कॉरिडोर और विस्तार।","All Priority corridors Other Phase IV":"सभी प्राथमिकता कॉरिडोर अन्य फेज़ IV","Use the From and To fields on the home page to plan your journey.":"यात्रा की योजना बनाने के लिए होम पेज पर प्रस्थान और गंतव्य फ़ील्ड भरें।","Go to journey planner":"यात्रा योजनाकार पर जाएं"};
-function applyFallbackLanguage(lang){
- document.querySelectorAll('body *').forEach(el=>{
-  if(el.children.length===0 && !el.closest('script,style,noscript,svg') && !el.hasAttribute('data-en') && !el.hasAttribute('data-hi')){
-   if(!el.dataset.fallbackEnglish)el.dataset.fallbackEnglish=el.textContent;
-   const en=el.dataset.fallbackEnglish.trim();
-   if(translations[en]){const target=lang==='hi'?translations[en]:en;if(el.textContent!==target)el.textContent=target;}
-  }
- });
- document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{
-  if(!el.dataset.fallbackPlaceholder)el.dataset.fallbackPlaceholder=el.placeholder;
-  const en=el.dataset.fallbackPlaceholder;
-  if(translations[en]){const target=lang==='hi'?translations[en]:en;if(el.placeholder!==target)el.placeholder=target;}
- });
-}
-document.addEventListener('site-language-change',e=>applyFallbackLanguage(e.detail.lang));
-document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>applyFallbackLanguage(btn.dataset.lang)));
-const observer=new MutationObserver(()=>{if(document.documentElement.lang==='hi')applyFallbackLanguage('hi')});
-observer.observe(document.body,{childList:true,subtree:true});
-})();
-</script>
-<div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden"></div>
-<script>
-(function(){
- function googleTranslateElementInit(){
-  if(window.google&&google.translate&&google.translate.TranslateElement){
-   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false},'google_translate_element');
-  }
- }
- window.googleTranslateElementInit=googleTranslateElementInit;
- window.siteTranslateTo=function(lang){
-  var attempts=0;
-  var timer=setInterval(function(){
-   var select=document.querySelector('.goog-te-combo');
-   if(select){
-    select.value=lang;
-    select.dispatchEvent(new Event('change'));
-    clearInterval(timer);
-   } else if(++attempts>40){clearInterval(timer);console.warn('Translation service did not load.');}
-  },250);
- };
- document.addEventListener('click',function(e){
-  var btn=e.target.closest('[data-lang]');
-  if(!btn)return;
-  var lang=btn.dataset.lang;
-  if(lang==='hi'||lang==='en')window.siteTranslateTo(lang);
- });
-})();
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
 </body>
 </html>
