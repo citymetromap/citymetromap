@@ -210,7 +210,7 @@ const metroCanvasRenderer=L.canvas({pane:'overlayPane',padding:0.5});
 // Dedicated higher pane keeps station-stop circles visibly above all corridor strokes.
 map.createPane('stationMarkerPane');
 map.getPane('stationMarkerPane').style.zIndex='625';
-const stationMarkerRenderer=L.canvas({pane:'stationMarkerPane',padding:0.5});
+const stationMarkerRenderer=L.svg({pane:'stationMarkerPane'});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const fallbackColors={'Line 1':'#1769d2','Line 2A':'#d9a800','Line 2B':'#b58b00','Line 3':'#0097a7','Line 4':'#2e8b57','Line 4A':'#4a9b6e','Line 5':'#ef7d00','Line 6':'#e86ca8','Line 7':'#e33b32','Line 7A':'#c62828','Line 8':'#536d9b','Line 9':'#d94a45','Line 10':'#f28c00','Line 11':'#795548','Line 12A':'#e0a000','Line 12':'#f28c00','Line 13':'#7c5cc4','Line 14':'#008b8b'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
