@@ -426,22 +426,22 @@ function openLine(id) {
     <div class="detail-head">
       <div class="line-swatch" style="background:${esc(line.color || "#2457d6")};width:100px"></div>
       <div class="eyebrow" data-en="Mumbai Metro" data-mr="मुंबई मेट्रो">Mumbai Metro</div>
-      <h1 data-en="${esc(line.name)}" data-mr="${esc(lineTitle)}">${esc(siteLanguage==="hi"?lineTitle:line.name)}</h1>
+      <h1 data-en="${esc(line.name)}" data-mr="${esc(lineTitle)}">${esc(siteLanguage==="mr"?lineTitle:line.name)}</h1>
       <p class="sub">${esc(sequence[0]?.name || "—")} → ${esc(sequence.at(-1)?.name || "—")}</p>
     </div>
     <div class="info-grid">
       <div class="info"><label data-en="STATION RECORDS" data-mr="स्टेशन रिकॉर्ड">STATION RECORDS</label><b>${sequence.length}</b></div>
       <div class="info"><label data-en="OPERATOR" data-mr="संचालक">OPERATOR</label><b>${esc(line.operator || "Mumbai Metro")}</b></div>
     </div>
-    ${line.source_note ? `<p class="sub"><span data-en="Source note:" data-mr="स्रोत टिप्पणी:">Source note:</span> ${esc(line.source_note)} ${line.source_url ? `<a href="${esc(line.source_url)}" target="_blank" rel="noopener" data-en="Official/source document" data-mr="आधिकारिक/स्रोत दस्तावेज़">${siteLanguage==="hi"?"आधिकारिक/स्रोत दस्तावेज़":"Official/source document"}</a>` : ""}</p>` : ""}
+    ${line.source_note ? `<p class="sub"><span data-en="Source note:" data-mr="स्रोत टिप्पणी:">Source note:</span> ${esc(line.source_note)} ${line.source_url ? `<a href="${esc(line.source_url)}" target="_blank" rel="noopener" data-en="Official/source document" data-mr="आधिकारिक/स्रोत दस्तावेज़">${siteLanguage==="mr"?"आधिकारिक/स्रोत दस्तावेज़":"Official/source document"}</a>` : ""}</p>` : ""}
     <div class="section">
       <div class="section-head"><h2 data-en="Station sequence" data-mr="स्टेशन क्रम">Station sequence</h2><small>${sequence.length} <span data-en="stations" data-mr="स्टेशन">stations</span></small></div>
-      ${sequence.length ? `<div class="station-list">${sequence.map((s,i)=>{const status=String(s.service_status||"operational").replaceAll("_"," ");const hiStatus=MUMBAI_HI_TRANSLATIONS[status]||status;return `
+      ${sequence.length ? `<div class="station-list">${sequence.map((s,i)=>{const status=String(s.service_status||"operational").replaceAll("_"," ");const mrStatus=MUMBAI_MR_TRANSLATIONS[status]||status;return `
         <div class="station">
           <span><b class="station-number">${String(i+1).padStart(2,"0")}</b>${esc(s.name)}
-          <small class="sub" data-en="${esc(status)}" data-mr="${esc(hiStatus)}">${esc(siteLanguage==="hi"?hiStatus:status)}</small>
-          ${i===0?'<span class="station-count" data-en="START" data-mr="प्रारंभ">'+(siteLanguage==="hi"?"प्रारंभ":"START")+'</span>':i===sequence.length-1?'<span class="station-count" data-en="END" data-mr="अंतिम">'+(siteLanguage==="hi"?"अंतिम":"END")+'</span>':""}</span>
-        </div>`}).join("")}</div>` : '<div class="empty" data-en="Station sequence has not been added yet." data-mr="स्टेशन क्रम अभी तक नहीं जोड़ा गया है।">'+(siteLanguage==="hi"?"स्टेशन क्रम अभी तक नहीं जोड़ा गया है।":"Station sequence has not been added yet.")+'</div>'}
+          <small class="sub" data-en="${esc(status)}" data-mr="${esc(mrStatus)}">${esc(siteLanguage==="mr"?mrStatus:status)}</small>
+          ${i===0?'<span class="station-count" data-en="START" data-mr="प्रारंभ">'+(siteLanguage==="mr"?"प्रारंभ":"START")+'</span>':i===sequence.length-1?'<span class="station-count" data-en="END" data-mr="अंतिम">'+(siteLanguage==="mr"?"अंतिम":"END")+'</span>':""}</span>
+        </div>`}).join("")}</div>` : '<div class="empty" data-en="Station sequence has not been added yet." data-mr="स्टेशन क्रम अभी तक नहीं जोड़ा गया है।">'+(siteLanguage==="mr"?"स्टेशन क्रम अभी तक नहीं जोड़ा गया है।":"Station sequence has not been added yet.")+'</div>'}
     </div>`;
   showView("line");
   applyMumbaiLanguage(siteLanguage,$("lineDetail"));
