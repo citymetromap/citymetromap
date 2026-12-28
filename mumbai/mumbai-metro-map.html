@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="notranslate" translate="no">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta charset="UTF-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>Mumbai Metro Map — cityMetroMap</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -131,7 +131,7 @@ main{width:100%;padding:20px 24px 64px}.hero{padding:0 0 18px;border-bottom:1px 
      <a href="mumbai-metro.html">Find Metro Route</a><a href="mumbai-metro-map.html">Mumbai Metro Map</a><a href="ticket-fare.html">Ticket Fare</a><a href="latest-news.html">Latest News</a><a href="first-last-metro.html">First and Last Metro</a><a href="mumbai-metro.html#upcoming">Upcoming Metro</a><a href="popular-lines.html">Popular Lines</a>
     </nav>
    </div>
-   <div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div>
+   <div class="lang-toggle" role="group" aria-label="भाषा निवडा"><button type="button" class="active" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="mr" aria-pressed="false">मराठी</button></div>
   </div>
  </div>
 </header>
@@ -623,66 +623,114 @@ load().catch(e=>{console.error(e);document.getElementById('status').textContent=
 <script id="native-bilingual">
 (function(){
  const d={
- "Interactive Mumbai Metro Map":"मुंबई मेट्रो का इंटरैक्टिव मानचित्र","Explore mapped stations and metro corridors. Select a station to view its available details.":"मानचित्र पर स्टेशन और मेट्रो कॉरिडोर देखें। उपलब्ध जानकारी के लिए किसी स्टेशन का चयन करें।",
- "Search a station…":"स्टेशन खोजें…","Search a metro station":"मेट्रो स्टेशन खोजें","Show all lines":"सभी लाइनें दिखाएं","Fit map":"मानचित्र में सभी लाइनें समायोजित करें",
- "Plan a metro journey":"मेट्रो यात्रा की योजना बनाएं","From station":"प्रस्थान स्टेशन","To station":"गंतव्य स्टेशन","Choose origin":"प्रस्थान स्टेशन चुनें","Choose destination":"गंतव्य स्टेशन चुनें","Show route":"मार्ग दिखाएं",
- "Choose two operational stations with mapped coordinates to highlight a route.":"मार्ग देखने के लिए मानचित्र पर स्थान वाले दो संचालित स्टेशनों का चयन करें।",
- "Metro route planner":"मेट्रो यात्रा योजनाकार","Metro corridors":"मेट्रो कॉरिडोर","Station display":"स्टेशन प्रदर्शन","Operational stations only":"केवल संचालित स्टेशन",
- "Planned and under-construction station markers appear only when verified coordinates are available.":"प्रस्तावित और निर्माणाधीन स्टेशनों के चिह्न केवल सत्यापित निर्देशांक उपलब्ध होने पर दिखाए जाते हैं।",
- "Loading corridors…":"कॉरिडोर लोड हो रहे हैं…","Loading station coverage…":"स्टेशन कवरेज लोड हो रहा है…","Loading Mumbai Metro data…":"मुंबई मेट्रो का डेटा लोड हो रहा है…",
- "Select any mapped station on the map to view its details.":"विवरण देखने के लिए मानचित्र पर किसी स्टेशन का चयन करें।",
- "Mumbai Metro Line 3 – Exit & Landmark Directory":"मुंबई मेट्रो लाइन 3 – निकास एवं प्रमुख स्थान निर्देशिका",
- "Search all guide-listed Line 3 landmarks and hotspots. Each result shows its associated station, exit code and the MMRC Aqualine Guide page reference. These are source-listed associations, not live gate-status or walking-distance information.":"लाइन 3 के गाइड में सूचीबद्ध प्रमुख स्थान खोजें। प्रत्येक परिणाम में संबंधित स्टेशन, निकास कोड और MMRC एक्वा लाइन गाइड के पृष्ठ का संदर्भ दिया गया है। ये स्रोत में दिए गए संबंध हैं; वर्तमान गेट स्थिति या पैदल दूरी की पुष्टि नहीं करते।",
- "Search landmark, station or keyword":"प्रमुख स्थान, स्टेशन या शब्द खोजें","e.g. Mahalaxmi Racecourse, hospital, bus stop…":"जैसे महालक्ष्मी रेसकोर्स, अस्पताल, बस स्टॉप…",
- "Filter by station":"स्टेशन के अनुसार फ़िल्टर करें","All Line 3 stations":"लाइन 3 के सभी स्टेशन","Filter by exit":"निकास के अनुसार फ़िल्टर करें","All exits":"सभी निकास",
- "Loading Line 3 exit directory…":"लाइन 3 की निकास निर्देशिका लोड हो रही है…","Loading official exit and hotspot records…":"आधिकारिक निकास और प्रमुख स्थानों का डेटा लोड हो रहा है…",
- "Data and map limitations:":"डेटा और मानचित्र की सीमाएं:","Station markers use coordinates stored in the Mumbai-specific database. Corridor segments are drawn only between consecutive operational stations with coordinates; gaps are deliberately left where coordinates are missing. Planned stations without verified coordinates are not placed approximately.":"स्टेशन के चिह्न मुंबई-विशिष्ट डेटाबेस में संग्रहीत निर्देशांकों पर आधारित हैं। कॉरिडोर केवल क्रमागत संचालित स्टेशनों के बीच दिखाए जाते हैं, जहां निर्देशांक उपलब्ध हों। निर्देशांक न होने पर अंतराल जानबूझकर छोड़े जाते हैं। बिना सत्यापित निर्देशांक वाले प्रस्तावित स्टेशन अनुमान से नहीं दिखाए जाते।",
- "Back to Mumbai Metro":"मुंबई मेट्रो पर वापस जाएं","Operational":"संचालित","Planned":"प्रस्तावित","Planned / non-operational":"प्रस्तावित / गैर-संचालित",
- "Coordinate source":"निर्देशांक का स्रोत","Nearby places":"आस-पास के स्थान","Load nearby places":"आस-पास के स्थान खोजें","Searching…":"खोज जारी है…",
- "Searching OpenStreetMap for named places within 1.2 km…":"1.2 किमी के भीतर नामित स्थानों के लिए OpenStreetMap पर खोज जारी है…",
- "Station facilities and accessibility":"स्टेशन सुविधाएं एवं सुगम्यता","Station exits and nearby landmarks":"स्टेशन निकास एवं आसपास के प्रमुख स्थान","First and last train information":"पहली और आखिरी ट्रेन की जानकारी",
- "Indicative fare estimator":"अनुमानित किराया","Loading source-backed facility records…":"स्रोत-आधारित सुविधा रिकॉर्ड लोड हो रहे हैं…",
- "No corridor is linked to this station in the current stop data.":"वर्तमान स्टेशन डेटा में इस स्टेशन से कोई कॉरिडोर जुड़ा नहीं है।",
- "Facility records could not be loaded. Please try again later.":"सुविधाओं का डेटा लोड नहीं हो सका। कृपया बाद में पुनः प्रयास करें।",
- "Loading official station-guide exit information…":"आधिकारिक स्टेशन गाइड से निकास की जानकारी लोड हो रही है…",
- "No distance slab covers the calculated route distance. No fare estimate is shown.":"गणना की गई दूरी के लिए कोई किराया श्रेणी उपलब्ध नहीं है। किराये का अनुमान नहीं दिखाया गया है।",
- "Unverified fare reference — this is not a confirmed ticket price.":"असत्यापित किराया संदर्भ — यह टिकट का पुष्ट किराया नहीं है।",
- "Fare source":"किराये का स्रोत","Source note":"स्रोत टिप्पणी","View station on map":"मानचित्र पर स्टेशन देखें","Open MMRC guide":"MMRC गाइड खोलें",
- "Office Building":"कार्यालय भवन","Nearby Location":"आस-पास का स्थान","No results found.":"कोई परिणाम नहीं मिला।",
- "Previous":"पिछला","Next":"अगला","Station":"स्टेशन","Exit":"निकास","Source":"स्रोत","Official source":"आधिकारिक स्रोत",
- "This station is not yet marked operational.":"यह स्टेशन अभी संचालित चिह्नित नहीं है।","Search results":"खोज परिणाम","Select station":"स्टेशन चुनें","Loading…":"लोड हो रहा है…",
- "Map data could not be loaded.":"मानचित्र का डेटा लोड नहीं हो सका।",
- "No named nearby places were returned. OpenStreetMap coverage may be incomplete.":"आस-पास के कोई नामित स्थान नहीं मिले। OpenStreetMap का डेटा अधूरा हो सकता है।",
- "Nearby places could not be loaded right now. Please try again later.":"आस-पास के स्थान अभी लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।",
- "Refresh nearby places":"आस-पास के स्थान फिर से खोजें","Not published":"प्रकाशित नहीं","Station / terminal record":"स्टेशन / टर्मिनल रिकॉर्ड",
- "Corridor-level timing — not station-specific":"कॉरिडोर का समय — स्टेशन-विशिष्ट नहीं","Metro line":"मेट्रो लाइन","Direction not specified":"दिशा निर्दिष्ट नहीं",
- "date not specified":"तिथि निर्दिष्ट नहीं","Listed in source — current status not confirmed":"स्रोत में सूचीबद्ध — वर्तमान स्थिति की पुष्टि नहीं",
- "Planned in source — current status not confirmed":"स्रोत में प्रस्तावित — वर्तमान स्थिति की पुष्टि नहीं","Verified current":"वर्तमान स्थिति सत्यापित",
- "Temporarily unavailable":"अस्थायी रूप से अनुपलब्ध","Not verified":"सत्यापित नहीं","Source not recorded":"स्रोत दर्ज नहीं",
- "Guide page not specified":"गाइड का पृष्ठ निर्दिष्ट नहीं","Landmark":"प्रमुख स्थान","Unspecified":"निर्दिष्ट नहीं",
- "Station name unavailable":"स्टेशन का नाम उपलब्ध नहीं","Line 3 – Aqua was not found in the Mumbai metro line records.":"मुंबई मेट्रो के लाइन रिकॉर्ड में लाइन 3 – एक्वा नहीं मिली।",
- "The Line 3 exit directory could not be loaded. Please refresh the page and try again.":"लाइन 3 की निकास निर्देशिका लोड नहीं हो सकी। कृपया पृष्ठ रीफ्रेश करके फिर प्रयास करें।",
- "Source link not recorded":"स्रोत लिंक दर्ज नहीं","Line 3 exit directory failed to load:":"लाइन 3 की निकास निर्देशिका लोड नहीं हो सकी:",
- "Showing":"दिखाए जा रहे हैं","matching hotspots":"मेल खाते प्रमुख स्थान","Page":"पृष्ठ","Previous":"पिछला","Next":"अगला",
- "Transfer":"इंटरचेंज","Through-service":"सीधी सेवा","Same-station line change":"एक ही स्टेशन पर लाइन बदलें",
- "Interchange":"इंटरचेंज","Copy your journey summary:":"अपनी यात्रा का सारांश कॉपी करें:",
- "Mumbai Metro journey":"मुंबई मेट्रो यात्रा","Search a station":"स्टेशन खोजें",
- "planned/non-operational stop records are not connected as active route segments.":"प्रस्तावित/गैर-संचालित स्टॉप रिकॉर्ड सक्रिय मार्ग खंडों से नहीं जोड़े गए हैं।",
- "of":"में से","station records have coordinates.":"स्टेशन रिकॉर्ड के निर्देशांक उपलब्ध हैं।",
- "mapped operational stations":"मानचित्र पर संचालित स्टेशन","mapped planned / non-operational stations":"मानचित्र पर प्रस्तावित / गैर-संचालित स्टेशन",
- "Important:":"महत्वपूर्ण:","A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.":"किसी स्टेशन का चिह्न न दिखने का अर्थ है कि उसके सत्यापित निर्देशांक अभी दर्ज नहीं हैं; इसका अर्थ यह नहीं कि स्टेशन नेटवर्क में मौजूद नहीं है।",
- "Coordinate source:":"निर्देशांक का स्रोत:","Source not specified":"स्रोत निर्दिष्ट नहीं",
- "No source note recorded.":"स्रोत टिप्पणी दर्ज नहीं है।","No station exits have been recorded.":"इस स्टेशन के निकास का रिकॉर्ड उपलब्ध नहीं है।",
- "No facility records are available for this station.":"इस स्टेशन के लिए सुविधा रिकॉर्ड उपलब्ध नहीं हैं।",
- "Search nearby places":"आस-पास के स्थान खोजें","Nearby places could not be loaded right now. Please try again later.":"आस-पास के स्थान अभी लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।"
+ "Mumbai Metro Map":"मुंबई मेट्रो नकाशा",
+ "Explore Mumbai Metro lines, mapped stations and interchange points.":"मुंबई मेट्रो मार्गिका, नकाशावरील स्थानके आणि इंटरचेंज ठिकाणे पाहा.",
+ "Interactive Mumbai Metro map · Zoom, pan, search stations and view corridor details.":"मुंबई मेट्रोचा परस्परसंवादी नकाशा · झूम करा, नकाशा हलवा, स्थानके शोधा आणि मार्गिकांची माहिती पाहा.",
+ "Mumbai Metro Official":"मुंबई मेट्रो अधिकृत संकेतस्थळ",
+ "Mumbai Metro Route Map":"मुंबई मेट्रो मार्ग नकाशा",
+ "Interactive Mumbai Metro Map":"मुंबई मेट्रोचा परस्परसंवादी नकाशा",
+ "Explore mapped stations and metro corridors. Select a station to view its available details.":"नकाशावर दाखवलेली स्थानके आणि मेट्रो मार्गिका पाहा. उपलब्ध माहिती पाहण्यासाठी एखादे स्थानक निवडा.",
+ "Search a station…":"स्थानक शोधा…","Search a metro station":"मेट्रो स्थानक शोधा",
+ "Show all lines":"सर्व मार्गिका दाखवा","Fit map":"संपूर्ण नकाशा बसवा",
+ "Plan a metro journey":"मेट्रो प्रवासाचे नियोजन करा","From station":"प्रस्थान स्थानक","To station":"गंतव्य स्थानक",
+ "Choose origin":"प्रस्थान स्थानक निवडा","Choose destination":"गंतव्य स्थानक निवडा","Show route":"मार्ग दाखवा",
+ "Choose two operational stations with mapped coordinates to highlight a route.":"मार्ग दाखवण्यासाठी नकाशावर निर्देशांक असलेली दोन कार्यरत स्थानके निवडा.",
+ "Metro route planner":"मेट्रो प्रवास नियोजक","Metro corridors":"मेट्रो मार्गिका","Station display":"स्थानक प्रदर्शन",
+ "Operational stations only":"फक्त कार्यरत स्थानके",
+ "Planned and under-construction station markers appear only when verified coordinates are available.":"प्रस्तावित आणि बांधकाम सुरू असलेल्या स्थानकांची चिन्हे सत्यापित निर्देशांक उपलब्ध असल्यासच दाखवली जातात.",
+ "Loading corridors…":"मार्गिका लोड होत आहेत…","Loading station coverage…":"स्थानकांची व्याप्ती लोड होत आहे…","Loading Mumbai Metro data…":"मुंबई मेट्रोचा डेटा लोड होत आहे…",
+ "Select any mapped station on the map to view its details.":"तपशील पाहण्यासाठी नकाशावरील कोणतेही स्थानक निवडा.",
+ "Mumbai Metro Line 3 – Exit & Landmark Directory":"मुंबई मेट्रो मार्गिका ३ – बाहेर पडण्याचे मार्ग आणि महत्त्वाच्या ठिकाणांची निर्देशिका",
+ "Search all guide-listed Line 3 landmarks and hotspots. Each result shows its associated station, exit code and the MMRC Aqualine Guide page reference. These are source-listed associations, not live gate-status or walking-distance information.":"मार्गिका ३ च्या मार्गदर्शिकेत नमूद केलेली महत्त्वाची ठिकाणे शोधा. प्रत्येक निकालात संबंधित स्थानक, बाहेर पडण्याचा क्रमांक आणि MMRC Aqua Line मार्गदर्शिकेतील पृष्ठाचा संदर्भ दिला आहे. ही माहिती स्रोतामधील नोंदींवर आधारित आहे; प्रवेशद्वारांची सद्यस्थिती किंवा चालण्याचे अंतर दर्शवत नाही.",
+ "Search landmark, station or keyword":"महत्त्वाचे ठिकाण, स्थानक किंवा शब्द शोधा","e.g. Mahalaxmi Racecourse, hospital, bus stop…":"उदा. महालक्ष्मी रेसकोर्स, रुग्णालय, बस थांबा…",
+ "Filter by station":"स्थानकानुसार गाळा","All Line 3 stations":"मार्गिका ३ वरील सर्व स्थानके","Filter by exit":"बाहेर पडण्याच्या मार्गानुसार गाळा","All exits":"सर्व बाहेर पडण्याचे मार्ग",
+ "Loading Line 3 exit directory…":"मार्गिका ३ ची निर्देशिका लोड होत आहे…","Loading official exit and hotspot records…":"अधिकृत बाहेर पडण्याचे मार्ग आणि महत्त्वाच्या ठिकाणांची माहिती लोड होत आहे…",
+ "Data and map limitations:":"डेटा आणि नकाशाच्या मर्यादा:",
+ "Station markers use coordinates stored in the Mumbai-specific database. Corridor segments are drawn only between consecutive operational stations with coordinates; gaps are deliberately left where coordinates are missing. Planned stations without verified coordinates are not placed approximately.":"स्थानकांची चिन्हे मुंबईसाठीच्या डेटाबेसमध्ये साठवलेल्या निर्देशांकांवर आधारित आहेत. सलग कार्यरत स्थानकांचे निर्देशांक उपलब्ध असतील तेव्हाच मार्गिका जोडली जाते; निर्देशांक नसलेल्या ठिकाणी अंतर ठेवले जाते. सत्यापित निर्देशांक नसलेली प्रस्तावित स्थानके अंदाजाने दाखवली जात नाहीत.",
+ "Back to Mumbai Metro":"मुंबई मेट्रोकडे परत जा","Operational":"कार्यरत","Planned":"प्रस्तावित","Planned / non-operational":"प्रस्तावित / कार्यरत नसलेले",
+ "Coordinate source":"निर्देशांकांचा स्रोत","Nearby places":"जवळची ठिकाणे","Load nearby places":"जवळची ठिकाणे शोधा","Searching…":"शोध सुरू आहे…",
+ "Searching OpenStreetMap for named places within 1.2 km…":"१.२ किमी परिसरातील नाव असलेली ठिकाणे OpenStreetMap वर शोधत आहे…",
+ "Station facilities and accessibility":"स्थानकातील सुविधा आणि सुलभता","Station exits and nearby landmarks":"स्थानकाचे बाहेर पडण्याचे मार्ग आणि जवळची ठिकाणे","First and last train information":"पहिल्या आणि शेवटच्या ट्रेनची माहिती",
+ "Indicative fare estimator":"अंदाजित भाडे मोजणी","Loading source-backed facility records…":"स्रोताधारित सुविधा नोंदी लोड होत आहेत…",
+ "No corridor is linked to this station in the current stop data.":"सध्याच्या स्थानक डेटामध्ये या स्थानकाशी कोणतीही मार्गिका जोडलेली नाही.",
+ "Facility records could not be loaded. Please try again later.":"सुविधांची माहिती लोड करता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+ "Loading official station-guide exit information…":"अधिकृत स्थानक मार्गदर्शिकेतील बाहेर पडण्याची माहिती लोड होत आहे…",
+ "No distance slab covers the calculated route distance. No fare estimate is shown.":"मोजलेल्या प्रवासाच्या अंतरासाठी भाड्याची श्रेणी उपलब्ध नाही. भाड्याचा अंदाज दाखवलेला नाही.",
+ "Unverified fare reference — this is not a confirmed ticket price.":"अपडताळलेला भाडे संदर्भ — हे निश्चित तिकीट भाडे नाही.",
+ "Fare source":"भाड्याचा स्रोत","Source note":"स्रोताची नोंद","View station on map":"नकाशावर स्थानक पाहा","Open MMRC guide":"MMRC मार्गदर्शिका उघडा",
+ "Office Building":"कार्यालयीन इमारत","Nearby Location":"जवळचे ठिकाण","No results found.":"कोणतेही निकाल आढळले नाहीत.",
+ "Previous":"मागील","Next":"पुढील","Station":"स्थानक","Exit":"बाहेर पडण्याचा मार्ग","Source":"स्रोत","Official source":"अधिकृत स्रोत",
+ "This station is not yet marked operational.":"हे स्थानक अद्याप कार्यरत म्हणून नोंदवलेले नाही.",
+ "Search results":"शोध परिणाम","Select station":"स्थानक निवडा","Loading…":"लोड होत आहे…",
+ "Map data could not be loaded.":"नकाशाचा डेटा लोड करता आला नाही.",
+ "No named nearby places were returned. OpenStreetMap coverage may be incomplete.":"नाव असलेली जवळची ठिकाणे आढळली नाहीत. OpenStreetMap वरील माहिती अपूर्ण असू शकते.",
+ "Nearby places could not be loaded right now. Please try again later.":"जवळची ठिकाणे सध्या लोड करता आली नाहीत. कृपया पुन्हा प्रयत्न करा.",
+ "Refresh nearby places":"जवळची ठिकाणे पुन्हा शोधा","Not published":"प्रकाशित नाही","Station / terminal record":"स्थानक / टर्मिनल नोंद",
+ "Corridor-level timing — not station-specific":"मार्गिकेची वेळ — स्थानकनिहाय नाही","Metro line":"मेट्रो मार्गिका","Direction not specified":"दिशा नमूद केलेली नाही",
+ "date not specified":"तारीख नमूद केलेली नाही","Listed in source — current status not confirmed":"स्रोतामध्ये नमूद — सद्यस्थितीची पुष्टी नाही",
+ "Planned in source — current status not confirmed":"स्रोतामध्ये प्रस्तावित — सद्यस्थितीची पुष्टी नाही","Verified current":"सद्यस्थिती सत्यापित",
+ "Temporarily unavailable":"तात्पुरते अनुपलब्ध","Not verified":"पडताळणी झालेली नाही","Source not recorded":"स्रोताची नोंद नाही",
+ "Guide page not specified":"मार्गदर्शिकेचे पृष्ठ नमूद केलेले नाही","Landmark":"महत्त्वाचे ठिकाण","Unspecified":"नमूद केलेले नाही",
+ "Station name unavailable":"स्थानकाचे नाव उपलब्ध नाही","Line 3 – Aqua was not found in the Mumbai metro line records.":"मुंबई मेट्रोच्या मार्गिका नोंदींमध्ये मार्गिका ३ – Aqua आढळली नाही.",
+ "The Line 3 exit directory could not be loaded. Please refresh the page and try again.":"मार्गिका ३ ची निर्देशिका लोड करता आली नाही. कृपया पृष्ठ रिफ्रेश करून पुन्हा प्रयत्न करा.",
+ "Source link not recorded":"स्रोताची लिंक नोंदवलेली नाही","Line 3 exit directory failed to load:":"मार्गिका ३ ची निर्देशिका लोड करण्यात अयशस्वी:",
+ "Showing":"दाखवत आहे","matching hotspots":"जुळणारी महत्त्वाची ठिकाणे","Page":"पृष्ठ",
+ "Transfer":"बदल","Through-service":"थेट सेवा","Same-station line change":"त्याच स्थानकावर मार्गिका बदला",
+ "Interchange":"इंटरचेंज","Copy your journey summary:":"तुमच्या प्रवासाचा सारांश कॉपी करा:",
+ "Mumbai Metro journey":"मुंबई मेट्रो प्रवास","Search a station":"स्थानक शोधा",
+ "planned/non-operational stop records are not connected as active route segments.":"प्रस्तावित / कार्यरत नसलेल्या स्थानक नोंदी सक्रिय मार्गिका म्हणून जोडलेल्या नाहीत.",
+ "of":"पैकी","station records have coordinates.":"स्थानकांच्या नोंदींना निर्देशांक उपलब्ध आहेत.",
+ "mapped operational stations":"नकाशावर दाखवलेली कार्यरत स्थानके","mapped planned / non-operational stations":"नकाशावर दाखवलेली प्रस्तावित / कार्यरत नसलेली स्थानके",
+ "Important:":"महत्त्वाचे:","A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.":"एखादे चिन्ह दिसत नसल्यास त्या स्थानकाचे सत्यापित निर्देशांक अद्याप नोंदलेले नाहीत; याचा अर्थ ते स्थानक नेटवर्कमध्ये नाही असा होत नाही.",
+ "Coordinate source:":"निर्देशांकांचा स्रोत:","Source not specified":"स्रोत नमूद केलेला नाही",
+ "No source note recorded.":"स्रोताची नोंद उपलब्ध नाही.","No station exits have been recorded.":"स्थानकाच्या बाहेर पडण्याच्या मार्गांची नोंद उपलब्ध नाही.",
+ "No facility records are available for this station.":"या स्थानकासाठी सुविधांच्या नोंदी उपलब्ध नाहीत.",
+ "Search nearby places":"जवळची ठिकाणे शोधा",
+ "Drag to pan · Use + / − to zoom · Reset to fit the full network · Full screen for a larger view. Station and corridor data are loaded from the Mumbai-specific database; map tiles are from OpenStreetMap.":"नकाशा हलवण्यासाठी ड्रॅग करा · झूम करण्यासाठी + / − वापरा · संपूर्ण नेटवर्क पाहण्यासाठी रीसेट करा · मोठ्या दृश्यासाठी पूर्ण स्क्रीन वापरा. स्थानक आणि मार्गिकांचा डेटा मुंबईसाठीच्या डेटाबेसमधून घेतला आहे; नकाशाचे टाइल OpenStreetMap मधून घेतले आहेत.",
+ "Explore":"अन्वेषण","Find Metro Route":"मेट्रो मार्ग शोधा","Ticket Fare":"तिकीट भाडे","Latest News":"ताज्या बातम्या","First and Last Metro":"पहिली आणि शेवटची मेट्रो","Upcoming Metro":"आगामी मेट्रो","Popular Lines":"लोकप्रिय मार्गिका"
  };
- const entries=Object.entries(d).sort((a,b)=>b[0].length-a[0].length);let lang='en';
- function tr(s){if(lang!=='hi')return s;let x=s;for(const [a,b] of entries)if(x.includes(a))x=x.split(a).join(b);
- return x.replace(/Line\s*(\d+A?)\s*[-–]\s*Blue/gi,'लाइन $1 - नीली').replace(/Line\s*(\d+A?)\s*[-–]\s*Yellow/gi,'लाइन $1 - पीली').replace(/Line\s*(\d+A?)\s*[-–]\s*Red/gi,'लाइन $1 - लाल').replace(/Line\s*(\d+A?)\s*[-–]\s*Green/gi,'लाइन $1 - हरी').replace(/Line\s*(\d+A?)\s*[-–]\s*Aqua/gi,'लाइन $1 - एक्वा').replace(/Line\s*(\d+A?)\b/g,'लाइन $1').replace(/Showing (\d+) mapped stations across (\d+) selected corridors\./,'$1 मैप किए गए स्टेशन $2 चयनित कॉरिडोर में दिखाए जा रहे हैं।');}
- function walk(n){if(n.nodeType===3){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return;}if(n.nodeType!==1||n.matches('script,style,noscript'))return;for(const a of ['placeholder','aria-label','title'])if(n.hasAttribute(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v);}n.childNodes.forEach(walk);}
- function set(next){lang=next==='hi'?'hi':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});if(lang==='en'){location.reload();return;}walk(document.body);document.dispatchEvent(new CustomEvent('site-language-change',{detail:{lang}}));}
- document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.lang)));
- new MutationObserver(rs=>{if(lang!=='hi')return;rs.forEach(r=>{if(r.type==='characterData')walk(r.target);r.addedNodes&&r.addedNodes.forEach(walk);});}).observe(document.body,{subtree:true,childList:true,characterData:true});
+ const entries=Object.entries(d).sort((a,b)=>b[0].length-a[0].length);
+ let lang="en";
+ function tr(value){
+  if(lang!=="mr")return value;
+  let out=value;
+  for(const [en,mr] of entries)out=out.split(en).join(mr);
+  return out
+   .replace(/Line\s*(\d+A?)\s*[-–]\s*Blue/gi,"मार्गिका $1 - निळी")
+   .replace(/Line\s*(\d+A?)\s*[-–]\s*Yellow/gi,"मार्गिका $1 - पिवळी")
+   .replace(/Line\s*(\d+A?)\s*[-–]\s*Red/gi,"मार्गिका $1 - लाल")
+   .replace(/Line\s*(\d+A?)\s*[-–]\s*Green/gi,"मार्गिका $1 - हिरवी")
+   .replace(/Line\s*(\d+A?)\s*[-–]\s*Aqua/gi,"मार्गिका $1 - अ‍ॅक्वा")
+   .replace(/Line\s*(\d+A?)\b/g,"मार्गिका $1")
+   .replace(/Showing (\d+) mapped stations across (\d+) selected corridors\./,"$1 नकाशावरील स्थानके $2 निवडलेल्या मार्गिकांमध्ये दाखवली आहेत.");
+ }
+ function walk(node){
+  if(node.nodeType===3){const next=tr(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next;return;}
+  if(node.nodeType!==1||node.matches("script,style,noscript"))return;
+  for(const attr of ["placeholder","aria-label","title"]){
+   if(node.hasAttribute(attr)){const next=tr(node.getAttribute(attr));if(next!==node.getAttribute(attr))node.setAttribute(attr,next);}
+  }
+  node.childNodes.forEach(walk);
+ }
+ function set(next){
+  lang=next==="mr"?"mr":"en";
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-lang]").forEach(button=>{
+   const active=button.dataset.lang===lang;
+   button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));
+  });
+  if(lang==="en"){location.reload();return;}
+  walk(document.body);
+  document.dispatchEvent(new CustomEvent("site-language-change",{detail:{lang}}));
+ }
+ document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>set(button.dataset.lang)));
+ new MutationObserver(records=>{
+  if(lang!=="mr")return;
+  records.forEach(record=>{
+   if(record.type==="characterData")walk(record.target);
+   record.addedNodes&&record.addedNodes.forEach(walk);
+  });
+ }).observe(document.body,{subtree:true,childList:true,characterData:true});
  window.siteTranslateTo=set;
 })();
 </script>
