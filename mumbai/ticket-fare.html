@@ -78,7 +78,7 @@ input,select{width:100%;height:48px;border:1px solid #d9dee7;border-radius:10px;
 <section class="fare-table">
 <h2>Published fare slabs</h2>
 <div class="table-wrap"><table><thead><tr><th>Estimated distance</th><th>Normal day</th><th>Sunday / national holiday</th></tr></thead><tbody id="fareSlabs"><tr><td colspan="3">Loading fare slabs from Supabase…</td></tr></tbody></table></div>
-<p class="notice">Mumbai fare slabs currently stored in the database are unverified and may not represent the current operator tariff. Treat every result as an indicative estimate only; confirm the applicable fare with the operator.</p>
+
 </section>
 <section class="discount-guide"><h2>Mumbai Metro fare information</h2><p>The current fare-slab records in the database are marked unverified. They are retained for indicative planning only and are not an official fare quotation.</p><ul><li>Fare estimates are calculated from mapped station-to-station distances along the selected route.</li><li>Actual track distance, route availability, operator fare rules and line-specific tariffs may change the payable amount.</li><li>No smart-card, QR, Sunday or holiday discount is assumed unless confirmed by the operator.</li></ul><p style="margin:14px 0 0">Please verify the final fare with the <a href="https://www.mmmocl.co.in/" target="_blank" rel="noopener">Mumbai Metro operator</a> before travelling.</p></section>
 </main>
@@ -168,7 +168,7 @@ function calculate(e){
  $("resultBox").classList.remove("hidden");
  $("resultBox").innerHTML=`
  <div class="result-label">Indicative one-way fare</div><div class="fare">${money(fare)}</div>
- <div class="result-sub">Stored weekday slab estimate. Holiday slab: ${money(holidayFare)}. The current Mumbai fare records are ${verified?"marked verified":"not independently verified"}.</div>
+ 
  <div class="facts"><div class="fact"><small>Approx. route distance</small><b>${fmt} km*</b></div><div class="fact"><small>Station-to-station hops</small><b>${hops}</b></div><div class="fact"><small>Line changes</small><b>${route.changes}</b></div><div class="fact"><small>Fare slab</small><b>${slab.max_distance_km==null?"Over "+slab.min_distance_km:slab.min_distance_km+"–"+slab.max_distance_km} km</b></div></div>
  <p><strong>Route:</strong> ${route.routeLines.map(esc).join(" → ")}</p>
  <ul class="route">${route.path.map((p,i)=>'<li><span class="dot"></span><span>'+esc(p.station?.name||"Station")+(i===0?'<small>Starting station</small>':i===route.path.length-1?'<small>Destination station</small>':'')+'</span></li>').join("")}</ul>
