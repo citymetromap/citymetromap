@@ -142,6 +142,9 @@ header .brand,header>.head>a{display:flex!important;align-items:center!important
 header .site-logo,.header-inner .site-logo,header .logo,.head .logo{display:block!important;width:270px!important;max-width:52vw!important;max-height:64px!important;height:auto!important;object-fit:contain!important;object-position:left center!important;flex:0 1 auto!important}
 @media(max-width:760px){header{height:64px!important;min-height:64px!important;max-height:64px!important;padding:0!important}header>.header-inner,header>.head,.header-inner,.head{padding:0 12px!important}header .site-logo,.header-inner .site-logo,header .logo,.head .logo{width:175px!important;max-width:52vw!important;max-height:48px!important}}
 @media(max-width:420px){header .site-logo,.header-inner .site-logo,header .logo,.head .logo{width:150px!important}}
+
+/* Bengaluru-style map footer: show line cards and terminal stations directly below the map. */
+#stationPanel,#exitHotspotDirectory{display:none!important}
 </style>
 </head>
 <body>
@@ -415,7 +418,36 @@ function showStationDetails(station){
  nearbyContainer.querySelector('[data-nearby-load]').addEventListener('click',()=>loadNearbyPlaces(station,nearbyContainer));
 }
 
-function makeFilters(){const root=document.getElementById('lineFilters'),cards=document.getElementById('visibleLineCards');root.innerHTML='';cards.innerHTML='';allLines.forEach(line=>{const count=allStops.filter(s=>s.line_id===line.id).length;const label=document.createElement('label');label.className='filter';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.lineCheck=line.id;cb.addEventListener('change',()=>{const card=cards.querySelector('[data-line-card="'+line.id+'"]');if(card)card.setAttribute('aria-pressed',String(cb.checked));render()});const sw=document.createElement('i');sw.className='swatch';sw.style.background=colorFor(line);const name=document.createElement('span');name.textContent=line.name;const n=document.createElement('span');n.className='count';n.textContent=count;label.append(cb,sw,name,n);root.appendChild(label);const card=document.createElement('button');card.type='button';card.className='line-card';card.dataset.lineCard=line.id;card.setAttribute('aria-pressed','true');const head=document.createElement('div');head.className='line-name';const dot=document.createElement('span');dot.className='dot';dot.style.background=colorFor(line);const title=document.createElement('span');title.textContent=line.name;head.append(dot,title);const details=document.createElement('div');details.className='terminals';details.textContent=count+' mapped station records';card.append(head,details);card.addEventListener('click',()=>{cb.checked=!cb.checked;card.setAttribute('aria-pressed',String(cb.checked));render()});cards.appendChild(card)});}
+function makeFilters(){
+ const root=document.getElementById('lineFilters'),cards=document.getElementById('visibleLineCards');
+ root.innerHTML='';cards.innerHTML='';
+ allLines.forEach(line=>{
+  const lineStops=allStops.filter(stop=>stop.line_id===line.id).sort((a,b)=>a.sequence_no-b.sequence_no);
+  const preferredDirection=lineStops.some(stop=>stop.direction==='forward')?'forward':'default';
+  const orderedStops=lineStops.filter(stop=>(stop.direction||'default')===preferredDirection);
+  const uniqueStationIds=[...new Set(orderedStops.map(stop=>stop.station_id))];
+  const firstStation=stationById.get(uniqueStationIds[0]);
+  const lastStation=stationById.get(uniqueStationIds[uniqueStationIds.length-1]);
+  const endpoints=firstStation&&lastStation
+   ? esc(firstStation.name)+' ↔ '+esc(lastStation.name)
+   : lineStops.length+' mapped station records';
+  const label=document.createElement('label');label.className='filter';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.lineCheck=line.id;
+  cb.addEventListener('change',()=>{const card=cards.querySelector('[data-line-card="'+line.id+'"]');if(card)card.setAttribute('aria-pressed',String(cb.checked));render()});
+  const sw=document.createElement('i');sw.className='swatch';sw.style.background=colorFor(line);
+  const name=document.createElement('span');name.textContent=line.name;
+  const n=document.createElement('span');n.className='count';n.textContent=lineStops.length;
+  label.append(cb,sw,name,n);root.appendChild(label);
+  const card=document.createElement('button');card.type='button';card.className='line-card';card.dataset.lineCard=line.id;card.setAttribute('aria-pressed','true');
+  const head=document.createElement('div');head.className='line-name';
+  const dot=document.createElement('span');dot.className='dot';dot.style.background=colorFor(line);
+  const title=document.createElement('span');title.textContent=line.name;head.append(dot,title);
+  const details=document.createElement('div');details.className='terminals';details.textContent=endpoints;
+  card.append(head,details);
+  card.addEventListener('click',()=>{cb.checked=!cb.checked;card.setAttribute('aria-pressed',String(cb.checked));render()});
+  cards.appendChild(card);
+ });
+}
 function setupSearch(){const input=document.getElementById('stationSearch'),results=document.getElementById('searchResults');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();results.innerHTML='';if(!q){results.style.display='none';return}const matches=allStations.filter(s=>s.name.toLowerCase().includes(q)&&isMapped(s)).slice(0,12);if(!matches.length){results.innerHTML='<div class="empty">No mapped station found.</div>'}else matches.forEach(s=>{const b=document.createElement('button');b.className='result';b.type='button';b.textContent=s.name;const sm=document.createElement('small');sm.textContent=(allStops.filter(x=>x.station_id===s.id).map(x=>lineById.get(x.line_id)?.name).filter(Boolean).join(' · ')||'Station');b.appendChild(sm);b.addEventListener('click',()=>{document.getElementById('operationalOnly').checked=false;const refs=allStops.filter(x=>x.station_id===s.id);document.querySelectorAll('[data-line-check]').forEach(c=>c.checked=refs.some(x=>x.line_id===Number(c.dataset.lineCheck)));render();map.setView([Number(s.latitude),Number(s.longitude)],16);const m=markerByStation.get(s.id);if(m)m.openPopup();showStationDetails(s);results.style.display='none';input.value=s.name});results.appendChild(b)});results.style.display='block'});document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none'});input.addEventListener('keydown',e=>{if(e.key==='Escape')results.style.display='none'})}
 
 function clearRoute(){routeLayers.forEach(x=>map.removeLayer(x));routeLayers=[]}
@@ -642,7 +674,8 @@ async function load(){
  allTrainTimings=optional[1].status==='fulfilled'&&!optional[1].value.error?(optional[1].value.data||[]):[];
  allFareSlabs=optional[2].status==='fulfilled'&&!optional[2].value.error?(optional[2].value.data||[]):[];
  if(optional.some(x=>x.status==='rejected'||(x.status==='fulfilled'&&x.value.error)))console.warn('Some optional Mumbai timetable/fare data could not be loaded; metro lines remain available.');
- loadExitHotspotDirectory();
+ // The main map view now mirrors Bengaluru: map followed by line cards with terminal stations.
+ // Line 3 exit/landmark directory is intentionally not inserted into this map-page layout.
  const mapped=allStations.filter(isMapped).length,operational=allStations.filter(s=>isMapped(s)&&isOperational(s,allStops)).length,planned=allStations.filter(s=>isMapped(s)&&!isOperational(s,allStops)).length;
  document.getElementById('coverage').innerHTML=`<b>${mapped}</b> of ${allStations.length} station records have coordinates.<br>${operational} mapped operational stations<br>${planned} mapped planned / non-operational stations<br><br><b>Important:</b> A missing marker means a verified coordinate is not yet recorded; it does not mean the station is absent from the network.`;
  document.getElementById('status').textContent+=` ${allStops.filter(x=>x.service_status!=='operational').length} planned/non-operational stop records are not connected as active route segments.`;
