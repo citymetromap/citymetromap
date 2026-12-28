@@ -42,6 +42,13 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#98
 
 #mapCanvas{will-change:auto!important;transform:none!important;display:block!important}#metroVectorMap{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;text-rendering:geometricPrecision;shape-rendering:geometricPrecision}#metroVectorMap text{stroke:none;paint-order:normal}#metroVectorMap text.h{stroke:#fff;stroke-width:6px;stroke-linejoin:round}
 html[lang="hi"] #metroVectorMap .en{display:none}html:not([lang="hi"]) #metroVectorMap .hi{display:none}
+
+/* cityMetroMap global layout and heading standard */
+main{width:100%!important;max-width:none!important;margin:0!important;padding:20px 24px 64px!important;text-align:left}
+main h1,main .intro h1,main .detail-head h1,main .route-hero h1,main .hero h1{font-size:26px!important;line-height:1.2!important;letter-spacing:-.6px!important;margin:0 0 5px!important}
+main .sub,main .intro p,main .detail-head p,main .hero p,main .tagline{font-size:15px!important;line-height:1.5!important;margin:0!important;max-width:850px!important;color:var(--muted,var(--m,#697386))!important}
+main .hero,main .intro,main .detail-head,main .route-hero{text-align:left!important}
+@media(max-width:760px){main{padding:16px 14px 48px!important}}
 </style>
 <link rel="manifest" href="../manifest.json">
 </head>
